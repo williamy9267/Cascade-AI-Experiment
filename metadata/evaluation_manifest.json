@@ -1,0 +1,130 @@
+{
+  "paths_per_start": 4096,
+  "seed": 783000000,
+  "simulation_dt": 0.01,
+  "decision_dt": 0.05,
+  "bindings": {
+    "oracle_A": {
+      "checkpoint": "checkpoints/oracle/best.pt",
+      "sha256": "e5df4fe56384603d2bad459131ecd24d7102e768d71a8ebe06b8faf99f01f72d",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "oracle_H": {
+      "checkpoint": "checkpoints/oracle/best.pt",
+      "sha256": "e5df4fe56384603d2bad459131ecd24d7102e768d71a8ebe06b8faf99f01f72d",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "human_dgm": {
+      "checkpoint": "checkpoints/human/best.pt",
+      "sha256": "b908e79619b2b747bd6fe98a64760243c3fd30a5aa45e7e42cf21b42b0c21386",
+      "mode": "human",
+      "initial_regime": 0
+    },
+    "autonomous_ai": {
+      "checkpoint": null,
+      "sha256": null,
+      "mode": "ai",
+      "initial_regime": 1
+    },
+    "ppo_off_A": {
+      "checkpoint": "checkpoints/rl/ppo_off_seed1_best.pt",
+      "sha256": "0d94b34a5786214276a152319bc980dbcdc89ff656e0e87e7d7c2f4bfb313dca",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "ppo_off_H": {
+      "checkpoint": "checkpoints/rl/ppo_off_seed1_best.pt",
+      "sha256": "0d94b34a5786214276a152319bc980dbcdc89ff656e0e87e7d7c2f4bfb313dca",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "ppo_on_A": {
+      "checkpoint": "checkpoints/rl/ppo_on_seed1_best.pt",
+      "sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "ppo_on_H": {
+      "checkpoint": "checkpoints/rl/ppo_on_seed1_best.pt",
+      "sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "sac_off_A": {
+      "checkpoint": "checkpoints/rl/sac_off_seed1_best.pt",
+      "sha256": "dd0cb75fe493905863afc7c5fb7bf981ab8f90f377190076da100c39332ef340",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "sac_off_H": {
+      "checkpoint": "checkpoints/rl/sac_off_seed1_best.pt",
+      "sha256": "dd0cb75fe493905863afc7c5fb7bf981ab8f90f377190076da100c39332ef340",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "sac_on_A": {
+      "checkpoint": "checkpoints/rl/sac_on_seed1_best.pt",
+      "sha256": "8d0ba294dcbe7d7ae5c1a5b6fe7f2be3277477f40b888accfeb783730359859e",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "sac_on_H": {
+      "checkpoint": "checkpoints/rl/sac_on_seed1_best.pt",
+      "sha256": "8d0ba294dcbe7d7ae5c1a5b6fe7f2be3277477f40b888accfeb783730359859e",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "ddpg_off_A": {
+      "checkpoint": "checkpoints/rl/ddpg_off_seed1_best.pt",
+      "sha256": "503a797a8fac7b0fb919e2a4f0cc2748274f9819b2dc6551b7f2931914e5f2fe",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "ddpg_off_H": {
+      "checkpoint": "checkpoints/rl/ddpg_off_seed1_best.pt",
+      "sha256": "503a797a8fac7b0fb919e2a4f0cc2748274f9819b2dc6551b7f2931914e5f2fe",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "ddpg_on_A": {
+      "checkpoint": "checkpoints/rl/ddpg_on_seed1_best.pt",
+      "sha256": "1320dcc15880e4f3fc0db64916bbc62fcb5bf5a53b4bc07e86eda5543022e4ce",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "ddpg_on_H": {
+      "checkpoint": "checkpoints/rl/ddpg_on_seed1_best.pt",
+      "sha256": "1320dcc15880e4f3fc0db64916bbc62fcb5bf5a53b4bc07e86eda5543022e4ce",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "ct_off_A": {
+      "checkpoint": "checkpoints/rl/ct_off_seed1_best.pt",
+      "sha256": "4d55e4136d6afc78dbbca1f93fc376462cb626d68df30a2c127e113bdc624c5c",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "ct_off_H": {
+      "checkpoint": "checkpoints/rl/ct_off_seed1_best.pt",
+      "sha256": "4d55e4136d6afc78dbbca1f93fc376462cb626d68df30a2c127e113bdc624c5c",
+      "mode": "switching",
+      "initial_regime": 0
+    },
+    "ct_on_A": {
+      "checkpoint": "checkpoints/rl/ct_on_seed1_best.pt",
+      "sha256": "6abea2862f6ccb608012c46c9deffc5fb75f01b7adfc408bdea5debf161d7415",
+      "mode": "switching",
+      "initial_regime": 1
+    },
+    "ct_on_H": {
+      "checkpoint": "checkpoints/rl/ct_on_seed1_best.pt",
+      "sha256": "6abea2862f6ccb608012c46c9deffc5fb75f01b7adfc408bdea5debf161d7415",
+      "mode": "switching",
+      "initial_regime": 0
+    }
+  },
+  "confidence_level": 0.9,
+  "method": "normal Monte Carlo interval conditional on selected fitted policy"
+}

@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-09-17T09:49:36.323914+00:00",
+  "scope": "Portable current-model core, frozen policy loading, numerical equivalence and bounded solver smoke checks.",
+  "device": "NVIDIA GeForce RTX 4070 SUPER",
+  "versions": {
+    "numpy": "2.0.1",
+    "scipy": "1.15.3",
+    "torch": "2.5.1",
+    "cuda_runtime": "11.8"
+  },
+  "source_sha256": {
+    "cascade_ai/kernel.py": "075a17c27b003380bbd3c09b83b1126869cc673e1b3dea862b1d96090038c53c",
+    "cascade_ai/nominal.py": "c1bef945aff5ed8311250e2055ee10da8985def62473af035e5ea373f024914f",
+    "cascade_ai/environment.py": "a6b0226554dbdfa797be3cd94da0e604cb6dd8017d01b6acfcbf948600ddad59",
+    "cascade_ai/oracle.py": "1960e4f11a023223583b5e5304befeb8cf62e1784afe114d0251ba27255f9fe7",
+    "cascade_ai/human.py": "67b7478990aaba83211d17a3e171244cca6255b9bee40e81aa97410a40a61d22"
+  },
+  "checkpoint_loading": {
+    "cpu": "passed",
+    "cuda": "passed",
+    "models": [
+      "nominal DGM",
+      "switching oracle DGM",
+      "fixed-Human DGM"
+    ],
+    "initial_nominal_action": 0.30080232024193115
+  },
+  "implementation_equivalence": {
+    "reference": "Frozen experiment implementation identified in metadata/source_artifacts.json",
+    "environment": {
+      "comparison": "bitwise exact",
+      "paths": 64,
+      "seed": 905010101,
+      "decision_steps": 160,
+      "microsteps_per_decision": 5,
+      "microsteps_per_path": 800,
+      "control_seed": 903,
+      "controls": "Uniform in [0,1] x [0,1] x [0,4] with a dedicated CUDA generator",
+      "identical": [
+        "initial states",
+        "all successor states",
+        "per-step rewards",
+        "done flags",
+        "all accumulated statistics",
+        "simulation validity audit"
+      ],
+      "maximum_realized_intensity": 1.5777146816253662
+    },
+    "features": {
+      "filters_on": "bitwise exact",
+      "filters_off": "bitwise exact"
+    },
+    "oracle_actions": {
+      "states": 64,
+      "comparison": "bitwise exact",
+      "states_description": "Simulated nonzero event filters and errors, alternating regimes, time ranging from 0 to 7.9"
+    },
+    "human_actions": {
+      "states": 64,
+      "comparison": "bitwise exact"
+    },
+    "nominal_actions": {
+      "comparison": "exact equality",
+      "time_points": 9,
+      "state_points": [
+        -100,
+        -12,
+        -1,
+        0,
+        1,
+        12,
+        100
+      ],
+      "coverage": [
+        "exported grid",
+        "affine-tail extrapolation"
+      ]
+    }
+  },
+  "oracle_checks": {
+    "hard_terminal": "passed",
+    "analytic_action_maximum": "passed",
+    "second_derivative_backpropagation": "passed",
+    "finite_parameter_gradients": "passed",
+    "state_mark_second_moment": 0.08583333333333333,
+    "polynomial_generator": {
+      "status": "passed",
+      "state_joint_jump_max_abs_error": 1.7881393432617188e-06,
+      "action_joint_jump_max_abs_error": 2.86102294921875e-06,
+      "full_generator_residual_max_abs_error": 3.814697265625e-06,
+      "tolerance": 0.0001
+    }
+  },
+  "human_checks": {
+    "hard_terminal": "passed",
+    "analytic_action_maximum": "passed",
+    "finite_parameter_gradients": "passed",
+    "no_switching": "passed",
+    "independence_from_recommendation_error_and_event_counts": "passed"
+  },
+  "fresh_training_smoke": {
+    "nominal": {
+      "optimizer_steps": 1,
+      "batch": 16,
+      "status": "passed",
+      "output": "runs/_smoke/nominal"
+    },
+    "oracle": {
+      "optimizer_steps": 1,
+      "batch": 16,
+      "status": "passed",
+      "development_rollout": false,
+      "output": "runs/_smoke/oracle"
+    },
+    "human": {
+      "optimizer_steps": 1,
+      "batch": 16,
+      "status": "passed",
+      "development_rollout": false,
+      "output": "runs/_smoke/human"
+    }
+  },
+  "frozen_checkpoints_modified": false,
+  "full_training_performed": false,
+  "limitations": [
+    "The bounded checks validate portability and preserved outputs, not convergence of new fits.",
+    "CPU and CUDA loading both passed; numerical equivalence with the frozen reference was evaluated on CUDA."
+  ]
+}

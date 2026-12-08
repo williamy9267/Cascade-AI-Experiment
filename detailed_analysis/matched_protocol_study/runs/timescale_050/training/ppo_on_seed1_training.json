@@ -1,0 +1,1166 @@
+{
+  "config": {
+    "method": "ppo",
+    "filters": true,
+    "mode": "switching",
+    "seed": 1,
+    "initial_nu": 0.1,
+    "worlds": 1024,
+    "transitions": 15728640,
+    "minimum_transitions": 11796480,
+    "matched_transitions": 3932160,
+    "decay_end": 11796480,
+    "validate_every": 786432,
+    "validation_worlds": 1024,
+    "replay": 262144,
+    "warmup": 32,
+    "updates": 2,
+    "tau": 0.005,
+    "alpha_lr": 0.0003,
+    "hidden": 128,
+    "batch": 4096,
+    "rollout": 32,
+    "epochs": 4,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "reward_scale": 50.0,
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "entropy": 0.003,
+    "dt": 0.01,
+    "decision_dt": 0.05,
+    "plateau_checks": 5,
+    "plateau_mean_range": 0.15,
+    "plateau_start_range": 0.2,
+    "device": "cuda"
+  },
+  "history": [
+    {
+      "transitions": 786432,
+      "seconds": 57.729871399999865,
+      "validation_AI": {
+        "mean": -101.18546894192696,
+        "se": 0.5105580476598295,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -101.04958029091358,
+        "se": 0.38036803982202205,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -101.11752461642027,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -101.11752461642027,
+      "actor_lr": 0.0003,
+      "critic_lr": 0.0005,
+      "episode_starts": {
+        "AI": 2560,
+        "Human": 2560
+      },
+      "completed_episodes": {
+        "AI": 2048,
+        "Human": 2048
+      },
+      "actor_updates": 768,
+      "critic_updates": 768,
+      "actor_loss": -0.007518908008933067,
+      "critic_loss": 0.0015782873379066586,
+      "approx_kl": 0.003138899803161621,
+      "sample_logprob_difference": 0.0037111379206180573,
+      "clip_fraction": 0.021881103515625,
+      "entropy_gaussian": 2.1612627506256104,
+      "explained_variance": 0.8485546112060547,
+      "explained_variance_AI": 0.8116317987442017,
+      "explained_variance_Human": 0.9236840605735779,
+      "rollout_observations_AI": 21103,
+      "rollout_observations_Human": 11665,
+      "actor_gradient_norm_max": 0.1967872977256775,
+      "critic_gradient_norm_max": 0.02655581198632717,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 1572864,
+      "seconds": 120.53824009999994,
+      "validation_AI": {
+        "mean": -99.81577029824257,
+        "se": 0.46552745648334054,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -99.14011968672276,
+        "se": 0.28947303987288747,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -99.47794499248266,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -99.47794499248266,
+      "actor_lr": 0.0003,
+      "critic_lr": 0.0005,
+      "episode_starts": {
+        "AI": 5120,
+        "Human": 5120
+      },
+      "completed_episodes": {
+        "AI": 4608,
+        "Human": 4608
+      },
+      "actor_updates": 1536,
+      "critic_updates": 1536,
+      "actor_loss": -0.008318202570080757,
+      "critic_loss": 0.0014069958124309778,
+      "approx_kl": 0.004802238196134567,
+      "sample_logprob_difference": 0.005298651289194822,
+      "clip_fraction": 0.042694091796875,
+      "entropy_gaussian": 2.18969464302063,
+      "explained_variance": 0.8597705364227295,
+      "explained_variance_AI": 0.809555172920227,
+      "explained_variance_Human": 0.9213240146636963,
+      "rollout_observations_AI": 14850,
+      "rollout_observations_Human": 17918,
+      "actor_gradient_norm_max": 0.20610831677913666,
+      "critic_gradient_norm_max": 0.016634555533528328,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 2359296,
+      "seconds": 179.5518598000001,
+      "validation_AI": {
+        "mean": -98.94344279170036,
+        "se": 0.43119384440345254,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -98.03622778505087,
+        "se": 0.29522871568742914,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -98.48983528837562,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -98.48983528837562,
+      "actor_lr": 0.0003,
+      "critic_lr": 0.0005,
+      "episode_starts": {
+        "AI": 7680,
+        "Human": 7680
+      },
+      "completed_episodes": {
+        "AI": 7168,
+        "Human": 7168
+      },
+      "actor_updates": 2304,
+      "critic_updates": 2304,
+      "actor_loss": -0.008099923841655254,
+      "critic_loss": 0.002157919341698289,
+      "approx_kl": 0.003616147907450795,
+      "sample_logprob_difference": 0.003929345402866602,
+      "clip_fraction": 0.024810791015625,
+      "entropy_gaussian": 2.1854066848754883,
+      "explained_variance": 0.8118830919265747,
+      "explained_variance_AI": 0.7190104722976685,
+      "explained_variance_Human": 0.901814877986908,
+      "rollout_observations_AI": 18094,
+      "rollout_observations_Human": 14674,
+      "actor_gradient_norm_max": 0.243760883808136,
+      "critic_gradient_norm_max": 0.031782642006874084,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 3145728,
+      "seconds": 238.78043839999987,
+      "validation_AI": {
+        "mean": -97.56694904714823,
+        "se": 0.37968073599622487,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -97.30967941135168,
+        "se": 0.24368440565458233,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -97.43831422924995,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -97.43831422924995,
+      "actor_lr": 0.0003,
+      "critic_lr": 0.0005,
+      "episode_starts": {
+        "AI": 10240,
+        "Human": 10240
+      },
+      "completed_episodes": {
+        "AI": 9728,
+        "Human": 9728
+      },
+      "actor_updates": 3072,
+      "critic_updates": 3072,
+      "actor_loss": -0.008646003901958466,
+      "critic_loss": 0.0011176024563610554,
+      "approx_kl": 0.0036963962484151125,
+      "sample_logprob_difference": 0.003858305048197508,
+      "clip_fraction": 0.0321044921875,
+      "entropy_gaussian": 2.457263231277466,
+      "explained_variance": 0.8358773589134216,
+      "explained_variance_AI": 0.7383208274841309,
+      "explained_variance_Human": 0.938323974609375,
+      "rollout_observations_AI": 15249,
+      "rollout_observations_Human": 17519,
+      "actor_gradient_norm_max": 0.23152849078178406,
+      "critic_gradient_norm_max": 0.026135623455047607,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 3932160,
+      "seconds": 297.6487558000001,
+      "validation_AI": {
+        "mean": -97.9605433344841,
+        "se": 0.4111217303195604,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -97.19787200540304,
+        "se": 0.26577912247774405,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -97.57920766994357,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -97.57920766994357,
+      "actor_lr": 0.0003,
+      "critic_lr": 0.0005,
+      "episode_starts": {
+        "AI": 12800,
+        "Human": 12800
+      },
+      "completed_episodes": {
+        "AI": 12288,
+        "Human": 12288
+      },
+      "actor_updates": 3840,
+      "critic_updates": 3840,
+      "actor_loss": -0.008974538184702396,
+      "critic_loss": 0.0016339391004294157,
+      "approx_kl": 0.011201046407222748,
+      "sample_logprob_difference": 0.01201660092920065,
+      "clip_fraction": 0.086181640625,
+      "entropy_gaussian": 2.3697702884674072,
+      "explained_variance": 0.6830443143844604,
+      "explained_variance_AI": 0.6777204275131226,
+      "explained_variance_Human": 0.9271585941314697,
+      "rollout_observations_AI": 12582,
+      "rollout_observations_Human": 20186,
+      "actor_gradient_norm_max": 0.444648802280426,
+      "critic_gradient_norm_max": 0.08456101268529892,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 4718592,
+      "seconds": 355.8577127000001,
+      "validation_AI": {
+        "mean": -96.95458009094,
+        "se": 0.36420854997673185,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -97.07700708508492,
+        "se": 0.24190791940674383,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -97.01579358801246,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -97.01579358801246,
+      "actor_lr": 0.0002933926296998457,
+      "critic_lr": 0.0004889877161664096,
+      "episode_starts": {
+        "AI": 14848,
+        "Human": 14848
+      },
+      "completed_episodes": {
+        "AI": 14336,
+        "Human": 14336
+      },
+      "actor_updates": 4608,
+      "critic_updates": 4608,
+      "actor_loss": -0.009803333319723606,
+      "critic_loss": 0.0016872863052412868,
+      "approx_kl": 0.004191371612250805,
+      "sample_logprob_difference": 0.0037304931320250034,
+      "clip_fraction": 0.03607177734375,
+      "entropy_gaussian": 2.7342445850372314,
+      "explained_variance": 0.8822734355926514,
+      "explained_variance_AI": 0.6199222803115845,
+      "explained_variance_Human": 0.8831406831741333,
+      "rollout_observations_AI": 10979,
+      "rollout_observations_Human": 21789,
+      "actor_gradient_norm_max": 0.36443498730659485,
+      "critic_gradient_norm_max": 0.020649457350373268,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 5505024,
+      "seconds": 417.1328737000001,
+      "validation_AI": {
+        "mean": -96.19275147467852,
+        "se": 0.3344290484046568,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.7469521984458,
+        "se": 0.21899360409550775,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -96.46985183656216,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -96.46985183656216,
+      "actor_lr": 0.00027421729424061787,
+      "critic_lr": 0.00045702882373436317,
+      "episode_starts": {
+        "AI": 17408,
+        "Human": 17408
+      },
+      "completed_episodes": {
+        "AI": 16896,
+        "Human": 16896
+      },
+      "actor_updates": 5376,
+      "critic_updates": 5376,
+      "actor_loss": -0.010158129967749119,
+      "critic_loss": 0.0006945938803255558,
+      "approx_kl": 0.00362574914470315,
+      "sample_logprob_difference": 0.0035897865891456604,
+      "clip_fraction": 0.0277099609375,
+      "entropy_gaussian": 2.9454779624938965,
+      "explained_variance": 0.9130187034606934,
+      "explained_variance_AI": 0.8282461166381836,
+      "explained_variance_Human": 0.9399349689483643,
+      "rollout_observations_AI": 5946,
+      "rollout_observations_Human": 26822,
+      "actor_gradient_norm_max": 0.2800908386707306,
+      "critic_gradient_norm_max": 0.0037934465799480677,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 6291456,
+      "seconds": 476.6429522000001,
+      "validation_AI": {
+        "mean": -96.34043923765421,
+        "se": 0.3516732717714533,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.74753972887993,
+        "se": 0.22608105672232057,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -96.54398948326707,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -96.54398948326707,
+      "actor_lr": 0.00024435100905948387,
+      "critic_lr": 0.0004072516817658065,
+      "episode_starts": {
+        "AI": 19968,
+        "Human": 19968
+      },
+      "completed_episodes": {
+        "AI": 19456,
+        "Human": 19456
+      },
+      "actor_updates": 6144,
+      "critic_updates": 6144,
+      "actor_loss": -0.009470894001424313,
+      "critic_loss": 0.0011379380011931062,
+      "approx_kl": 0.003601180389523506,
+      "sample_logprob_difference": 0.0031384495086967945,
+      "clip_fraction": 0.028289794921875,
+      "entropy_gaussian": 2.706467628479004,
+      "explained_variance": 0.8746715188026428,
+      "explained_variance_AI": 0.7812726497650146,
+      "explained_variance_Human": 0.9414277672767639,
+      "rollout_observations_AI": 12644,
+      "rollout_observations_Human": 20124,
+      "actor_gradient_norm_max": 0.24568988382816315,
+      "critic_gradient_norm_max": 0.011804196983575821,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 7077888,
+      "seconds": 536.6478123999998,
+      "validation_AI": {
+        "mean": -95.89638160169125,
+        "se": 0.3223667144395105,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.78916200250387,
+        "se": 0.2099802136332214,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -96.34277180209756,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -96.34277180209756,
+      "actor_lr": 0.00020671729424061788,
+      "critic_lr": 0.0003445288237343632,
+      "episode_starts": {
+        "AI": 22528,
+        "Human": 22528
+      },
+      "completed_episodes": {
+        "AI": 22016,
+        "Human": 22016
+      },
+      "actor_updates": 6912,
+      "critic_updates": 6912,
+      "actor_loss": -0.00859019160270691,
+      "critic_loss": 0.001099704415537417,
+      "approx_kl": 0.00314205139875412,
+      "sample_logprob_difference": 0.003018045797944069,
+      "clip_fraction": 0.02117919921875,
+      "entropy_gaussian": 2.6836822032928467,
+      "explained_variance": 0.849436342716217,
+      "explained_variance_AI": 0.764721691608429,
+      "explained_variance_Human": 0.9339229464530945,
+      "rollout_observations_AI": 14833,
+      "rollout_observations_Human": 17935,
+      "actor_gradient_norm_max": 0.20730245113372803,
+      "critic_gradient_norm_max": 0.012154797092080116,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 7864320,
+      "seconds": 597.6063108000001,
+      "validation_AI": {
+        "mean": -95.78081151098013,
+        "se": 0.3247480513438022,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.65287993848324,
+        "se": 0.21513728835122506,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -96.21684572473168,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -96.21684572473168,
+      "actor_lr": 0.000165,
+      "critic_lr": 0.000275,
+      "episode_starts": {
+        "AI": 25088,
+        "Human": 25088
+      },
+      "completed_episodes": {
+        "AI": 24576,
+        "Human": 24576
+      },
+      "actor_updates": 7680,
+      "critic_updates": 7680,
+      "actor_loss": -0.010674937628209591,
+      "critic_loss": 0.0005314733716659248,
+      "approx_kl": 0.003605931531637907,
+      "sample_logprob_difference": 0.004420392215251923,
+      "clip_fraction": 0.02581787109375,
+      "entropy_gaussian": 3.1404194831848145,
+      "explained_variance": 0.9356467723846436,
+      "explained_variance_AI": 0.8566563129425049,
+      "explained_variance_Human": 0.9579900503158569,
+      "rollout_observations_AI": 5923,
+      "rollout_observations_Human": 26845,
+      "actor_gradient_norm_max": 0.3553052544593811,
+      "critic_gradient_norm_max": 0.03238605707883835,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 8650752,
+      "seconds": 656.2022970999999,
+      "validation_AI": {
+        "mean": -95.83011627942324,
+        "se": 0.3258062142720208,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.8289178609848,
+        "se": 0.21284448624570332,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -96.32951707020402,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -96.32951707020402,
+      "actor_lr": 0.00012328270575938212,
+      "critic_lr": 0.0002054711762656369,
+      "episode_starts": {
+        "AI": 27136,
+        "Human": 27136
+      },
+      "completed_episodes": {
+        "AI": 26624,
+        "Human": 26624
+      },
+      "actor_updates": 8448,
+      "critic_updates": 8448,
+      "actor_loss": -0.009834681637585163,
+      "critic_loss": 0.0005824223044328392,
+      "approx_kl": 0.0025247447192668915,
+      "sample_logprob_difference": 0.0016916177701205015,
+      "clip_fraction": 0.01898193359375,
+      "entropy_gaussian": 2.984924554824829,
+      "explained_variance": 0.9281127452850342,
+      "explained_variance_AI": 0.8406373262405396,
+      "explained_variance_Human": 0.9485138058662415,
+      "rollout_observations_AI": 7268,
+      "rollout_observations_Human": 25500,
+      "actor_gradient_norm_max": 0.37959229946136475,
+      "critic_gradient_norm_max": 0.005293833091855049,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 9437184,
+      "seconds": 716.2060417,
+      "validation_AI": {
+        "mean": -95.6125821992755,
+        "se": 0.3099651517089874,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.64484218508005,
+        "se": 0.20702984042636147,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -96.12871219217777,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -96.12871219217777,
+      "actor_lr": 8.564899094051614e-05,
+      "critic_lr": 0.0001427483182341936,
+      "episode_starts": {
+        "AI": 29696,
+        "Human": 29696
+      },
+      "completed_episodes": {
+        "AI": 29184,
+        "Human": 29184
+      },
+      "actor_updates": 9216,
+      "critic_updates": 9216,
+      "actor_loss": -0.009289506822824478,
+      "critic_loss": 0.0006049412186257541,
+      "approx_kl": 0.002315341494977474,
+      "sample_logprob_difference": 0.0021131359972059727,
+      "clip_fraction": 0.013916015625,
+      "entropy_gaussian": 2.884589195251465,
+      "explained_variance": 0.9210776090621948,
+      "explained_variance_AI": 0.8414179682731628,
+      "explained_variance_Human": 0.9466575384140015,
+      "rollout_observations_AI": 6912,
+      "rollout_observations_Human": 25856,
+      "actor_gradient_norm_max": 0.3856028616428375,
+      "critic_gradient_norm_max": 0.004932026378810406,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 10223616,
+      "seconds": 776.4345304000001,
+      "validation_AI": {
+        "mean": -95.33528200536966,
+        "se": 0.30388029516880166,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.35679843276739,
+        "se": 0.20682264200270523,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.84604021906853,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.84604021906853,
+      "actor_lr": 5.578270575938211e-05,
+      "critic_lr": 9.297117626563687e-05,
+      "episode_starts": {
+        "AI": 32256,
+        "Human": 32256
+      },
+      "completed_episodes": {
+        "AI": 31744,
+        "Human": 31744
+      },
+      "actor_updates": 9984,
+      "critic_updates": 9984,
+      "actor_loss": -0.009292589500546455,
+      "critic_loss": 0.0008269316167570651,
+      "approx_kl": 0.003176488447934389,
+      "sample_logprob_difference": 0.0034061591140925884,
+      "clip_fraction": 0.024383544921875,
+      "entropy_gaussian": 2.820453405380249,
+      "explained_variance": 0.8976782560348511,
+      "explained_variance_AI": 0.8317512273788452,
+      "explained_variance_Human": 0.9409671425819397,
+      "rollout_observations_AI": 11242,
+      "rollout_observations_Human": 21526,
+      "actor_gradient_norm_max": 0.30866992473602295,
+      "critic_gradient_norm_max": 0.005863210652023554,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 11010048,
+      "seconds": 837.1050053000001,
+      "validation_AI": {
+        "mean": -95.27880340069532,
+        "se": 0.2998317708180966,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.34059704095125,
+        "se": 0.20629212739398542,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.80970022082329,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.80970022082329,
+      "actor_lr": 3.660737030015427e-05,
+      "critic_lr": 6.1012283833590465e-05,
+      "episode_starts": {
+        "AI": 34816,
+        "Human": 34816
+      },
+      "completed_episodes": {
+        "AI": 34304,
+        "Human": 34304
+      },
+      "actor_updates": 10752,
+      "critic_updates": 10752,
+      "actor_loss": -0.008711456321179867,
+      "critic_loss": 0.0011414006585255265,
+      "approx_kl": 0.000918793142773211,
+      "sample_logprob_difference": 0.0008483995916321874,
+      "clip_fraction": 0.004180908203125,
+      "entropy_gaussian": 2.767435073852539,
+      "explained_variance": 0.848650336265564,
+      "explained_variance_AI": 0.7738852500915527,
+      "explained_variance_Human": 0.928989052772522,
+      "rollout_observations_AI": 15064,
+      "rollout_observations_Human": 17704,
+      "actor_gradient_norm_max": 0.23601281642913818,
+      "critic_gradient_norm_max": 0.005533124320209026,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": false,
+        "stop": false,
+        "checks": 5,
+        "mean_range": null,
+        "AI_range": null,
+        "Human_range": null
+      }
+    },
+    {
+      "transitions": 11796480,
+      "seconds": 897.9213048999998,
+      "validation_AI": {
+        "mean": -95.12534604221582,
+        "se": 0.2980406018257706,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.19509257376194,
+        "se": 0.20654551583513303,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.66021930798888,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.66021930798888,
+      "actor_lr": 2.9999999999999997e-05,
+      "critic_lr": 5e-05,
+      "episode_starts": {
+        "AI": 37376,
+        "Human": 37376
+      },
+      "completed_episodes": {
+        "AI": 36864,
+        "Human": 36864
+      },
+      "actor_updates": 11520,
+      "critic_updates": 11520,
+      "actor_loss": -0.01038375310599804,
+      "critic_loss": 0.0004697175172623247,
+      "approx_kl": 0.0024741110391914845,
+      "sample_logprob_difference": 0.002767415251582861,
+      "clip_fraction": 0.012359619140625,
+      "entropy_gaussian": 3.3000972270965576,
+      "explained_variance": 0.9371132850646973,
+      "explained_variance_AI": 0.8753524422645569,
+      "explained_variance_Human": 0.9529062509536743,
+      "rollout_observations_AI": 5636,
+      "rollout_observations_Human": 27132,
+      "actor_gradient_norm_max": 0.38811689615249634,
+      "critic_gradient_norm_max": 0.005605815909802914,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.6692977622151375,
+        "AI_range": 0.7047702372074127,
+        "Human_range": 0.6338252872228622
+      }
+    },
+    {
+      "transitions": 12582912,
+      "seconds": 957.1195740000001,
+      "validation_AI": {
+        "mean": -95.0128024816513,
+        "se": 0.29714259869648496,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.13133203238249,
+        "se": 0.20603061263330383,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.5720672570169,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.5720672570169,
+      "actor_lr": 2.9999999999999997e-05,
+      "critic_lr": 5e-05,
+      "episode_starts": {
+        "AI": 39424,
+        "Human": 39424
+      },
+      "completed_episodes": {
+        "AI": 38912,
+        "Human": 38912
+      },
+      "actor_updates": 12288,
+      "critic_updates": 12288,
+      "actor_loss": -0.010928429663181305,
+      "critic_loss": 0.0006021109293214977,
+      "approx_kl": 0.0025354349054396152,
+      "sample_logprob_difference": 0.001598709961399436,
+      "clip_fraction": 0.018402099609375,
+      "entropy_gaussian": 3.4694600105285645,
+      "explained_variance": 0.9222210049629211,
+      "explained_variance_AI": 0.8439443111419678,
+      "explained_variance_Human": 0.9505919814109802,
+      "rollout_observations_AI": 7466,
+      "rollout_observations_Human": 25302,
+      "actor_gradient_norm_max": 0.4256480932235718,
+      "critic_gradient_norm_max": 0.003510579001158476,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.5566449351608753,
+        "AI_range": 0.5997797176241875,
+        "Human_range": 0.5135101526975632
+      }
+    },
+    {
+      "transitions": 13369344,
+      "seconds": 1018.4416473999997,
+      "validation_AI": {
+        "mean": -94.9234828799963,
+        "se": 0.28769794731982257,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.09543044865131,
+        "se": 0.20359100053345308,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.5094566643238,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.5094566643238,
+      "actor_lr": 2.9999999999999997e-05,
+      "critic_lr": 5e-05,
+      "episode_starts": {
+        "AI": 41984,
+        "Human": 41984
+      },
+      "completed_episodes": {
+        "AI": 41472,
+        "Human": 41472
+      },
+      "actor_updates": 13056,
+      "critic_updates": 13056,
+      "actor_loss": -0.010781604796648026,
+      "critic_loss": 0.0007137941429391503,
+      "approx_kl": 0.001623985473997891,
+      "sample_logprob_difference": 0.001983582740649581,
+      "clip_fraction": 0.005462646484375,
+      "entropy_gaussian": 3.4696497917175293,
+      "explained_variance": 0.9092693328857422,
+      "explained_variance_AI": 0.8354250192642212,
+      "explained_variance_Human": 0.9446864724159241,
+      "rollout_observations_AI": 9050,
+      "rollout_observations_Human": 23718,
+      "actor_gradient_norm_max": 0.3919585943222046,
+      "critic_gradient_norm_max": 0.004245698917657137,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.33658355474472046,
+        "AI_range": 0.4117991253733635,
+        "Human_range": 0.2613679841160774
+      }
+    },
+    {
+      "transitions": 14155776,
+      "seconds": 1078.7217383,
+      "validation_AI": {
+        "mean": -94.86108907312155,
+        "se": 0.2856167958575122,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.07624646276236,
+        "se": 0.20217058401268162,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.46866776794195,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.46866776794195,
+      "actor_lr": 2.9999999999999997e-05,
+      "critic_lr": 5e-05,
+      "episode_starts": {
+        "AI": 44544,
+        "Human": 44544
+      },
+      "completed_episodes": {
+        "AI": 44032,
+        "Human": 44032
+      },
+      "actor_updates": 13824,
+      "critic_updates": 13824,
+      "actor_loss": -0.011062858626246452,
+      "critic_loss": 0.0008194849942810833,
+      "approx_kl": 0.0017519081011414528,
+      "sample_logprob_difference": 0.001619393122382462,
+      "clip_fraction": 0.011871337890625,
+      "entropy_gaussian": 3.464364528656006,
+      "explained_variance": 0.8950425386428833,
+      "explained_variance_AI": 0.8303294777870178,
+      "explained_variance_Human": 0.9377380013465881,
+      "rollout_observations_AI": 11518,
+      "rollout_observations_Human": 21250,
+      "actor_gradient_norm_max": 0.2978239953517914,
+      "critic_gradient_norm_max": 0.005641884170472622,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.3410324528813362,
+        "AI_range": 0.41771432757377625,
+        "Human_range": 0.2643505781888962
+      }
+    },
+    {
+      "transitions": 14942208,
+      "seconds": 1137.560632,
+      "validation_AI": {
+        "mean": -94.75194082409143,
+        "se": 0.28697056056610626,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.06462550163269,
+        "se": 0.20038024145166114,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.40828316286206,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.40828316286206,
+      "actor_lr": 2.9999999999999997e-05,
+      "critic_lr": 5e-05,
+      "episode_starts": {
+        "AI": 47104,
+        "Human": 47104
+      },
+      "completed_episodes": {
+        "AI": 46592,
+        "Human": 46592
+      },
+      "actor_updates": 14592,
+      "critic_updates": 14592,
+      "actor_loss": -0.01016821339726448,
+      "critic_loss": 0.0010112548479810357,
+      "approx_kl": 0.0010377558646723628,
+      "sample_logprob_difference": 0.0009067108039744198,
+      "clip_fraction": 0.00372314453125,
+      "entropy_gaussian": 3.2971458435058594,
+      "explained_variance": 0.8600153923034668,
+      "explained_variance_AI": 0.8121852874755859,
+      "explained_variance_Human": 0.9167929887771606,
+      "rollout_observations_AI": 15923,
+      "rollout_observations_Human": 16845,
+      "actor_gradient_norm_max": 0.27228447794914246,
+      "critic_gradient_norm_max": 0.009123139083385468,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.2519361451268196,
+        "AI_range": 0.37340521812438965,
+        "Human_range": 0.13046707212924957
+      }
+    },
+    {
+      "transitions": 15728640,
+      "seconds": 1190.1594669999997,
+      "validation_AI": {
+        "mean": -94.7997849881649,
+        "se": 0.2848049571170622,
+        "n": 1024
+      },
+      "validation_Human": {
+        "mean": -96.11878062039614,
+        "se": 0.20096566416796421,
+        "n": 1024
+      },
+      "validation": {
+        "mean": -95.45928280428052,
+        "weight_AI": 0.5,
+        "weight_Human": 0.5
+      },
+      "mixture_mean": -95.45928280428052,
+      "actor_lr": 2.9999999999999997e-05,
+      "critic_lr": 5e-05,
+      "episode_starts": {
+        "AI": 49664,
+        "Human": 49664
+      },
+      "completed_episodes": {
+        "AI": 49152,
+        "Human": 49152
+      },
+      "actor_updates": 15360,
+      "critic_updates": 15360,
+      "actor_loss": -0.0133395129814744,
+      "critic_loss": 0.0004894976736977696,
+      "approx_kl": 0.0013686169404536486,
+      "sample_logprob_difference": 0.0011301545891910791,
+      "clip_fraction": 0.00836181640625,
+      "entropy_gaussian": 4.319725036621094,
+      "explained_variance": 0.9371755123138428,
+      "explained_variance_AI": 0.8817018866539001,
+      "explained_variance_Human": 0.9586282968521118,
+      "rollout_observations_AI": 8469,
+      "rollout_observations_Human": 24299,
+      "actor_gradient_norm_max": 0.4053601920604706,
+      "critic_gradient_norm_max": 0.006435910705476999,
+      "finite_gradients_and_losses": true,
+      "plateau": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.16378409415483475,
+        "AI_range": 0.2608616575598717,
+        "Human_range": 0.06670653074979782
+      }
+    }
+  ],
+  "best_validation_mean": -95.40828316286206,
+  "best_checkpoint_transitions": 14942208,
+  "actual_transitions": 15728640,
+  "training_seconds": 1190.1952073,
+  "training_environment_seed": 760000001,
+  "actor_initialization_seed": 760001000,
+  "validation_seed": 761000001,
+  "selection": "maximum equal-weight AI/Human development mean",
+  "initialization": "fresh random weights; no prior checkpoint loaded",
+  "episode_starts": {
+    "AI": 49664,
+    "Human": 49664
+  },
+  "completed_episodes": {
+    "AI": 49152,
+    "Human": 49152
+  },
+  "frozen_hashes": {
+    "environment": "1528e4d3d5320c0d66b84e3da048a2a9c20eac2dde838f4d5a367b1f3f132708",
+    "networks": "36e849322603d2ff53ca26bcb5db822c9e9e3a7c36e83e546a1a9a32561f1713",
+    "nominal": "41ab63e89072fdc46354870db0e4403c8202568ae98bfd85ae6af908f9b150a4"
+  },
+  "finite_gradients_and_losses": true,
+  "optimizer_updates": {
+    "actor": 15360,
+    "critic": 15360
+  },
+  "status": "complete",
+  "training_complete": true,
+  "observation": "public t,X,I,Z40,counts,current AI h; Human h masked, E and nominal m absent",
+  "reserved_confirmation_or_final_accessed": false,
+  "stop_reason": "maximum_transition_budget",
+  "stop_diagnostic": {
+    "eligible": true,
+    "stop": false,
+    "checks": 5,
+    "mean_range": 0.16378409415483475,
+    "AI_range": 0.2608616575598717,
+    "Human_range": 0.06670653074979782
+  },
+  "validity": {
+    "status": "passed",
+    "max_intensity": 4.404486179351807,
+    "dominating_rate": 32.0,
+    "slots": 10
+  },
+  "source_sha256": "06adc18d029488403dfb9687c95caffebad5ea2cd23ce82fa906b1dba2010723"
+}

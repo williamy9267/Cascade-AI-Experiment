@@ -1,0 +1,40 @@
+{
+  "source_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+  "source_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+  "source_best_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+  "source_best_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+  "source_transitions": 15728640,
+  "source_training_seconds": 793.2188754000235,
+  "cumulative_target": 19660800,
+  "scenario": null,
+  "continuation": "actor, critic, Adam, global RNG, simulator raw47 filters/state/statistics and environment RNG restored",
+  "exact_uninterrupted_resume": true,
+  "environment_reset": false,
+  "training_environment_seed": 760000001,
+  "reason": "Original tau=1 checkpoint contains all physical filter and simulator state; preserve fine grid and matched extra budget",
+  "restored_optimizer_learning_rates": {
+    "actor": 2.9999999999999997e-05,
+    "critic": 5e-05
+  },
+  "new_learning_rate_schedule": {
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0005,
+    "decay_start": 3932160,
+    "decay_end": 11796480
+  },
+  "objective_selection": "maximum equal-weight AI/Human development mean; prior best retained",
+  "prior_lineage": null,
+  "interrupted_episodes_at_boundary": {
+    "AI": 0,
+    "Human": 0
+  },
+  "simulator_state_restored": true,
+  "restored_environment_steps": 15360,
+  "restored_filter_coordinates": 40,
+  "policy_filter_coordinates": 40,
+  "proposal_slots": 10,
+  "source_development_reproduction_max_abs_error": {
+    "AI": 0.0,
+    "Human": 0.0
+  }
+}

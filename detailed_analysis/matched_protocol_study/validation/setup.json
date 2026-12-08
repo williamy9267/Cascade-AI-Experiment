@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "original_config_exact_match": true,
+  "baseline": {
+    "compatible": true,
+    "reasons": [],
+    "path": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+    "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+    "nominal_sha256": "41ab63e89072fdc46354870db0e4403c8202568ae98bfd85ae6af908f9b150a4",
+    "baseline_parity": [
+      {
+        "initial_regime": 0,
+        "exact_state_reward_and_stats": true
+      },
+      {
+        "initial_regime": 1,
+        "exact_state_reward_and_stats": true
+      }
+    ]
+  },
+  "infinite_kernel_mass": {
+    "0.5": 0.8101536451259083,
+    "1.0": 0.8101536451259083,
+    "2.0": 0.8101536451259083
+  },
+  "training_seed": 1,
+  "fresh_fits": 12,
+  "full_rollouts_per_fit": 480
+}

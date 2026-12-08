@@ -1,0 +1,35 @@
+% Requires \usepackage{booktabs}; other commands are standard LaTeX.
+\begin{table}[t]
+\centering
+\small
+\caption{Incident counts and realized switches in the original experiment.}
+\label{tab:original-incidents}
+\begin{tabular}{llrrrr}
+\toprule
+Method & Start & State incidents & Action incidents & Total incidents & Switches \\
+\midrule
+Oracle (HJB/DGM) & AI & \shortstack[r]{3.072\\{\scriptsize [3.027, 3.117]}} & \shortstack[r]{2.181\\{\scriptsize [2.141, 2.222]}} & \shortstack[r]{5.253\\{\scriptsize [5.194, 5.312]}} & \shortstack[r]{1.642\\{\scriptsize [1.611, 1.672]}} \\
+Oracle (HJB/DGM) & Human & \shortstack[r]{3.044\\{\scriptsize [3.000, 3.089]}} & \shortstack[r]{2.159\\{\scriptsize [2.119, 2.199]}} & \shortstack[r]{5.203\\{\scriptsize [5.145, 5.262]}} & \shortstack[r]{2.398\\{\scriptsize [2.364, 2.432]}} \\
+Hawkes-PPO & AI & \shortstack[r]{3.140\\{\scriptsize [3.094, 3.186]}} & \shortstack[r]{2.257\\{\scriptsize [2.214, 2.299]}} & \shortstack[r]{5.396\\{\scriptsize [5.335, 5.458]}} & \shortstack[r]{1.457\\{\scriptsize [1.430, 1.484]}} \\
+Hawkes-PPO & Human & \shortstack[r]{3.079\\{\scriptsize [3.034, 3.124]}} & \shortstack[r]{2.204\\{\scriptsize [2.162, 2.245]}} & \shortstack[r]{5.283\\{\scriptsize [5.223, 5.343]}} & \shortstack[r]{2.013\\{\scriptsize [1.981, 2.044]}} \\
+PPO & AI & \shortstack[r]{3.140\\{\scriptsize [3.093, 3.187]}} & \shortstack[r]{2.246\\{\scriptsize [2.204, 2.288]}} & \shortstack[r]{5.385\\{\scriptsize [5.323, 5.448]}} & \shortstack[r]{1.049\\{\scriptsize [1.032, 1.066]}} \\
+PPO & Human & \shortstack[r]{2.954\\{\scriptsize [2.910, 2.998]}} & \shortstack[r]{2.094\\{\scriptsize [2.055, 2.133]}} & \shortstack[r]{5.048\\{\scriptsize [4.990, 5.106]}} & \shortstack[r]{0.568\\{\scriptsize [0.544, 0.592]}} \\
+Hawkes-SAC & AI & \shortstack[r]{3.353\\{\scriptsize [3.301, 3.404]}} & \shortstack[r]{2.440\\{\scriptsize [2.393, 2.486]}} & \shortstack[r]{5.792\\{\scriptsize [5.723, 5.862]}} & \shortstack[r]{3.659\\{\scriptsize [3.608, 3.711]}} \\
+Hawkes-SAC & Human & \shortstack[r]{3.326\\{\scriptsize [3.275, 3.376]}} & \shortstack[r]{2.410\\{\scriptsize [2.364, 2.456]}} & \shortstack[r]{5.736\\{\scriptsize [5.667, 5.804]}} & \shortstack[r]{3.888\\{\scriptsize [3.840, 3.936]}} \\
+SAC & AI & \shortstack[r]{3.262\\{\scriptsize [3.213, 3.311]}} & \shortstack[r]{2.317\\{\scriptsize [2.274, 2.360]}} & \shortstack[r]{5.579\\{\scriptsize [5.516, 5.643]}} & \shortstack[r]{1.507\\{\scriptsize [1.471, 1.543]}} \\
+SAC & Human & \shortstack[r]{3.251\\{\scriptsize [3.203, 3.299]}} & \shortstack[r]{2.311\\{\scriptsize [2.268, 2.353]}} & \shortstack[r]{5.562\\{\scriptsize [5.498, 5.625]}} & \shortstack[r]{2.604\\{\scriptsize [2.566, 2.643]}} \\
+Hawkes-DDPG & AI & \shortstack[r]{3.493\\{\scriptsize [3.439, 3.548]}} & \shortstack[r]{2.556\\{\scriptsize [2.507, 2.606]}} & \shortstack[r]{6.050\\{\scriptsize [5.975, 6.125]}} & \shortstack[r]{2.313\\{\scriptsize [2.268, 2.359]}} \\
+Hawkes-DDPG & Human & \shortstack[r]{3.468\\{\scriptsize [3.414, 3.522]}} & \shortstack[r]{2.528\\{\scriptsize [2.479, 2.578]}} & \shortstack[r]{5.996\\{\scriptsize [5.922, 6.071]}} & \shortstack[r]{3.115\\{\scriptsize [3.069, 3.161]}} \\
+DDPG & AI & \shortstack[r]{3.323\\{\scriptsize [3.274, 3.372]}} & \shortstack[r]{2.395\\{\scriptsize [2.350, 2.439]}} & \shortstack[r]{5.718\\{\scriptsize [5.654, 5.782]}} & \shortstack[r]{2.512\\{\scriptsize [2.455, 2.569]}} \\
+DDPG & Human & \shortstack[r]{3.314\\{\scriptsize [3.265, 3.363]}} & \shortstack[r]{2.391\\{\scriptsize [2.347, 2.436]}} & \shortstack[r]{5.705\\{\scriptsize [5.641, 5.769]}} & \shortstack[r]{3.483\\{\scriptsize [3.425, 3.541]}} \\
+Hawkes-CT-DDPG & AI & \shortstack[r]{3.755\\{\scriptsize [3.692, 3.817]}} & \shortstack[r]{2.792\\{\scriptsize [2.733, 2.850]}} & \shortstack[r]{6.546\\{\scriptsize [6.454, 6.638]}} & \shortstack[r]{0.393\\{\scriptsize [0.378, 0.407]}} \\
+Hawkes-CT-DDPG & Human & \shortstack[r]{3.235\\{\scriptsize [3.185, 3.285]}} & \shortstack[r]{2.336\\{\scriptsize [2.291, 2.382]}} & \shortstack[r]{5.571\\{\scriptsize [5.501, 5.640]}} & \shortstack[r]{0.171\\{\scriptsize [0.159, 0.182]}} \\
+CT-DDPG & AI & \shortstack[r]{3.741\\{\scriptsize [3.679, 3.803]}} & \shortstack[r]{2.763\\{\scriptsize [2.706, 2.820]}} & \shortstack[r]{6.504\\{\scriptsize [6.414, 6.595]}} & \shortstack[r]{0.722\\{\scriptsize [0.700, 0.743]}} \\
+CT-DDPG & Human & \shortstack[r]{3.428\\{\scriptsize [3.372, 3.484]}} & \shortstack[r]{2.516\\{\scriptsize [2.465, 2.567]}} & \shortstack[r]{5.944\\{\scriptsize [5.863, 6.024]}} & \shortstack[r]{0.720\\{\scriptsize [0.698, 0.742]}} \\
+Pure AI & AI & \shortstack[r]{3.891\\{\scriptsize [3.826, 3.956]}} & \shortstack[r]{2.905\\{\scriptsize [2.844, 2.966]}} & \shortstack[r]{6.796\\{\scriptsize [6.700, 6.892]}} & \shortstack[r]{0.000\\{\scriptsize [0.000, 0.000]}} \\
+Pure Human (DGM) & Human & \shortstack[r]{2.884\\{\scriptsize [2.841, 2.926]}} & \shortstack[r]{2.043\\{\scriptsize [2.005, 2.082]}} & \shortstack[r]{4.927\\{\scriptsize [4.870, 4.984]}} & \shortstack[r]{0.000\\{\scriptsize [0.000, 0.000]}} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.98\linewidth}{\footnotesize Means and 90\% normal Monte Carlo confidence intervals use 4,096 held-out paths per compatible method/start, conditional on one selected fitted policy. Each RL variant has one training seed; intervals do not measure across-seed variation. Fixed AI/Human appear only in their compatible initial regime. DGM policies are approximate, not certified optima. Terminal quality is X\_T, not g(X\_T).}
+\end{table}

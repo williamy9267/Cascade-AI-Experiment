@@ -1,0 +1,9 @@
+method,seed,completed_transitions,selected_transitions,final_objective_window_range,final_Human_window_range,diagnostic_passed,inference
+Hawkes-PPO,1,15728640,15728640,0.168026652187109,0.22077154368162155,False,Selected finite-budget policy; not a convergence guarantee
+PPO,1,15728640,15728640,0.11951276287436485,0.10380634665489197,True,Selected finite-budget policy; not a convergence guarantee
+Hawkes-SAC,1,15728640,7077888,,,,Selected finite-budget policy; not a convergence guarantee
+SAC,1,15728640,8650752,,,,Selected finite-budget policy; not a convergence guarantee
+Hawkes-DDPG,1,15728640,7864320,,,,Selected finite-budget policy; not a convergence guarantee
+DDPG,1,15728640,10223616,,,,Selected finite-budget policy; not a convergence guarantee
+Hawkes-CT-DDPG,1,15728640,2949120,,,,Selected finite-budget policy; not a convergence guarantee
+CT-DDPG,1,15728640,983040,,,,Selected finite-budget policy; not a convergence guarantee

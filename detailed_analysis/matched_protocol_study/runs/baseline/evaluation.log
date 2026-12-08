@@ -1,0 +1,2 @@
+{"evaluation": "baseline", "start": "AI", "mean_objective": -93.6076889038086, "decomposition_max_error": 0.00018139183521270752, "validity": [{"status": "passed", "max_intensity": 2.0323421955108643, "dominating_rate": 32.0, "slots": 10}], "n": 4096}
+{"evaluation": "baseline", "start": "Human", "mean_objective": -94.67607879638672, "decomposition_max_error": 0.0001665651798248291, "validity": [{"status": "passed", "max_intensity": 2.0323421955108643, "dominating_rate": 32.0, "slots": 10}], "n": 4096}

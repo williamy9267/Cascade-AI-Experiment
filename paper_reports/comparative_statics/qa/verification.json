@@ -1,0 +1,29 @@
+{
+  "notebook_valid": true,
+  "executed_code_cells": 14,
+  "errors": 0,
+  "source_hashes_verified": true,
+  "cross_grid_reference_hashes_verified": true,
+  "pdfs_rendered_and_visually_inspected": [
+    "main_table",
+    "appendix_oversight_responses",
+    "appendix_physical_responses",
+    "appendix_economic_responses",
+    "appendix_robustness_controls",
+    "appendix_robustness_outcomes",
+    "appendix_reward_decomposition",
+    "appendix_baseline_event_alignment",
+    "appendix_risk_selection"
+  ],
+  "layout_corrections": [
+    "Compacted main table to seven by six-and-a-half inches",
+    "Separated economic-figure legend and column titles"
+  ],
+  "scientific_corrections": [
+    "Mean path volatility correctly distinguished from quadratic variation",
+    "Stabilization attributed to training runs, including two selected earlier checkpoints",
+    "Common-grid diagnostic establishes remaining optimization sensitivity"
+  ],
+  "main_table_rows": 26,
+  "appendix_interval_rows": 182
+}

@@ -1,0 +1,34 @@
+{
+  "off": {
+    "bitwise_equal_next_state_reward_done_stats": true,
+    "source_steps": 15360,
+    "source_transitions": 15728640,
+    "filters": false,
+    "feature_shape": [
+      1024,
+      46
+    ],
+    "validity": {
+      "status": "passed",
+      "max_intensity": 2.8282470703125,
+      "dominating_rate": 32.0,
+      "slots": 10
+    }
+  },
+  "on": {
+    "bitwise_equal_next_state_reward_done_stats": true,
+    "source_steps": 15360,
+    "source_transitions": 15728640,
+    "filters": true,
+    "feature_shape": [
+      1024,
+      46
+    ],
+    "validity": {
+      "status": "passed",
+      "max_intensity": 2.788219928741455,
+      "dominating_rate": 32.0,
+      "slots": 10
+    }
+  }
+}

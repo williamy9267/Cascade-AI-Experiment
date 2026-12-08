@@ -1,0 +1,18 @@
+\begin{table}
+\caption{Baseline policies evaluated on both numerical grids. Each row uses 4,096 independent paths; the two policies share random streams within a grid.}
+\label{tab:baseline-grid}
+\begin{tabular}{lllrrrr}
+\toprule
+Trained policy & Evaluation grid & Start & Objective & Human (\%) & Incidents & Quality \\
+\midrule
+original & fine & AI & -93.741 & 46.232 & 5.502 & 1.807 \\
+original & fine & Human & -94.814 & 58.599 & 5.386 & 1.879 \\
+original & coarse & AI & -93.785 & 45.307 & 5.530 & 1.781 \\
+original & coarse & Human & -94.942 & 57.577 & 5.429 & 1.850 \\
+comparative & fine & AI & -94.167 & 45.482 & 5.602 & 1.488 \\
+comparative & fine & Human & -95.573 & 70.169 & 5.343 & 1.650 \\
+comparative & coarse & AI & -94.136 & 44.203 & 5.630 & 1.464 \\
+comparative & coarse & Human & -95.732 & 69.478 & 5.403 & 1.630 \\
+\bottomrule
+\end{tabular}
+\end{table}

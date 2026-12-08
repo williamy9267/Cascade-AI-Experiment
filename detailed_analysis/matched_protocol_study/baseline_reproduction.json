@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "evaluation_signature": "c1ba899066fb18b1978925625bb07104763e57e83f2a60ea8f74dc56784ba49c",
+  "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+  "paths_per_start": 4096,
+  "evaluation_seed": 783000000,
+  "comparison": "All original per-path metrics",
+  "tolerance": {
+    "rtol": 1e-06,
+    "atol": 1e-05
+  },
+  "evaluation_precision": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest"
+  },
+  "starts": {
+    "AI": {
+      "max_abs_error_by_field": {
+        "value": 0.0,
+        "qv": 0.0,
+        "qv_diff": 0.0,
+        "qv_jump": 0.0,
+        "operating": 0.0,
+        "running": 0.0,
+        "rate_cost": 0.0,
+        "switch_cost": 0.0,
+        "human_time": 0.0,
+        "switches": 0.0,
+        "human_a": 0.0,
+        "human_e": 0.0,
+        "human_nu": 0.0,
+        "ai_nu": 0.0,
+        "state_events": 0.0,
+        "action_events": 0.0,
+        "h_negative_time": 0.0,
+        "x": 0.0,
+        "h": 0.0,
+        "E": 0.0,
+        "terminal_project": 0.0,
+        "human_fraction": 0.0,
+        "volatility": 0.0
+      },
+      "reference_sha256": "878a5cad969fe9e2985f0b8ec1e15f8a69042d736ff1f19062892e1a1e5f12d5",
+      "evaluation_sha256": "cbd4ae7ab08b339503c2fc066870b4310ea76ea550a07055de7299f526f0afe5"
+    },
+    "Human": {
+      "max_abs_error_by_field": {
+        "value": 0.0,
+        "qv": 0.0,
+        "qv_diff": 0.0,
+        "qv_jump": 0.0,
+        "operating": 0.0,
+        "running": 0.0,
+        "rate_cost": 0.0,
+        "switch_cost": 0.0,
+        "human_time": 0.0,
+        "switches": 0.0,
+        "human_a": 0.0,
+        "human_e": 0.0,
+        "human_nu": 0.0,
+        "ai_nu": 0.0,
+        "state_events": 0.0,
+        "action_events": 0.0,
+        "h_negative_time": 0.0,
+        "x": 0.0,
+        "h": 0.0,
+        "E": 0.0,
+        "terminal_project": 0.0,
+        "human_fraction": 0.0,
+        "volatility": 0.0
+      },
+      "reference_sha256": "58cade8f32708b08f2694b62ba6de9389562dca0962383331e5ecd7707018540",
+      "evaluation_sha256": "bd3677a19c52a8d436121f38dfc442eb3ef7fc780c83f6fd941151eff6db004e"
+    }
+  }
+}

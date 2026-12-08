@@ -1,0 +1,167 @@
+{
+  "description": "Figures referenced by updated matched-protocol draft. Original root PNG files preserved. Baseline grid diagnostic excluded as obsolete for this matched-protocol study.",
+  "original_figures": "Original comparison and sample_path use existing paired report exports generated from native plotting functions and original data; report export padding differs slightly from preserved manuscript root PNG files.",
+  "matched_results_source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports",
+  "files": [
+    {
+      "stem": "comparison",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\paper_reports\\original_comparison\\figures\\comparison.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\comparison.pdf",
+      "sha256": "980f72ec33d760f35341955b23cb5fae5199b6a1f0bd6a6839180e9e071bfc26",
+      "bytes": 31502
+    },
+    {
+      "stem": "comparison",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\paper_reports\\original_comparison\\figures\\comparison.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\comparison.png",
+      "sha256": "2f26bf649dfed82e270ca2653d0581c26b4b6e142f603c4556d1ced901c2e4a0",
+      "bytes": 195647
+    },
+    {
+      "stem": "sample_path",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\paper_reports\\original_comparison\\figures\\sample_path.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\sample_path.pdf",
+      "sha256": "19a034f603864b1bd710750524d59a08d9c49079cae3840de81bff839bdc2ea2",
+      "bytes": 55373
+    },
+    {
+      "stem": "sample_path",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\paper_reports\\original_comparison\\figures\\sample_path.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\sample_path.png",
+      "sha256": "9fa451fabbd2996c33f0241930428c6581d368aae983d0b64ad92f60d8ef415b",
+      "bytes": 461348
+    },
+    {
+      "stem": "appendix_oversight_responses",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_oversight_responses.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_oversight_responses.pdf",
+      "sha256": "20997a3f0f32fa88cf29c39c7f4a5e2873a84097f3d8dc7aea9fa20c9df7dba9",
+      "bytes": 26645
+    },
+    {
+      "stem": "appendix_oversight_responses",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_oversight_responses.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_oversight_responses.png",
+      "sha256": "4b1cdd6119c7ac17737e473b0d319e4069731a28270157b9af166079fafece47",
+      "bytes": 264865
+    },
+    {
+      "stem": "appendix_physical_responses",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_physical_responses.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_physical_responses.pdf",
+      "sha256": "45820c653aa08a48a4d1e01d023af909024a0a2773907a6e9bb6b4442088ea87",
+      "bytes": 26748
+    },
+    {
+      "stem": "appendix_physical_responses",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_physical_responses.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_physical_responses.png",
+      "sha256": "250075f9875583141750a40921e424a782fae85bdd740fbec2cf9b2bdbd6a19c",
+      "bytes": 245549
+    },
+    {
+      "stem": "appendix_economic_responses",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_economic_responses.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_economic_responses.pdf",
+      "sha256": "7271293a5f043983373436ebe38b74409347a1e42a0ea1828dbbdcc450316413",
+      "bytes": 21895
+    },
+    {
+      "stem": "appendix_economic_responses",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_economic_responses.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_economic_responses.png",
+      "sha256": "ba4d36e7e7d0351db9334cea6c3bf50c5248ad35c6e4c21f0d87ba58f0a0caab",
+      "bytes": 181682
+    },
+    {
+      "stem": "appendix_reward_decomposition",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_reward_decomposition.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_reward_decomposition.pdf",
+      "sha256": "5c6a9dd41e5fa57155be3d1a671f6ecba9dfc1932417f99e72787dd252483868",
+      "bytes": 18161
+    },
+    {
+      "stem": "appendix_reward_decomposition",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_reward_decomposition.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_reward_decomposition.png",
+      "sha256": "b369ec9bba4ad569fb23bd3422f99a9533865ce8a2d223f9f108df7dd171b4b7",
+      "bytes": 154441
+    },
+    {
+      "stem": "appendix_baseline_event_alignment",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_baseline_event_alignment.pdf",
+      "sha256": "d5b547df305ccb294f5dd3fa1f99f4cd9651be9d647de5099ab8429cf9d8d351",
+      "bytes": 44704
+    },
+    {
+      "stem": "appendix_baseline_event_alignment",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_baseline_event_alignment.png",
+      "sha256": "f08dff5969af044f679bd3e4f252ca1f5bffdd670770e981c37bf17442244f0f",
+      "bytes": 416064
+    },
+    {
+      "stem": "appendix_risk_selection",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_risk_selection.pdf",
+      "sha256": "cf635de9046f4a7255c0b923240087a1ce25146a219a3dca22089eda615fdfd7",
+      "bytes": 15526
+    },
+    {
+      "stem": "appendix_risk_selection",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_risk_selection.png",
+      "sha256": "e7a50c7a4172d72f5af31f63fffbf2ce0ba08e83e838a0f864218cd99c20a8aa",
+      "bytes": 147091
+    },
+    {
+      "stem": "appendix_robustness_controls",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_controls.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_robustness_controls.pdf",
+      "sha256": "8970464647d7efbcc240bcd3a0f33eb3dc58e3eb08fd0a56d24848e61c3f14b1",
+      "bytes": 19887
+    },
+    {
+      "stem": "appendix_robustness_controls",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_controls.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_robustness_controls.png",
+      "sha256": "c92cd1341b0807e5b0ec2be853d35b7c91e0f322ccd9908b3f3308ab6bde6285",
+      "bytes": 265956
+    },
+    {
+      "stem": "appendix_robustness_outcomes",
+      "format": "pdf",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_outcomes.pdf",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.pdf\\appendix_robustness_outcomes.pdf",
+      "sha256": "41d2840b860dab0d590d9b1e624b9210b971bff37d4a7f3f1f47077a0cd34a55",
+      "bytes": 19119
+    },
+    {
+      "stem": "appendix_robustness_outcomes",
+      "format": "png",
+      "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_outcomes.png",
+      "destination": "D:\\ChatGPT\\submission 2027\\figures\\.png\\appendix_robustness_outcomes.png",
+      "sha256": "1b2a88f9911aa4c81d11db7e820a7f903bc1d93c53b2b82edcae4f95fb47ad14",
+      "bytes": 285043
+    }
+  ]
+}

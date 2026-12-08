@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "configurations": 13,
+  "corrections": [],
+  "note": "Declared ceiling read from final completed training stage; actual and selected counts remain separate."
+}

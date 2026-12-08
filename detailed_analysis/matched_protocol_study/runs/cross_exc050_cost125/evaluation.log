@@ -1,0 +1,2 @@
+{"evaluation": "cross_exc050_cost125", "start": "AI", "mean_objective": -85.99606323242188, "decomposition_max_error": 0.00016583793330937624, "validity": [{"status": "passed", "max_intensity": 1.2205810546875, "dominating_rate": 32.0, "slots": 10}], "n": 4096}
+{"evaluation": "cross_exc050_cost125", "start": "Human", "mean_objective": -87.64944458007812, "decomposition_max_error": 0.00013901293277740479, "validity": [{"status": "passed", "max_intensity": 1.2156779766082764, "dominating_rate": 32.0, "slots": 10}], "n": 4096}

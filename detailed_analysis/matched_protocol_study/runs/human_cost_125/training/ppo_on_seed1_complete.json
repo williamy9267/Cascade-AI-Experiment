@@ -1,0 +1,36 @@
+{
+  "seed": 1,
+  "passed": true,
+  "actual_transitions": 15728640,
+  "best_validation_mean": -96.68344227224588,
+  "best_checkpoint_transitions": 15728640,
+  "training_seconds": 1151.4453491000004,
+  "stop_reason": "maximum_transition_budget",
+  "stop_diagnostic": {
+    "eligible": true,
+    "stop": false,
+    "checks": 5,
+    "mean_range": 0.2334291785955429,
+    "AI_range": 0.23340193927288055,
+    "Human_range": 0.23345641791820526
+  },
+  "episode_starts": {
+    "AI": 49664,
+    "Human": 49664
+  },
+  "completed_episodes": {
+    "AI": 49152,
+    "Human": 49152
+  },
+  "optimizer_updates": {
+    "actor": 15360,
+    "critic": 15360
+  },
+  "frozen_hashes": {
+    "environment": "1528e4d3d5320c0d66b84e3da048a2a9c20eac2dde838f4d5a367b1f3f132708",
+    "networks": "36e849322603d2ff53ca26bcb5db822c9e9e3a7c36e83e546a1a9a32561f1713",
+    "nominal": "41ab63e89072fdc46354870db0e4403c8202568ae98bfd85ae6af908f9b150a4"
+  },
+  "source_sha256": "06adc18d029488403dfb9687c95caffebad5ea2cd23ce82fa906b1dba2010723",
+  "reserved_confirmation_or_final_accessed": false
+}

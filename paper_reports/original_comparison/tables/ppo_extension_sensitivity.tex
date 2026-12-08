@@ -1,0 +1,17 @@
+% Requires \usepackage{booktabs}.
+\begin{table}[t]
+\centering\small
+\caption{Separate paired-PPO extension: sensitivity to additional optimization.}
+\label{tab:original-ppo-extension}
+\begin{tabular}{llrrr}
+\toprule
+Method & Start & Original objective & Extended objective & Paired gain [90\% CI] \\
+\midrule
+PPO & AI & -94.954 & -94.931 & 0.023 [-0.009, 0.055] \\
+PPO & Human & -97.219 & -96.827 & 0.392 [0.334, 0.449] \\
+Hawkes-PPO & AI & -93.608 & -93.527 & 0.081 [0.041, 0.121] \\
+Hawkes-PPO & Human & -94.676 & -94.488 & 0.188 [0.133, 0.243] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.98\linewidth}{\footnotesize Both variants completed 19,660,800 transitions, with selected checkpoints at 18,874,368. Gains use paired held-out paths on the original 0.01/0.05 grid. Each variant still has one training seed. Neither passes the full objective-and-behavior stability diagnostic. This appendix does not replace the frozen matched-budget main comparison.}
+\end{table}

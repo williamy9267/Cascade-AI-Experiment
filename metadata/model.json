@@ -1,0 +1,163 @@
+{
+  "model": "DGM_nominal_plus_OU_jump_error",
+  "theta": 2.0,
+  "initial": {
+    "t": 0,
+    "x": 0,
+    "I": 1,
+    "Z": 0,
+    "E": 0,
+    "raw_recommendation": "a_star(0,0)+E0"
+  },
+  "bounds": [
+    1,
+    1,
+    4
+  ],
+  "T": 8.0,
+  "simulation_dt": 0.01,
+  "decision_dt": 0.05,
+  "mu": [
+    0.35,
+    0.25
+  ],
+  "B": [
+    [
+      0.4,
+      0.1
+    ],
+    [
+      0.1,
+      0.4
+    ]
+  ],
+  "beta": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5,
+    3.75,
+    4.0,
+    4.25,
+    4.5,
+    4.75,
+    5.0
+  ],
+  "weights": [
+    0.09662402520042238,
+    0.0,
+    0.0,
+    0.0,
+    0.2295983493114779,
+    0.2228780134511783,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.13225405409395224,
+    0.3177528190881467
+  ],
+  "kernel": {
+    "max_relative_error": 0.08259514217265773,
+    "rms_relative_error": 0.017840311224580695,
+    "integrated_absolute_error": 0.005804361226696316,
+    "finite_horizon_mass_fitted": 0.7578378339150237,
+    "finite_horizon_mass_true": 0.757464374963667,
+    "infinite_mass_fitted": 0.8101536451259083,
+    "infinite_mass_true": 1.0,
+    "absolute_at_zero_error": 0.0008927388548225501,
+    "bank": "Exactly beta_k=k/4 for k=1,...,20; identical to the RL history bank; no extra filters.",
+    "age_domain": [
+      0.0,
+      8.0
+    ],
+    "terms": 20,
+    "beta": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0,
+      3.25,
+      3.5,
+      3.75,
+      4.0,
+      4.25,
+      4.5,
+      4.75,
+      5.0
+    ],
+    "weights": [
+      0.09662402520042238,
+      0.0,
+      0.0,
+      0.0,
+      0.2295983493114779,
+      0.2228780134511783,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.13225405409395224,
+      0.3177528190881467
+    ]
+  },
+  "sigma": ".16+.04*applied_action",
+  "gamma": ".1+1.1*L/(1+L)",
+  "E_drift": "-theta*E",
+  "E_noise": "sqrt(2*theta)*(.0125+.0775*L/(.75+L))",
+  "recommendation": "a_hat_raw=a_star(t,x)+E; a_hat=clip(a_hat_raw,0,1)",
+  "nominal_method": "project-only HJB with intrinsic QV penalty25*sigma(a)^2 solved by DGM; fast DGM-derived action table",
+  "state_marks": [
+    0.1,
+    0.45
+  ],
+  "action_marks": [
+    0.35,
+    0.85
+  ],
+  "cost_H": "3.25+.75*a^2+1.25*e^2",
+  "cost_A": "1.5+a_hat^2",
+  "qv_penalty": 25.0,
+  "switch_cost": 0.2,
+  "intensity_cost": 0.15,
+  "oracle_info": "current E in both regimes and known model, including frozen DGM nominal policy",
+  "RL_info": "t,x,I,counts,same40filters; raw recommendation only in AI; no nominal action or E input",
+  "integration": "coefficient-frozen microsteps, common PRM thinning, event-age exact filter decay, OU exact zero-center error step; h recomputed from current t,x,E; approximate within-microstep feedback",
+  "reward": "undiscounted running reward minus actual continuous+jump QV and switching costs plus g once",
+  "raw_state_dimension": 47,
+  "RL_feature_dimension": 46
+}

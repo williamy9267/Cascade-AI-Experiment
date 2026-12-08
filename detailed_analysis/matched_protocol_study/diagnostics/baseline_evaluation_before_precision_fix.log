@@ -1,0 +1,30 @@
+{"evaluation": "baseline", "start": "AI", "mean_objective": -93.60767364501953, "decomposition_max_error": 0.00017283856868743896, "validity": [{"status": "passed", "max_intensity": 2.0323421955108643, "dominating_rate": 32.0, "slots": 10}], "n": 4096}
+{"evaluation": "baseline", "start": "Human", "mean_objective": -94.67618560791016, "decomposition_max_error": 0.00018288195133209229, "validity": [{"status": "passed", "max_intensity": 2.0323421955108643, "dominating_rate": 32.0, "slots": 10}], "n": 4096}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ChatGPT\Cascade AI Experiment\detailed_analysis\matched_study.py", line 618, in <module>
+    main()
+  File "D:\ChatGPT\Cascade AI Experiment\detailed_analysis\matched_study.py", line 606, in main
+    _evaluate_worker(get_scenario(args.scenario))
+  File "D:\ChatGPT\Cascade AI Experiment\detailed_analysis\matched_study.py", line 258, in _evaluate_worker
+    _check_baseline_reproduction(signature)
+  File "D:\ChatGPT\Cascade AI Experiment\detailed_analysis\matched_study.py", line 224, in _check_baseline_reproduction
+    np.testing.assert_allclose(new[key], old[key], rtol=1e-6, atol=1e-5,
+  File "c:\Users\William\miniconda3\envs\torch-gpu\Lib\site-packages\numpy\testing\_private\utils.py", line 1684, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "c:\Users\William\miniconda3\envs\torch-gpu\Lib\contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\William\miniconda3\envs\torch-gpu\Lib\site-packages\numpy\testing\_private\utils.py", line 885, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-06, atol=1e-05
+Original baseline path mismatch: AI/value
+Mismatched elements: 28 / 4096 (0.684%)
+Max absolute difference among violations: 0.00024414
+Max relative difference among violations: 2.6618704e-06
+ ACTUAL: array([ -94.116936,  -75.99082 ,  -85.15471 , ..., -104.17526 ,
+        -99.075325,  -94.92021 ], dtype=float32)
+ DESIRED: array([ -94.11698 ,  -75.99082 ,  -85.154724, ..., -104.17529 ,
+        -99.07536 ,  -94.92023 ], dtype=float32)

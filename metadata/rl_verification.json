@@ -1,0 +1,151 @@
+{
+  "purpose": "Bounded portability and training smoke checks; not research fits",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4070 SUPER",
+  "torch_threads": 1,
+  "allow_tf32": true,
+  "policy_comparisons": [
+    {
+      "method": "ppo",
+      "filters": false,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/ppo_off_seed1_best.pt"
+    },
+    {
+      "method": "ppo",
+      "filters": true,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/ppo_on_seed1_best.pt"
+    },
+    {
+      "method": "sac",
+      "filters": false,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/sac_off_seed1_best.pt"
+    },
+    {
+      "method": "sac",
+      "filters": true,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/sac_on_seed1_best.pt"
+    },
+    {
+      "method": "ddpg",
+      "filters": false,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/ddpg_off_seed1_best.pt"
+    },
+    {
+      "method": "ddpg",
+      "filters": true,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/ddpg_on_seed1_best.pt"
+    },
+    {
+      "method": "ct",
+      "filters": false,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/ct_off_seed1_best.pt"
+    },
+    {
+      "method": "ct",
+      "filters": true,
+      "states": 256,
+      "both_regimes": true,
+      "max_absolute_action_difference": 0.0,
+      "bitwise_equal": true,
+      "checkpoint": "checkpoints/rl/ct_on_seed1_best.pt"
+    }
+  ],
+  "training_checks": [
+    {
+      "method": "ppo",
+      "filters": true,
+      "environment_transitions": 32,
+      "parallel_worlds": 8,
+      "validation_worlds_per_start": 8,
+      "optimizer_updates": {
+        "actor": 4,
+        "critic": 4
+      },
+      "finite_gradients_and_losses": true,
+      "saved_checkpoint_reloaded": true,
+      "seconds": 8.938038500025868,
+      "output_directory": "runs/_smoke_rl/ppo"
+    },
+    {
+      "method": "sac",
+      "filters": true,
+      "environment_transitions": 32,
+      "parallel_worlds": 8,
+      "validation_worlds_per_start": 8,
+      "optimizer_updates": {
+        "actor": 8,
+        "critic": 8,
+        "target": 8,
+        "temperature": 8
+      },
+      "finite_gradients_and_losses": true,
+      "saved_checkpoint_reloaded": true,
+      "seconds": 6.562350299907848,
+      "output_directory": "runs/_smoke_rl/sac"
+    },
+    {
+      "method": "ddpg",
+      "filters": true,
+      "environment_transitions": 32,
+      "parallel_worlds": 8,
+      "validation_worlds_per_start": 8,
+      "optimizer_updates": {
+        "actor": 8,
+        "critic": 8,
+        "target": 8,
+        "temperature": 0
+      },
+      "finite_gradients_and_losses": true,
+      "saved_checkpoint_reloaded": true,
+      "seconds": 6.714527899981476,
+      "output_directory": "runs/_smoke_rl/ddpg"
+    },
+    {
+      "method": "ct",
+      "filters": true,
+      "environment_transitions": 1280,
+      "parallel_worlds": 8,
+      "validation_worlds_per_start": 8,
+      "optimizer_updates": {
+        "actor": 4,
+        "critic": 4,
+        "target": 4
+      },
+      "finite_gradients_and_losses": true,
+      "saved_checkpoint_reloaded": true,
+      "seconds": 10.599897100008093,
+      "output_directory": "runs/_smoke_rl/ct",
+      "smoke_override": "warmup_updates=0, actor_delay=1; full trajectories and martingale segments retained"
+    }
+  ],
+  "frozen_checkpoint_hashes_unchanged": true,
+  "all_passed": true
+}

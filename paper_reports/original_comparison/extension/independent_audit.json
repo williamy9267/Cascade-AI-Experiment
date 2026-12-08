@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "methods": {
+    "ppo_off": {
+      "actual_transitions": 19660800,
+      "selected_transitions": 18874368,
+      "filters": false,
+      "feature_dimension": 46,
+      "objective_ranges": {
+        "validation": 0.22999285906553268,
+        "validation_AI": 0.0970412939786911,
+        "validation_Human": 0.364537738263607
+      },
+      "behavior_ranges": {
+        "AI": {
+          "human_fraction": 0.043895721435546875,
+          "human_effort": 0.022169434142312205,
+          "switches": 0.0390625,
+          "incidents": 0.08203125,
+          "x": 0.1139523983001709
+        },
+        "Human": {
+          "human_fraction": 0.052891552448272705,
+          "human_effort": 0.029335002769724672,
+          "switches": 0.1787109375,
+          "incidents": 0.0888671875,
+          "x": 0.12130570411682129
+        }
+      },
+      "objective_window_passed": false,
+      "behavior_window_passed": false,
+      "full_window_passed": false,
+      "selected_checkpoint_sha256": "7e39ce6b13302a30c5c0d7ab690150161be5c7976db2c7b9eee97adc42f89c71",
+      "evaluation_arrays_finite": true,
+      "all_development_gradients_losses_finite": true,
+      "source_objectives_exactly_reproduced": true,
+      "original_artifacts_unchanged": true,
+      "source_code_sha256_matches": true
+    },
+    "ppo_on": {
+      "actual_transitions": 19660800,
+      "selected_transitions": 18874368,
+      "filters": true,
+      "feature_dimension": 46,
+      "objective_ranges": {
+        "validation": 0.14317631721496582,
+        "validation_AI": 0.12346629798412323,
+        "validation_Human": 0.1628863364458084
+      },
+      "behavior_ranges": {
+        "AI": {
+          "human_fraction": 0.043717533349990845,
+          "human_effort": 0.010572778636872893,
+          "switches": 0.0947265625,
+          "incidents": 0.0478515625,
+          "x": 0.08309316635131836
+        },
+        "Human": {
+          "human_fraction": 0.07027328014373779,
+          "human_effort": 0.00837170560284517,
+          "switches": 0.2666015625,
+          "incidents": 0.0771484375,
+          "x": 0.08696174621582031
+        }
+      },
+      "objective_window_passed": true,
+      "behavior_window_passed": false,
+      "full_window_passed": false,
+      "selected_checkpoint_sha256": "9f70037392ed43807f40d7444b651b860ca2fe428dce4d3d168a99b19a4571c0",
+      "evaluation_arrays_finite": true,
+      "all_development_gradients_losses_finite": true,
+      "source_objectives_exactly_reproduced": true,
+      "original_artifacts_unchanged": true,
+      "source_code_sha256_matches": true
+    }
+  },
+  "scope": "Artifact integrity, exact source development reproduction, numeric validity, and independent diagnostic calculation; neither method meets full stability criterion."
+}

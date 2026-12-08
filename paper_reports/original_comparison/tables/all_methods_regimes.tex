@@ -1,0 +1,35 @@
+% Requires \usepackage{booktabs}; other commands are standard LaTeX.
+\begin{table}[t]
+\centering
+\small
+\caption{Regime occupancy for every compatible original method and start.}
+\label{tab:original-regimes}
+\begin{tabular}{llrr}
+\toprule
+Method & Start & Human time (\%) & AI time (\%) \\
+\midrule
+Oracle (HJB/DGM) & AI & \shortstack[r]{52.38\\{\scriptsize [51.67, 53.09]}} & \shortstack[r]{47.62\\{\scriptsize [46.91, 48.33]}} \\
+Oracle (HJB/DGM) & Human & \shortstack[r]{59.36\\{\scriptsize [58.64, 60.08]}} & \shortstack[r]{40.64\\{\scriptsize [39.92, 41.36]}} \\
+Hawkes-PPO & AI & \shortstack[r]{46.44\\{\scriptsize [45.69, 47.18]}} & \shortstack[r]{53.56\\{\scriptsize [52.82, 54.31]}} \\
+Hawkes-PPO & Human & \shortstack[r]{58.42\\{\scriptsize [57.65, 59.19]}} & \shortstack[r]{41.58\\{\scriptsize [40.81, 42.35]}} \\
+PPO & AI & \shortstack[r]{54.02\\{\scriptsize [53.24, 54.79]}} & \shortstack[r]{45.98\\{\scriptsize [45.21, 46.76]}} \\
+PPO & Human & \shortstack[r]{88.16\\{\scriptsize [87.57, 88.76]}} & \shortstack[r]{11.84\\{\scriptsize [11.24, 12.43]}} \\
+Hawkes-SAC & AI & \shortstack[r]{31.99\\{\scriptsize [31.53, 32.44]}} & \shortstack[r]{68.01\\{\scriptsize [67.56, 68.47]}} \\
+Hawkes-SAC & Human & \shortstack[r]{39.27\\{\scriptsize [38.81, 39.73]}} & \shortstack[r]{60.73\\{\scriptsize [60.27, 61.19]}} \\
+SAC & AI & \shortstack[r]{39.51\\{\scriptsize [38.67, 40.35]}} & \shortstack[r]{60.49\\{\scriptsize [59.65, 61.33]}} \\
+SAC & Human & \shortstack[r]{43.51\\{\scriptsize [42.66, 44.36]}} & \shortstack[r]{56.49\\{\scriptsize [55.64, 57.34]}} \\
+Hawkes-DDPG & AI & \shortstack[r]{21.99\\{\scriptsize [21.51, 22.47]}} & \shortstack[r]{78.01\\{\scriptsize [77.53, 78.49]}} \\
+Hawkes-DDPG & Human & \shortstack[r]{28.84\\{\scriptsize [28.34, 29.34]}} & \shortstack[r]{71.16\\{\scriptsize [70.66, 71.66]}} \\
+DDPG & AI & \shortstack[r]{33.06\\{\scriptsize [32.26, 33.86]}} & \shortstack[r]{66.94\\{\scriptsize [66.14, 67.74]}} \\
+DDPG & Human & \shortstack[r]{36.63\\{\scriptsize [35.82, 37.43]}} & \shortstack[r]{63.37\\{\scriptsize [62.57, 64.18]}} \\
+Hawkes-CT-DDPG & AI & \shortstack[r]{18.13\\{\scriptsize [17.36, 18.89]}} & \shortstack[r]{81.87\\{\scriptsize [81.11, 82.64]}} \\
+Hawkes-CT-DDPG & Human & \shortstack[r]{93.66\\{\scriptsize [93.17, 94.15]}} & \shortstack[r]{6.34\\{\scriptsize [5.85, 6.83]}} \\
+CT-DDPG & AI & \shortstack[r]{23.20\\{\scriptsize [22.43, 23.98]}} & \shortstack[r]{76.80\\{\scriptsize [76.02, 77.57]}} \\
+CT-DDPG & Human & \shortstack[r]{77.02\\{\scriptsize [76.24, 77.79]}} & \shortstack[r]{22.98\\{\scriptsize [22.21, 23.76]}} \\
+Pure AI & AI & \shortstack[r]{0.00\\{\scriptsize [0.00, 0.00]}} & \shortstack[r]{100.00\\{\scriptsize [100.00, 100.00]}} \\
+Pure Human (DGM) & Human & \shortstack[r]{100.00\\{\scriptsize [100.00, 100.00]}} & \shortstack[r]{0.00\\{\scriptsize [0.00, 0.00]}} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.98\linewidth}{\footnotesize Means and 90\% normal Monte Carlo confidence intervals use 4,096 held-out paths per compatible method/start, conditional on one selected fitted policy. Each RL variant has one training seed; intervals do not measure across-seed variation. Fixed AI/Human appear only in their compatible initial regime. DGM policies are approximate, not certified optima. Terminal quality is X\_T, not g(X\_T).}
+\end{table}

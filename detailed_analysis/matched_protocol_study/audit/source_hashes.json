@@ -1,0 +1,8 @@
+{
+  "runs\\baseline\\evaluation\\AI.npz": "cbd4ae7ab08b339503c2fc066870b4310ea76ea550a07055de7299f526f0afe5",
+  "runs\\switch_fee_050\\evaluation\\AI.npz": "81d267e0bda570912f6911d5c7fac555887bb869d17066d06bd50e096182b945",
+  "runs\\baseline\\evaluation\\Human.npz": "bd3677a19c52a8d436121f38dfc442eb3ef7fc780c83f6fd941151eff6db004e",
+  "runs\\switch_fee_050\\evaluation\\Human.npz": "232ef0bf5e2a8efd2c56ae41d72ebb0469b51df3009df838e58b5580ad619c30",
+  "runs\\switch_fee_200\\evaluation\\AI.npz": "46f4a22c90976039f339eba736b1810ffbb521f88ec8be3414e08c36ef93abf3",
+  "runs\\switch_fee_200\\evaluation\\Human.npz": "5b2ce0a713f5908d31879a90fc4e127bf18207bdba1d14d16cdf9a3de2bbd06d"
+}

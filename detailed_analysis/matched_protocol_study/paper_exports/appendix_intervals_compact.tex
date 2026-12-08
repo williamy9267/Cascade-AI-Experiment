@@ -1,0 +1,64 @@
+% Requires booktabs. Replace the long interval table with this table.
+% Generated from this study only; all seven metrics retain three decimals.
+\begingroup
+\newcommand{\csCI}[3]{\shortstack[c]{#1\\{\fontsize{7}{8}\selectfont [#2,#3]}}}
+\begin{table}[p]
+\centering
+\caption{Supervision and project outcomes under the original numerical protocol. Means appear above conditional 90\% evaluation-path Monte Carlo intervals.}
+\label{tab:comparative-intervals}
+\fontsize{8}{9}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Configuration & \shortstack{Human\\time (\%)} & \shortstack{Conditional\\effort} & \shortstack{Switches\\/ path} & \shortstack{Incidents\\/ path} & \shortstack{Burst\\prob. (\%)} & \shortstack{Terminal\\quality} & Objective \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel A: AI initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \csCI{46.436}{45.694}{47.179} & \csCI{0.896}{0.893}{0.898} & \csCI{1.457}{1.430}{1.484} & \csCI{5.396}{5.335}{5.458} & \csCI{45.874}{44.597}{47.157} & \csCI{1.811}{1.787}{1.835} & \csCI{-93.608}{-93.861}{-93.354} \\
+\addlinespace[2pt]
+Excitation 0.5 & \csCI{0.946}{0.857}{1.034} & \csCI{0.893}{0.882}{0.904} & \csCI{0.271}{0.251}{0.291} & \csCI{5.595}{5.523}{5.666} & \csCI{45.923}{44.645}{47.206} & \csCI{1.168}{1.143}{1.193} & \csCI{-85.962}{-86.204}{-85.720} \\
+Excitation 1.5 & \csCI{73.607}{73.045}{74.168} & \csCI{0.842}{0.838}{0.846} & \csCI{1.222}{1.204}{1.241} & \csCI{5.127}{5.068}{5.187} & \csCI{38.647}{37.404}{39.906} & \csCI{1.881}{1.856}{1.905} & \csCI{-95.849}{-96.069}{-95.628} \\
+\addlinespace[2pt]
+Timescale 0.5 & \csCI{62.115}{61.371}{62.859} & \csCI{0.788}{0.784}{0.792} & \csCI{1.096}{1.080}{1.113} & \csCI{5.323}{5.261}{5.384} & \csCI{43.237}{41.969}{44.515} & \csCI{2.004}{1.979}{2.030} & \csCI{-94.869}{-95.111}{-94.627} \\
+Timescale 2 & \csCI{22.287}{21.621}{22.953} & \csCI{0.934}{0.932}{0.936} & \csCI{0.990}{0.962}{1.017} & \csCI{5.680}{5.612}{5.747} & \csCI{48.975}{47.691}{50.260} & \csCI{1.352}{1.328}{1.377} & \csCI{-91.751}{-92.026}{-91.476} \\
+\addlinespace[2pt]
+Human cost 0.75 & \csCI{75.998}{75.463}{76.533} & \csCI{0.731}{0.726}{0.735} & \csCI{1.151}{1.135}{1.166} & \csCI{5.054}{4.996}{5.113} & \csCI{36.670}{35.441}{37.917} & \csCI{1.817}{1.793}{1.841} & \csCI{-89.677}{-89.868}{-89.487} \\
+Human cost 1.25 & \csCI{13.716}{13.237}{14.196} & \csCI{0.973}{0.972}{0.974} & \csCI{1.013}{0.981}{1.045} & \csCI{6.202}{6.126}{6.277} & \csCI{57.446}{56.171}{58.712} & \csCI{1.297}{1.271}{1.323} & \csCI{-96.334}{-96.669}{-96.000} \\
+\addlinespace[2pt]
+Switch fee 0.5 & \csCI{45.382}{44.635}{46.130} & \csCI{0.880}{0.877}{0.883} & \csCI{1.344}{1.319}{1.370} & \csCI{5.440}{5.378}{5.502} & \csCI{47.021}{45.741}{48.306} & \csCI{1.899}{1.874}{1.924} & \csCI{-93.720}{-93.978}{-93.462} \\
+Switch fee 2 & \csCI{43.028}{42.200}{43.856} & \csCI{0.853}{0.849}{0.857} & \csCI{0.907}{0.890}{0.924} & \csCI{5.533}{5.469}{5.597} & \csCI{48.633}{47.350}{49.918} & \csCI{2.109}{2.081}{2.137} & \csCI{-94.360}{-94.627}{-94.092} \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & \csCI{2.384}{2.172}{2.595} & \csCI{0.792}{0.781}{0.802} & \csCI{0.231}{0.214}{0.248} & \csCI{5.580}{5.508}{5.651} & \csCI{45.801}{44.523}{47.084} & \csCI{1.156}{1.131}{1.181} & \csCI{-85.839}{-86.078}{-85.599} \\
+A 0.5; cost 1.25 & \csCI{0.450}{0.402}{0.499} & \csCI{0.753}{0.734}{0.772} & \csCI{0.230}{0.211}{0.249} & \csCI{5.606}{5.534}{5.678} & \csCI{45.996}{44.718}{47.279} & \csCI{1.148}{1.123}{1.173} & \csCI{-85.996}{-86.240}{-85.753} \\
+A 1.5; cost 0.75 & \csCI{86.481}{86.165}{86.797} & \csCI{0.783}{0.779}{0.788} & \csCI{1.236}{1.217}{1.255} & \csCI{4.985}{4.927}{5.044} & \csCI{35.498}{34.278}{36.737} & \csCI{1.773}{1.749}{1.797} & \csCI{-90.862}{-91.045}{-90.679} \\
+A 1.5; cost 1.25 & \csCI{64.031}{63.394}{64.668} & \csCI{0.914}{0.912}{0.916} & \csCI{1.679}{1.650}{1.709} & \csCI{5.261}{5.201}{5.321} & \csCI{42.578}{41.313}{43.853} & \csCI{1.906}{1.881}{1.930} & \csCI{-100.143}{-100.409}{-99.877} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Human initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \csCI{58.424}{57.654}{59.194} & \csCI{0.809}{0.806}{0.812} & \csCI{2.013}{1.981}{2.044} & \csCI{5.283}{5.223}{5.343} & \csCI{43.384}{42.115}{44.661} & \csCI{1.879}{1.854}{1.903} & \csCI{-94.676}{-94.915}{-94.437} \\
+\addlinespace[2pt]
+Excitation 0.5 & \csCI{5.334}{5.190}{5.478} & \csCI{0.516}{0.507}{0.525} & \csCI{1.422}{1.397}{1.447} & \csCI{5.581}{5.509}{5.652} & \csCI{45.654}{44.377}{46.937} & \csCI{1.189}{1.164}{1.214} & \csCI{-87.328}{-87.570}{-87.085} \\
+Excitation 1.5 & \csCI{98.061}{97.855}{98.266} & \csCI{0.696}{0.691}{0.700} & \csCI{0.222}{0.204}{0.240} & \csCI{4.918}{4.861}{4.975} & \csCI{33.813}{32.609}{35.040} & \csCI{2.023}{1.999}{2.047} & \csCI{-96.849}{-97.017}{-96.682} \\
+\addlinespace[2pt]
+Timescale 0.5 & \csCI{98.061}{97.825}{98.297} & \csCI{0.644}{0.640}{0.649} & \csCI{0.153}{0.139}{0.167} & \csCI{4.927}{4.870}{4.985} & \csCI{33.911}{32.705}{35.138} & \csCI{2.310}{2.286}{2.335} & \csCI{-96.257}{-96.425}{-96.088} \\
+Timescale 2 & \csCI{31.015}{30.278}{31.751} & \csCI{0.849}{0.846}{0.852} & \csCI{1.938}{1.909}{1.968} & \csCI{5.593}{5.527}{5.659} & \csCI{47.363}{46.082}{48.648} & \csCI{1.379}{1.354}{1.403} & \csCI{-92.957}{-93.226}{-92.688} \\
+\addlinespace[2pt]
+Human cost 0.75 & \csCI{99.594}{99.510}{99.679} & \csCI{0.623}{0.619}{0.628} & \csCI{0.070}{0.060}{0.081} & \csCI{4.926}{4.868}{4.983} & \csCI{33.521}{32.318}{34.744} & \csCI{1.934}{1.911}{1.958} & \csCI{-89.746}{-89.910}{-89.581} \\
+Human cost 1.25 & \csCI{19.065}{18.554}{19.577} & \csCI{0.862}{0.858}{0.866} & \csCI{2.088}{2.053}{2.122} & \csCI{6.130}{6.056}{6.205} & \csCI{56.470}{55.192}{57.739} & \csCI{1.333}{1.307}{1.359} & \csCI{-97.731}{-98.061}{-97.401} \\
+\addlinespace[2pt]
+Switch fee 0.5 & \csCI{58.076}{57.288}{58.865} & \csCI{0.793}{0.790}{0.796} & \csCI{1.924}{1.894}{1.954} & \csCI{5.310}{5.250}{5.370} & \csCI{44.043}{42.771}{45.322} & \csCI{1.965}{1.940}{1.989} & \csCI{-94.649}{-94.892}{-94.407} \\
+Switch fee 2 & \csCI{82.461}{81.736}{83.186} & \csCI{0.693}{0.688}{0.697} & \csCI{0.659}{0.636}{0.683} & \csCI{5.087}{5.029}{5.145} & \csCI{38.330}{37.089}{39.587} & \csCI{2.513}{2.486}{2.540} & \csCI{-96.174}{-96.380}{-95.968} \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & \csCI{13.579}{13.168}{13.989} & \csCI{0.607}{0.601}{0.614} & \csCI{1.277}{1.258}{1.295} & \csCI{5.506}{5.437}{5.576} & \csCI{44.580}{43.307}{45.861} & \csCI{1.187}{1.162}{1.212} & \csCI{-86.750}{-86.983}{-86.518} \\
+A 0.5; cost 1.25 & \csCI{4.214}{4.109}{4.319} & \csCI{0.417}{0.411}{0.424} & \csCI{1.409}{1.384}{1.433} & \csCI{5.597}{5.525}{5.669} & \csCI{45.850}{44.572}{47.133} & \csCI{1.154}{1.129}{1.179} & \csCI{-87.649}{-87.895}{-87.404} \\
+A 1.5; cost 0.75 & \csCI{99.572}{99.499}{99.644} & \csCI{0.708}{0.704}{0.713} & \csCI{0.133}{0.118}{0.147} & \csCI{4.896}{4.839}{4.953} & \csCI{33.521}{32.318}{34.744} & \csCI{1.833}{1.809}{1.856} & \csCI{-90.453}{-90.617}{-90.289} \\
+A 1.5; cost 1.25 & \csCI{74.429}{73.792}{75.066} & \csCI{0.826}{0.823}{0.829} & \csCI{2.014}{1.978}{2.050} & \csCI{5.160}{5.102}{5.218} & \csCI{40.234}{38.981}{41.501} & \csCI{1.980}{1.955}{2.004} & \csCI{-101.517}{-101.763}{-101.271} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\fontsize{7}{8}\selectfont
+\textit{Notes:} One training seed per configuration; 4,096 held-out paths per initial regime, evaluated in one batch. Simulation/decision steps are 0.01/0.05; every training run completes 15,728,640 transitions, and the selected development checkpoint may occur earlier. The original baseline policy is reused. Intervals are conditional on fitted policies and do not measure training-seed variability. Effort is pooled Human effort divided by pooled Human time. A burst is at least three combined incidents in a closed one-unit window; the horizon is eight. Crossed rows vary excitation $A$ and Human fixed cost. Unlisted multipliers equal one. Cost changes alter the objective's valuation, so raw objective levels are not a universal ranking. An em dash denotes an undefined quantity.
+\end{minipage}
+\end{table}
+\endgroup

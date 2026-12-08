@@ -1,0 +1,345 @@
+{
+  "status": "complete",
+  "additional_transitions_per_method": 3932160,
+  "target_transitions": 19660800,
+  "methods": {
+    "ppo_off": {
+      "actual_transitions": 19660800,
+      "selected_transitions": 18874368,
+      "best_dev_objective": -95.69754752144217,
+      "final_dev_objective": -95.76960853487253,
+      "stop_diagnostic": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.22999285906553268,
+        "AI_range": 0.0970412939786911,
+        "Human_range": 0.364537738263607,
+        "objective_passed": false,
+        "window_passed": false,
+        "behavior_limits": {
+          "human_fraction": 0.02,
+          "human_effort": 0.02,
+          "switches": 0.1,
+          "incidents": 0.15,
+          "x": 0.03
+        },
+        "behavior_ranges": {
+          "AI": {
+            "human_fraction": 0.043895721435546875,
+            "human_effort": 0.022169434142312205,
+            "switches": 0.0390625,
+            "incidents": 0.08203125,
+            "x": 0.1139523983001709
+          },
+          "Human": {
+            "human_fraction": 0.052891552448272705,
+            "human_effort": 0.029335002769724672,
+            "switches": 0.1787109375,
+            "incidents": 0.0888671875,
+            "x": 0.12130570411682129
+          }
+        },
+        "consecutive_passes": 0,
+        "required_consecutive_passes": 2
+      },
+      "development_behavior_change_from_original": {
+        "AI": {
+          "human_fraction": -0.008724570274353027,
+          "human_effort": 0.009309783877437638,
+          "switches": 0.0166015625,
+          "incidents": -0.0009765625,
+          "x": 0.21374821662902832
+        },
+        "Human": {
+          "human_fraction": -0.044690847396850586,
+          "human_effort": -0.0001695138455245493,
+          "switches": 0.20703125,
+          "incidents": 0.033203125,
+          "x": 0.20253705978393555
+        }
+      },
+      "training_validity": {
+        "status": "passed",
+        "max_intensity": 2.8282470703125,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "evaluation_validity": {
+        "AI": {
+          "status": "passed",
+          "max_intensity": 2.0323421955108643,
+          "dominating_rate": 32.0,
+          "slots": 10
+        },
+        "Human": {
+          "status": "passed",
+          "max_intensity": 2.0323421955108643,
+          "dominating_rate": 32.0,
+          "slots": 10
+        }
+      },
+      "source_state_restoration": {
+        "source_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_off_seed1_best.pt",
+        "source_sha256": "0d94b34a5786214276a152319bc980dbcdc89ff656e0e87e7d7c2f4bfb313dca",
+        "source_best_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_off_seed1_best.pt",
+        "source_best_sha256": "0d94b34a5786214276a152319bc980dbcdc89ff656e0e87e7d7c2f4bfb313dca",
+        "source_transitions": 15728640,
+        "source_training_seconds": 594.8450990000274,
+        "cumulative_target": 19660800,
+        "scenario": null,
+        "continuation": "actor, critic, Adam, global RNG, simulator raw47 filters/state/statistics and environment RNG restored",
+        "exact_uninterrupted_resume": true,
+        "environment_reset": false,
+        "training_environment_seed": 760000001,
+        "reason": "Original tau=1 checkpoint contains all physical filter and simulator state; preserve fine grid and matched extra budget",
+        "restored_optimizer_learning_rates": {
+          "actor": 2.9999999999999997e-05,
+          "critic": 5e-05
+        },
+        "new_learning_rate_schedule": {
+          "actor_lr": 0.0003,
+          "critic_lr": 0.0005,
+          "decay_start": 3932160,
+          "decay_end": 11796480
+        },
+        "objective_selection": "maximum equal-weight AI/Human development mean; prior best retained",
+        "prior_lineage": null,
+        "interrupted_episodes_at_boundary": {
+          "AI": 0,
+          "Human": 0
+        },
+        "simulator_state_restored": true,
+        "restored_environment_steps": 15360,
+        "restored_filter_coordinates": 40,
+        "policy_filter_coordinates": 0,
+        "proposal_slots": 10,
+        "source_development_reproduction_max_abs_error": {
+          "AI": 0.0,
+          "Human": 0.0
+        }
+      },
+      "finite_gradients_and_losses": true,
+      "continuation_training_seconds": 163.27953369999886,
+      "selected_checkpoint_sha256": "7e39ce6b13302a30c5c0d7ab690150161be5c7976db2c7b9eee97adc42f89c71"
+    },
+    "ppo_on": {
+      "actual_transitions": 19660800,
+      "selected_transitions": 18874368,
+      "best_dev_objective": -93.86117386445403,
+      "final_dev_objective": -93.87638549134135,
+      "stop_diagnostic": {
+        "eligible": true,
+        "stop": false,
+        "checks": 5,
+        "mean_range": 0.14317631721496582,
+        "AI_range": 0.12346629798412323,
+        "Human_range": 0.1628863364458084,
+        "objective_passed": true,
+        "window_passed": false,
+        "behavior_limits": {
+          "human_fraction": 0.02,
+          "human_effort": 0.02,
+          "switches": 0.1,
+          "incidents": 0.15,
+          "x": 0.03
+        },
+        "behavior_ranges": {
+          "AI": {
+            "human_fraction": 0.043717533349990845,
+            "human_effort": 0.010572778636872893,
+            "switches": 0.0947265625,
+            "incidents": 0.0478515625,
+            "x": 0.08309316635131836
+          },
+          "Human": {
+            "human_fraction": 0.07027328014373779,
+            "human_effort": 0.00837170560284517,
+            "switches": 0.2666015625,
+            "incidents": 0.0771484375,
+            "x": 0.08696174621582031
+          }
+        },
+        "consecutive_passes": 0,
+        "required_consecutive_passes": 2
+      },
+      "development_behavior_change_from_original": {
+        "AI": {
+          "human_fraction": -0.04493582248687744,
+          "human_effort": -0.002260662955952286,
+          "switches": 0.1708984375,
+          "incidents": 0.0576171875,
+          "x": 0.061357736587524414
+        },
+        "Human": {
+          "human_fraction": -0.07970094680786133,
+          "human_effort": 0.003945054539062576,
+          "switches": 0.373046875,
+          "incidents": 0.091796875,
+          "x": 0.04033160209655762
+        }
+      },
+      "training_validity": {
+        "status": "passed",
+        "max_intensity": 2.788219928741455,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "evaluation_validity": {
+        "AI": {
+          "status": "passed",
+          "max_intensity": 2.0323421955108643,
+          "dominating_rate": 32.0,
+          "slots": 10
+        },
+        "Human": {
+          "status": "passed",
+          "max_intensity": 2.0323421955108643,
+          "dominating_rate": 32.0,
+          "slots": 10
+        }
+      },
+      "source_state_restoration": {
+        "source_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+        "source_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+        "source_best_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+        "source_best_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+        "source_transitions": 15728640,
+        "source_training_seconds": 793.2188754000235,
+        "cumulative_target": 19660800,
+        "scenario": null,
+        "continuation": "actor, critic, Adam, global RNG, simulator raw47 filters/state/statistics and environment RNG restored",
+        "exact_uninterrupted_resume": true,
+        "environment_reset": false,
+        "training_environment_seed": 760000001,
+        "reason": "Original tau=1 checkpoint contains all physical filter and simulator state; preserve fine grid and matched extra budget",
+        "restored_optimizer_learning_rates": {
+          "actor": 2.9999999999999997e-05,
+          "critic": 5e-05
+        },
+        "new_learning_rate_schedule": {
+          "actor_lr": 0.0003,
+          "critic_lr": 0.0005,
+          "decay_start": 3932160,
+          "decay_end": 11796480
+        },
+        "objective_selection": "maximum equal-weight AI/Human development mean; prior best retained",
+        "prior_lineage": null,
+        "interrupted_episodes_at_boundary": {
+          "AI": 0,
+          "Human": 0
+        },
+        "simulator_state_restored": true,
+        "restored_environment_steps": 15360,
+        "restored_filter_coordinates": 40,
+        "policy_filter_coordinates": 40,
+        "proposal_slots": 10,
+        "source_development_reproduction_max_abs_error": {
+          "AI": 0.0,
+          "Human": 0.0
+        }
+      },
+      "finite_gradients_and_losses": true,
+      "continuation_training_seconds": 166.06033089999983,
+      "selected_checkpoint_sha256": "9f70037392ed43807f40d7444b651b860ca2fe428dce4d3d168a99b19a4571c0"
+    }
+  },
+  "evaluation_seed": 783000000,
+  "paths_per_start": 4096,
+  "uncertainty": "90% paired Monte Carlo interval over common simulation paths, conditional on two selected fits; one training seed",
+  "interpretation": "Additional-budget stability appendix; no change to the frozen matched-budget algorithm comparison",
+  "records": [
+    {
+      "Method": "PPO",
+      "Start": "AI",
+      "original_objective": -94.95386988669634,
+      "extended_objective": -94.93087123520672,
+      "paired_gain": 0.02299865148961544,
+      "paired_se": 0.019742970618540225,
+      "paired_lo90": -0.009475645339086798,
+      "paired_hi90": 0.05547294831831768,
+      "selected_transitions": 18874368,
+      "actual_transitions": 19660800,
+      "paths": 4096,
+      "original_human_fraction": 0.5401786429962954,
+      "extended_human_fraction": 0.5403382001520072,
+      "original_effort": 0.9130421252468343,
+      "extended_effort": 0.9002714417850147,
+      "original_switches": 1.049072265625,
+      "extended_switches": 1.10205078125,
+      "original_incidents": 5.385498046875,
+      "extended_incidents": 5.387939453125,
+      "original_x": 1.8596754653520975,
+      "extended_x": 2.007112542165487
+    },
+    {
+      "Method": "PPO",
+      "Start": "Human",
+      "original_objective": -97.21890047378838,
+      "extended_objective": -96.82716047018766,
+      "paired_gain": 0.3917400036007166,
+      "paired_se": 0.03491420387010088,
+      "paired_lo90": 0.33431124873285806,
+      "paired_hi90": 0.4491687584685751,
+      "selected_transitions": 18874368,
+      "actual_transitions": 19660800,
+      "paths": 4096,
+      "original_human_fraction": 0.8816454497545578,
+      "extended_human_fraction": 0.8212909904164007,
+      "original_effort": 0.8138815907017769,
+      "extended_effort": 0.7834099816102105,
+      "original_switches": 0.56787109375,
+      "extended_switches": 0.845947265625,
+      "original_incidents": 5.048095703125,
+      "extended_incidents": 5.13525390625,
+      "original_x": 2.1336958621063786,
+      "extended_x": 2.235643519018595
+    },
+    {
+      "Method": "Hawkes-PPO",
+      "Start": "AI",
+      "original_objective": -93.60768414288759,
+      "extended_objective": -93.52663345821202,
+      "paired_gain": 0.0810506846755743,
+      "paired_se": 0.02455724597767507,
+      "paired_lo90": 0.04065760956125601,
+      "paired_hi90": 0.1214437597898926,
+      "selected_transitions": 18874368,
+      "actual_transitions": 19660800,
+      "paths": 4096,
+      "original_human_fraction": 0.464364591195249,
+      "extended_human_fraction": 0.4252347947634689,
+      "original_effort": 0.8956928460412548,
+      "extended_effort": 0.8844281110391746,
+      "original_switches": 1.45703125,
+      "extended_switches": 1.590576171875,
+      "original_incidents": 5.396240234375,
+      "extended_incidents": 5.470458984375,
+      "original_x": 1.8109429503019783,
+      "extended_x": 1.78976193890594
+    },
+    {
+      "Method": "Hawkes-PPO",
+      "Start": "Human",
+      "original_objective": -94.67607852630317,
+      "extended_objective": -94.48835236951709,
+      "paired_gain": 0.18772615678608418,
+      "paired_se": 0.03331436631074358,
+      "paired_lo90": 0.13292890053026765,
+      "paired_hi90": 0.2425234130419007,
+      "selected_transitions": 18874368,
+      "actual_transitions": 19660800,
+      "paths": 4096,
+      "original_human_fraction": 0.5842422597229415,
+      "extended_human_fraction": 0.5016708824449552,
+      "original_effort": 0.8089649226575499,
+      "extended_effort": 0.8069157928958695,
+      "original_switches": 2.0126953125,
+      "extended_switches": 2.388671875,
+      "original_incidents": 5.282958984375,
+      "extended_incidents": 5.39599609375,
+      "original_x": 1.8786768372681308,
+      "extended_x": 1.8259457227284202
+    }
+  ]
+}

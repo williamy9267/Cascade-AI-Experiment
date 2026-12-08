@@ -1,0 +1,10 @@
+runs/
+profiling/
+reports/
+validation/
+__pycache__/
+tests/__pycache__/
+.ipynb_checkpoints/
+gpu_monitor.json
+study_settings.json
+fast_study/

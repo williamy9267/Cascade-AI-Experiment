@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "finished": "2026-09-24T10:06:15.584315+00:00",
+  "fresh_fits": 12,
+  "reused_baseline": 1,
+  "configurations": 13,
+  "total_new_training_transitions": 188743680,
+  "baseline_reproduction": "passed",
+  "reports_built": true,
+  "reports_updated": "2026-09-24T10:07:08.967977+00:00",
+  "paper_exports": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports"
+}

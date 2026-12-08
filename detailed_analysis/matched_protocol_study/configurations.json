@@ -1,0 +1,106 @@
+[
+  {
+    "id": "baseline",
+    "label": "Baseline",
+    "excitation": 1.0,
+    "timescale": 1.0,
+    "human_cost": 1.0,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "excitation_050",
+    "label": "Excitation \u00d70.5",
+    "excitation": 0.5,
+    "timescale": 1.0,
+    "human_cost": 1.0,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "excitation_150",
+    "label": "Excitation \u00d71.5",
+    "excitation": 1.5,
+    "timescale": 1.0,
+    "human_cost": 1.0,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "timescale_050",
+    "label": "Decay timescale \u03c4=0.5",
+    "excitation": 1.0,
+    "timescale": 0.5,
+    "human_cost": 1.0,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "timescale_200",
+    "label": "Decay timescale \u03c4=2",
+    "excitation": 1.0,
+    "timescale": 2.0,
+    "human_cost": 1.0,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "human_cost_075",
+    "label": "Human fixed cost \u00d70.75",
+    "excitation": 1.0,
+    "timescale": 1.0,
+    "human_cost": 0.75,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "human_cost_125",
+    "label": "Human fixed cost \u00d71.25",
+    "excitation": 1.0,
+    "timescale": 1.0,
+    "human_cost": 1.25,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "switch_fee_050",
+    "label": "Per-switch fee \u00d70.5",
+    "excitation": 1.0,
+    "timescale": 1.0,
+    "human_cost": 1.0,
+    "switch_fee": 0.5
+  },
+  {
+    "id": "switch_fee_200",
+    "label": "Per-switch fee \u00d72",
+    "excitation": 1.0,
+    "timescale": 1.0,
+    "human_cost": 1.0,
+    "switch_fee": 2.0
+  },
+  {
+    "id": "cross_exc050_cost075",
+    "label": "Excitation \u00d70.5; Human cost \u00d70.75",
+    "excitation": 0.5,
+    "timescale": 1.0,
+    "human_cost": 0.75,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "cross_exc050_cost125",
+    "label": "Excitation \u00d70.5; Human cost \u00d71.25",
+    "excitation": 0.5,
+    "timescale": 1.0,
+    "human_cost": 1.25,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "cross_exc150_cost075",
+    "label": "Excitation \u00d71.5; Human cost \u00d70.75",
+    "excitation": 1.5,
+    "timescale": 1.0,
+    "human_cost": 0.75,
+    "switch_fee": 1.0
+  },
+  {
+    "id": "cross_exc150_cost125",
+    "label": "Excitation \u00d71.5; Human cost \u00d71.25",
+    "excitation": 1.5,
+    "timescale": 1.0,
+    "human_cost": 1.25,
+    "switch_fee": 1.0
+  }
+]

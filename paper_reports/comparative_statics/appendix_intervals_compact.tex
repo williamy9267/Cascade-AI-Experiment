@@ -1,0 +1,74 @@
+% Compact replacement for the original 182-row appendix interval table.
+% Requires booktabs (already loaded in the manuscript).
+% Use this table instead of the original: both share the same label.
+% All 546 numerical entries retain the supplied three-decimal precision.
+\begingroup
+\newcommand{\csCI}[3]{\shortstack[c]{#1\\{\fontsize{7}{8}\selectfont [#2,#3]}}}
+\begin{table}[p]
+\centering
+\caption{Supervision and project outcomes across configurations.
+Means are shown above conditional 90\% evaluation-path Monte Carlo intervals.}
+\label{tab:comparative-intervals}
+\fontsize{8}{9}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Configuration & \shortstack{Human\\time (\%)} & \shortstack{Conditional\\effort} & \shortstack{Switches\\/ path} & \shortstack{Incidents\\/ path} & \shortstack{Burst\\prob. (\%)} & \shortstack{Terminal\\quality} & Objective \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel A: AI initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \csCI{44.549}{43.765}{45.333} & \csCI{0.836}{0.833}{0.839} & \csCI{1.306}{1.278}{1.333} & \csCI{5.589}{5.524}{5.654} & \csCI{49.243}{47.959}{50.528} & \csCI{1.448}{1.423}{1.473} & \csCI{-94.381}{-94.644}{-94.118} \\
+\addlinespace[2pt]
+Excitation 0.5 & \csCI{1.395}{1.276}{1.514} & \csCI{0.480}{0.471}{0.489} & \csCI{0.327}{0.305}{0.348} & \csCI{5.660}{5.588}{5.732} & \csCI{47.168}{45.887}{48.452} & \csCI{1.121}{1.096}{1.147} & \csCI{-86.129}{-86.373}{-85.885} \\
+Excitation 1.5 & \csCI{74.232}{73.697}{74.766} & \csCI{0.871}{0.868}{0.874} & \csCI{1.444}{1.418}{1.470} & \csCI{5.234}{5.173}{5.296} & \csCI{42.139}{40.875}{43.413} & \csCI{1.664}{1.640}{1.688} & \csCI{-96.959}{-97.184}{-96.734} \\
+\addlinespace[2pt]
+Timescale 0.5 & \csCI{58.217}{57.479}{58.955} & \csCI{0.784}{0.781}{0.788} & \csCI{1.377}{1.351}{1.403} & \csCI{5.530}{5.465}{5.595} & \csCI{48.267}{46.984}{49.552} & \csCI{1.503}{1.478}{1.528} & \csCI{-95.820}{-96.078}{-95.562} \\
+Timescale 2 & \csCI{23.617}{22.975}{24.259} & \csCI{0.860}{0.858}{0.863} & \csCI{1.252}{1.219}{1.284} & \csCI{5.723}{5.656}{5.791} & \csCI{49.585}{48.301}{50.870} & \csCI{1.228}{1.203}{1.253} & \csCI{-91.935}{-92.209}{-91.661} \\
+\addlinespace[2pt]
+Human cost 0.75 & \csCI{74.427}{73.869}{74.984} & \csCI{0.743}{0.739}{0.746} & \csCI{1.384}{1.359}{1.408} & \csCI{5.174}{5.113}{5.235} & \csCI{39.746}{38.496}{41.010} & \csCI{1.544}{1.519}{1.568} & \csCI{-90.433}{-90.634}{-90.232} \\
+Human cost 1.25 & \csCI{19.177}{18.639}{19.716} & \csCI{0.851}{0.848}{0.853} & \csCI{1.464}{1.428}{1.501} & \csCI{6.160}{6.085}{6.235} & \csCI{56.421}{55.143}{57.691} & \csCI{1.174}{1.149}{1.200} & \csCI{-96.631}{-96.964}{-96.299} \\
+\addlinespace[2pt]
+Switch fee 0.5 & \csCI{45.651}{44.889}{46.412} & \csCI{0.826}{0.823}{0.829} & \csCI{1.523}{1.492}{1.554} & \csCI{5.567}{5.502}{5.631} & \csCI{48.853}{47.569}{50.138} & \csCI{1.450}{1.425}{1.474} & \csCI{-94.207}{-94.469}{-93.945} \\
+Switch fee 2 & \csCI{44.135}{43.325}{44.945} & \csCI{0.834}{0.831}{0.837} & \csCI{1.184}{1.159}{1.209} & \csCI{5.601}{5.536}{5.665} & \csCI{49.609}{48.325}{50.894} & \csCI{1.433}{1.408}{1.458} & \csCI{-94.566}{-94.832}{-94.300} \\
+\addlinespace[3pt]
+A 0.5; cost 0.75 & \csCI{5.045}{4.716}{5.373} & \csCI{0.567}{0.557}{0.577} & \csCI{0.412}{0.390}{0.433} & \csCI{5.625}{5.554}{5.695} & \csCI{46.655}{45.376}{47.939} & \csCI{1.138}{1.112}{1.163} & \csCI{-85.995}{-86.234}{-85.756} \\
+A 0.5; cost 1.25 & \csCI{0.890}{0.805}{0.975} & \csCI{0.471}{0.463}{0.480} & \csCI{0.277}{0.256}{0.298} & \csCI{5.666}{5.594}{5.738} & \csCI{47.192}{45.912}{48.477} & \csCI{1.118}{1.092}{1.144} & \csCI{-86.153}{-86.398}{-85.908} \\
+A 1.5; cost 0.75 & \csCI{86.959}{86.659}{87.259} & \csCI{0.828}{0.825}{0.831} & \csCI{1.363}{1.340}{1.386} & \csCI{5.055}{4.995}{5.115} & \csCI{37.280}{36.046}{38.531} & \csCI{1.829}{1.805}{1.853} & \csCI{-91.643}{-91.830}{-91.457} \\
+A 1.5; cost 1.25 & \csCI{61.919}{61.249}{62.589} & \csCI{0.890}{0.888}{0.892} & \csCI{1.482}{1.454}{1.510} & \csCI{5.483}{5.420}{5.547} & \csCI{47.388}{46.107}{48.672} & \csCI{1.654}{1.629}{1.679} & \csCI{-101.140}{-101.421}{-100.859} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Human initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \csCI{69.571}{68.777}{70.365} & \csCI{0.713}{0.709}{0.716} & \csCI{1.402}{1.369}{1.435} & \csCI{5.342}{5.280}{5.403} & \csCI{43.628}{42.358}{44.906} & \csCI{1.612}{1.587}{1.637} & \csCI{-95.767}{-95.998}{-95.536} \\
+\addlinespace[2pt]
+Excitation 0.5 & \csCI{7.792}{7.588}{7.995} & \csCI{0.358}{0.355}{0.362} & \csCI{1.550}{1.522}{1.578} & \csCI{5.647}{5.575}{5.718} & \csCI{47.046}{45.765}{48.330} & \csCI{1.149}{1.124}{1.175} & \csCI{-87.613}{-87.857}{-87.370} \\
+Excitation 1.5 & \csCI{95.569}{95.257}{95.880} & \csCI{0.786}{0.784}{0.789} & \csCI{0.461}{0.436}{0.487} & \csCI{4.993}{4.935}{5.051} & \csCI{36.084}{34.859}{37.327} & \csCI{1.779}{1.755}{1.803} & \csCI{-97.597}{-97.773}{-97.421} \\
+\addlinespace[2pt]
+Timescale 0.5 & \csCI{89.827}{89.322}{90.331} & \csCI{0.672}{0.668}{0.675} & \csCI{0.651}{0.624}{0.677} & \csCI{5.139}{5.079}{5.199} & \csCI{39.209}{37.962}{40.470} & \csCI{1.717}{1.693}{1.742} & \csCI{-96.731}{-96.926}{-96.536} \\
+Timescale 2 & \csCI{34.067}{33.354}{34.780} & \csCI{0.745}{0.741}{0.748} & \csCI{2.206}{2.171}{2.240} & \csCI{5.646}{5.580}{5.712} & \csCI{48.169}{46.886}{49.454} & \csCI{1.267}{1.242}{1.292} & \csCI{-93.258}{-93.524}{-92.992} \\
+\addlinespace[2pt]
+Human cost 0.75 & \csCI{96.574}{96.307}{96.840} & \csCI{0.661}{0.657}{0.664} & \csCI{0.359}{0.337}{0.380} & \csCI{5.020}{4.961}{5.079} & \csCI{36.157}{34.932}{37.401} & \csCI{1.656}{1.632}{1.680} & \csCI{-90.358}{-90.532}{-90.184} \\
+Human cost 1.25 & \csCI{26.680}{26.102}{27.257} & \csCI{0.754}{0.750}{0.757} & \csCI{2.565}{2.525}{2.604} & \csCI{6.087}{6.014}{6.161} & \csCI{55.298}{54.017}{56.572} & \csCI{1.201}{1.175}{1.226} & \csCI{-98.189}{-98.513}{-97.864} \\
+\addlinespace[2pt]
+Switch fee 0.5 & \csCI{65.491}{64.715}{66.267} & \csCI{0.715}{0.712}{0.719} & \csCI{1.763}{1.727}{1.798} & \csCI{5.382}{5.320}{5.444} & \csCI{44.629}{43.355}{45.910} & \csCI{1.574}{1.549}{1.599} & \csCI{-95.436}{-95.675}{-95.198} \\
+Switch fee 2 & \csCI{74.999}{74.215}{75.783} & \csCI{0.693}{0.690}{0.697} & \csCI{1.076}{1.046}{1.106} & \csCI{5.279}{5.218}{5.340} & \csCI{42.529}{41.264}{43.804} & \csCI{1.629}{1.604}{1.654} & \csCI{-96.111}{-96.331}{-95.890} \\
+\addlinespace[3pt]
+A 0.5; cost 0.75 & \csCI{21.888}{21.307}{22.470} & \csCI{0.416}{0.411}{0.422} & \csCI{1.408}{1.385}{1.431} & \csCI{5.545}{5.476}{5.614} & \csCI{45.459}{44.183}{46.741} & \csCI{1.210}{1.185}{1.235} & \csCI{-86.959}{-87.190}{-86.729} \\
+A 0.5; cost 1.25 & \csCI{6.406}{6.244}{6.569} & \csCI{0.370}{0.367}{0.372} & \csCI{1.546}{1.517}{1.575} & \csCI{5.656}{5.585}{5.728} & \csCI{47.070}{45.790}{48.355} & \csCI{1.147}{1.121}{1.172} & \csCI{-88.008}{-88.254}{-87.762} \\
+A 1.5; cost 0.75 & \csCI{98.989}{98.880}{99.098} & \csCI{0.781}{0.778}{0.784} & \csCI{0.221}{0.203}{0.239} & \csCI{4.935}{4.877}{4.992} & \csCI{34.424}{33.213}{35.655} & \csCI{1.896}{1.872}{1.920} & \csCI{-91.105}{-91.269}{-90.942} \\
+A 1.5; cost 1.25 & \csCI{86.036}{85.475}{86.597} & \csCI{0.779}{0.776}{0.782} & \csCI{0.995}{0.962}{1.029} & \csCI{5.165}{5.105}{5.224} & \csCI{40.088}{38.835}{41.354} & \csCI{1.823}{1.798}{1.847} & \csCI{-103.197}{-103.416}{-102.979} \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}
+\fontsize{7}{8}\selectfont
+\textit{Notes.} One training seed per configuration; 4,096 evaluation paths per initial regime.
+Intervals are conditional on the fitted policies and do not measure across-seed uncertainty.
+Excitation ($A$), Human fixed operating cost (cost), and switch-fee settings are baseline multipliers;
+Timescale denotes $\tau$. Unlisted settings remain at baseline.
+Conditional effort is pooled Human effort divided by pooled Human time.
+Incidents combine both channels; a burst is at least three incidents in a one-unit sliding window.
+Objective values across different cost coefficients do not establish a common policy ranking.
+\end{minipage}
+\end{table}
+\endgroup

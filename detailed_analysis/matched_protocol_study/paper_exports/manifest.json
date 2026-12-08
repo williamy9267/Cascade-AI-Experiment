@@ -1,0 +1,208 @@
+{
+  "source": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\reports",
+  "output": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports",
+  "source_sha256": {
+    "reports/metrics.csv": "e450d92ef2defcbbe62832b60728c71519b7a0c6ba4ae126f50defb26ee47044",
+    "reports/metrics_with_ci.csv": "3e5c29d42b6a8a11899c61d25c56995552d9e8c371ec89f28df9766a71e5cca3",
+    "reports/robustness.csv": "f8a12565594c634f9c99d02287a585e57403b28073deedcc3c046c80d59a124a",
+    "reports/decomposition.csv": "c0793543077f400b58d1a001f50a8e23a963c5b2c3d53c7e8f6a696354b13f18",
+    "reports/event_aligned.csv": "f85606d5b2e7b43cdc7583278383e9de5301a7785763bb3cb989e20999d0e624",
+    "reports/oversight_risk_selection.csv": "79da34848d58cbc84bf5ea5af97013730b1e59f92fb379bd60657fde58272c2b",
+    "reports/oversight_risk_selection_metadata.json": "d088fd642e006ddc381af724f52b310a3834f940ab3ea66533ce41f0336f92be",
+    "reports/report_metadata.json": "f1344c1a50f0f9094c9d9f4299dae1c3548a22379deb9c9b581f977f3342ee5a",
+    "reports/interpretation.md": "b5e915ed2f7e1bb5c29dc53f2abf2571d9abfd010e04197da434887f2e48a7b3",
+    "training_summary.csv": "266a5e1b0d2fad4e8bcc000eff550a9cbd5903b2da9d460b486741ac20f07ae0",
+    "baseline_reproduction.json": "347e4da493ef526b419678f201271cf95f4d05b724cf8a93a1afe9bc757dd000"
+  },
+  "protocol": {
+    "training_seeds_per_configuration": 1,
+    "ci_level": 0.9,
+    "study_protocol": {
+      "label": "Recorded study protocol",
+      "simulation_dt": 0.01,
+      "decision_dt": 0.05,
+      "proposal_slots": 10,
+      "microsteps_per_horizon": 800,
+      "decisions_per_horizon": 160,
+      "training_transitions": 15728640,
+      "training_transitions_by_scenario": {
+        "baseline": 15728640,
+        "excitation_050": 15728640,
+        "excitation_150": 15728640,
+        "timescale_050": 15728640,
+        "timescale_200": 15728640,
+        "human_cost_075": 15728640,
+        "human_cost_125": 15728640,
+        "switch_fee_050": 15728640,
+        "switch_fee_200": 15728640,
+        "cross_exc050_cost075": 15728640,
+        "cross_exc050_cost125": 15728640,
+        "cross_exc150_cost075": 15728640,
+        "cross_exc150_cost125": 15728640
+      },
+      "actual_training_transitions_by_scenario": {
+        "baseline": 15728640,
+        "excitation_050": 15728640,
+        "excitation_150": 15728640,
+        "timescale_050": 15728640,
+        "timescale_200": 15728640,
+        "human_cost_075": 15728640,
+        "human_cost_125": 15728640,
+        "switch_fee_050": 15728640,
+        "switch_fee_200": 15728640,
+        "cross_exc050_cost075": 15728640,
+        "cross_exc050_cost125": 15728640,
+        "cross_exc150_cost075": 15728640,
+        "cross_exc150_cost125": 15728640
+      },
+      "best_checkpoint_transitions_by_scenario": {
+        "baseline": 15728640,
+        "excitation_050": 15728640,
+        "excitation_150": 15728640,
+        "timescale_050": 14942208,
+        "timescale_200": 15728640,
+        "human_cost_075": 15728640,
+        "human_cost_125": 15728640,
+        "switch_fee_050": 15728640,
+        "switch_fee_200": 15728640,
+        "cross_exc050_cost075": 15728640,
+        "cross_exc050_cost125": 15728640,
+        "cross_exc150_cost075": 15728640,
+        "cross_exc150_cost125": 14942208
+      },
+      "adaptive_training": false,
+      "variable_training_budgets": false,
+      "training_budget_scope": "Declared training ceilings; actual completed and selected checkpoint transitions are recorded separately by configuration",
+      "original_reference": {
+        "simulation_dt": 0.01,
+        "decision_dt": 0.05,
+        "proposal_slots": 10,
+        "training_transitions": 15728640
+      },
+      "training_budget_recorded": true,
+      "exploratory": false
+    },
+    "uncertainty": "Evaluation-path Monte Carlo only, conditional on one fitted policy per configuration; not training-seed variability",
+    "burst": {
+      "window": 1.0,
+      "threshold": 3,
+      "channels": "combined state and action incidents",
+      "closed_window": true,
+      "denominator": "all evaluation paths",
+      "timestamps": "exact accepted proposal times in the simulation"
+    },
+    "event_alignment": {
+      "window": 1.0,
+      "step": 0.05,
+      "interpolation": "left-constant microstep values",
+      "overlap": "anchors separated by >=2*window in each path",
+      "boundary": "complete windows only",
+      "aggregation": "mean windows within each path, then equal path weighting",
+      "cluster_onset": "first event of a forward window with >=threshold combined incidents; retrospective"
+    },
+    "human_effort": "pooled integral of effort during Human operation / pooled Human time; delta-method path CI",
+    "incident_regime": "coefficient-frozen regime at the microstep start",
+    "paired_contrasts": "common random numbers matched by evaluation path index; no multiple-comparison adjustment",
+    "scenario_ids": [
+      "baseline",
+      "excitation_050",
+      "excitation_150",
+      "timescale_050",
+      "timescale_200",
+      "human_cost_075",
+      "human_cost_125",
+      "switch_fee_050",
+      "switch_fee_200",
+      "cross_exc050_cost075",
+      "cross_exc050_cost125",
+      "cross_exc150_cost075",
+      "cross_exc150_cost125"
+    ],
+    "horizon": 8.0,
+    "evaluation_schedule": {
+      "paths_per_start": 4096,
+      "batch_size": 4096,
+      "common_evaluation_seed": 783000000,
+      "simulation_dt": 0.01,
+      "decision_dt": 0.05,
+      "proposal_slots": 10
+    }
+  },
+  "read_only_source_verified": true,
+  "main_table_rows": 26,
+  "full_interval_rows": 182,
+  "compact_interval_rows": 26,
+  "pdf_count": 9,
+  "artifacts": {
+    "main_table": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\main_table.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\main_table.png"
+    },
+    "appendix_oversight_responses": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_oversight_responses.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_oversight_responses.png"
+    },
+    "appendix_physical_responses": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_physical_responses.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_physical_responses.png"
+    },
+    "appendix_economic_responses": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_economic_responses.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_economic_responses.png"
+    },
+    "appendix_robustness_controls": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_controls.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_controls.png"
+    },
+    "appendix_robustness_outcomes": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_outcomes.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_outcomes.png"
+    },
+    "appendix_reward_decomposition": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_reward_decomposition.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_reward_decomposition.png"
+    },
+    "appendix_baseline_event_alignment": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.png"
+    },
+    "appendix_risk_selection": {
+      "pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.pdf",
+      "png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.png"
+    }
+  },
+  "files": {
+    "appendix_baseline_event_alignment.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.csv",
+    "appendix_baseline_event_alignment.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.pdf",
+    "appendix_baseline_event_alignment.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_baseline_event_alignment.png",
+    "appendix_decomposition.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_decomposition.csv",
+    "appendix_economic_responses.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_economic_responses.pdf",
+    "appendix_economic_responses.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_economic_responses.png",
+    "appendix_intervals.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_intervals.csv",
+    "appendix_intervals_compact.tex": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_intervals_compact.tex",
+    "appendix_oversight_responses.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_oversight_responses.pdf",
+    "appendix_oversight_responses.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_oversight_responses.png",
+    "appendix_paired_contrasts.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_paired_contrasts.csv",
+    "appendix_physical_responses.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_physical_responses.pdf",
+    "appendix_physical_responses.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_physical_responses.png",
+    "appendix_reward_decomposition.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_reward_decomposition.pdf",
+    "appendix_reward_decomposition.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_reward_decomposition.png",
+    "appendix_risk_selection.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.csv",
+    "appendix_risk_selection.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.pdf",
+    "appendix_risk_selection.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection.png",
+    "appendix_risk_selection_metadata.json": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_risk_selection_metadata.json",
+    "appendix_robustness_controls.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_controls.pdf",
+    "appendix_robustness_controls.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_controls.png",
+    "appendix_robustness_outcomes.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_outcomes.pdf",
+    "appendix_robustness_outcomes.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_robustness_outcomes.png",
+    "appendix_training.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\appendix_training.csv",
+    "baseline_reproduction.json": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\baseline_reproduction.json",
+    "captions.json": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\captions.json",
+    "captions.md": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\captions.md",
+    "interpretation.md": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\interpretation.md",
+    "main_table.csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\main_table.csv",
+    "main_table.pdf": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\main_table.pdf",
+    "main_table.png": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\main_table.png",
+    "main_table.tex": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\paper_exports\\main_table.tex"
+  }
+}

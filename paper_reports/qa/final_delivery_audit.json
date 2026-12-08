@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "notebooks": [
+    {
+      "path": "paper_reports\\01_Original_Comparison.ipynb",
+      "code_cells": 8,
+      "all_executed": true,
+      "error_count": 0,
+      "inline_figures": 5,
+      "latest_protocol_note_displayed": true,
+      "sha256": "b763a7a2425d2cef2e20ad6869e688361960a030d69c8dd3d713485a26b417c2"
+    },
+    {
+      "path": "paper_reports\\02_Comparative_Statics.ipynb",
+      "code_cells": 14,
+      "all_executed": true,
+      "error_count": 0,
+      "inline_figures": 10,
+      "latest_protocol_note_displayed": true,
+      "sha256": "f6bfdebd8c576eb801562a571eb068b9e299b557dfcf3e550f0941e2704469b9"
+    }
+  ],
+  "standalone_pdf_exports": 14,
+  "numeric_validation": {
+    "comparative_table": {
+      "rows": 26,
+      "maximum_absolute_difference_from_source": 1.4210854715202004e-14
+    },
+    "original_tables": {
+      "compatible_method_start_rows": 20,
+      "maximum_statistic_difference_from_path_arrays": 1.4210854715202004e-14
+    },
+    "original_comparison_source_preservation": {
+      "checked_files": 34,
+      "all_match": true
+    },
+    "comparative_statics_source_preservation": {
+      "checked_files": 11,
+      "all_match": true
+    }
+  },
+  "scientific_caveats": "Single-seed conditional evaluation intervals; no global optimality claims; original matched-budget comparison retained; longer original PPO fits still show behavioral drift; cross-grid baseline-policy sensitivity reported."
+}

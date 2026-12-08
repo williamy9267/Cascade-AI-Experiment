@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "executed_code_cells": 8,
+  "error_outputs": 0,
+  "embedded_pngs": 5,
+  "original_sources_verified": 34,
+  "original_sources_unchanged": true,
+  "all_method_rows": 20,
+  "main_rows": 6,
+  "own_vector_pdf_figures": 3,
+  "booktabs_tables": 5,
+  "original_matched_budget_retained": 15728640,
+  "regime_shares_sum_to_100": true,
+  "total_incidents_computed_pathwise": true,
+  "extension_available": true,
+  "extension_separate_appendix": true,
+  "extension_rows": 4,
+  "extension_completed_transitions": 19660800,
+  "extension_selected_transitions": 18874368,
+  "extension_full_stability_claimed": false,
+  "visual_QA": "All three own PDFs rendered with Poppler and visually inspected; no clipping or overlap."
+}

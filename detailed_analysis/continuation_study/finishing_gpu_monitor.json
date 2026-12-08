@@ -1,0 +1,52 @@
+[
+  {
+    "timestamp": "2026-09-24T03:52:54.358569+00:00",
+    "active": [
+      "cross_exc150_cost075"
+    ],
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "total_mib": 12282.0,
+    "free_mib": 10732.0,
+    "utilization": 20.0
+  },
+  {
+    "timestamp": "2026-09-24T03:53:14.433388+00:00",
+    "active": [
+      "cross_exc150_cost075"
+    ],
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "total_mib": 12282.0,
+    "free_mib": 10443.0,
+    "utilization": 30.0
+  },
+  {
+    "timestamp": "2026-09-24T03:53:34.553316+00:00",
+    "active": [
+      "cross_exc150_cost075"
+    ],
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "total_mib": 12282.0,
+    "free_mib": 10443.0,
+    "utilization": 27.0
+  },
+  {
+    "timestamp": "2026-09-24T03:53:54.626443+00:00",
+    "active": [
+      "cross_exc150_cost075"
+    ],
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "total_mib": 12282.0,
+    "free_mib": 10443.0,
+    "utilization": 31.0
+  },
+  {
+    "timestamp": "2026-09-24T03:54:14.693108+00:00",
+    "active": [
+      "cross_exc150_cost075"
+    ],
+    "name": "NVIDIA GeForce RTX 4070 SUPER",
+    "total_mib": 12282.0,
+    "free_mib": 10463.0,
+    "utilization": 8.0
+  }
+]

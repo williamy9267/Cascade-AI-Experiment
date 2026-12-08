@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "reused_baseline": true,
+  "signature": "8dae1b837653404a6ccc5192b0e47390f295030da516e19280f760ffaf2f36d4",
+  "checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+  "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+  "actual_transitions": 15728640,
+  "best_checkpoint_transitions": 15728640,
+  "training_seconds": 793.256594000035,
+  "compatibility": {
+    "compatible": true,
+    "reasons": [],
+    "path": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+    "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+    "nominal_sha256": "41ab63e89072fdc46354870db0e4403c8202568ae98bfd85ae6af908f9b150a4"
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascade-ai-experiment"
+version = "1.0.0"
+description = "Continuous-time AI/Human delegation under controlled Hawkes risk"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy>=2.0,<3", "scipy>=1.15,<2", "pandas>=2.2,<4", "matplotlib>=3.10,<4", "torch>=2.5,<3"]
+
+[project.optional-dependencies]
+notebook = ["nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6", "jupyterlab>=4"]
+
+[project.scripts]
+cascade-ai = "cascade_ai.workflow:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cascade_ai*"]

@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "created_utc": "2026-09-17T10:01:05.866476+00:00",
+  "unit_tests": {
+    "passed": 5,
+    "failures": 0
+  },
+  "notebook": {
+    "status": "passed",
+    "executed_code_cells": 9,
+    "errors": 0,
+    "seconds": 6.290942199993879,
+    "kernel_executable": "python.exe"
+  },
+  "sample_path": {
+    "batch_seed": 814000000,
+    "batch_size": 4096,
+    "lane": 3753,
+    "rows": 801,
+    "maximum_numeric_difference_from_bundled_trace": 0.0,
+    "switches": [
+      1.46,
+      3.88,
+      4.94,
+      7.25
+    ],
+    "whole_batch_observer_parity": true
+  },
+  "evaluation_smoke": {
+    "status": "passed",
+    "paths_per_case": 16,
+    "cases": [
+      "oracle_A",
+      "oracle_H",
+      "human_dgm",
+      "autonomous_ai",
+      "ppo_on_A",
+      "ppo_on_H",
+      "sac_on_A",
+      "ddpg_on_H",
+      "ct_on_A"
+    ],
+    "reported_data_changed": false
+  },
+  "frozen_report_rows": 20,
+  "frozen_paths_per_row": 4096,
+  "module_path_scan": "No machine-specific absolute source or data paths",
+  "full_retraining_performed": false,
+  "gpu_optimizer_smokes": [
+    "nominal DGM",
+    "oracle DGM",
+    "fixed-Human DGM",
+    "PPO",
+    "SAC",
+    "DDPG",
+    "CT-DDPG"
+  ]
+}

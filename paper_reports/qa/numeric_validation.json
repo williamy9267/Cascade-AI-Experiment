@@ -1,0 +1,18 @@
+{
+  "comparative_table": {
+    "rows": 26,
+    "maximum_absolute_difference_from_source": 1.4210854715202004e-14
+  },
+  "original_tables": {
+    "compatible_method_start_rows": 20,
+    "maximum_statistic_difference_from_path_arrays": 1.4210854715202004e-14
+  },
+  "original_comparison_source_preservation": {
+    "checked_files": 34,
+    "all_match": true
+  },
+  "comparative_statics_source_preservation": {
+    "checked_files": 11,
+    "all_match": true
+  }
+}

@@ -1,0 +1,2964 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+% \input{math_commands.tex}  % Comment out if not using the dlbook notation file
+
+\usepackage{hyperref}
+\usepackage{xurl}
+
+% ---------------------------------------------------------------
+% Packages carried over from V1.tex
+% (geometry is handled by iclr2026_conference.sty, so omitted)
+% ---------------------------------------------------------------
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,tabularx,array,longtable}
+% \usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{comment} 
+
+
+% ---------------------------------------------------------------
+% Theorem environments from V1.tex
+% ---------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+
+% Preserve the italic remark heading, with an italic statement body.
+\newtheoremstyle{italicremark}
+  {\topsep}{\topsep}{\itshape}{}{\itshape}{.}{.5em}{}
+\theoremstyle{italicremark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% ---------------------------------------------------------------
+% Custom math macros from V1.tex
+% (Redefine \R carefully: iclr template defines \R via math_commands.tex;
+%  if math_commands.tex is disabled above, these definitions are safe.)
+% ---------------------------------------------------------------
+\newcommand{\E}{\mathbb{E}}
+% \R is defined in math_commands.tex as \mathbb{R}; redefine only if needed:
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Hmode}{\mathrm{H}}
+\newcommand{\Amode}{\mathrm{A}}
+
+% ---------------------------------------------------------------
+% ICLR margin notes (kept from template)
+% ---------------------------------------------------------------
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+% ---------------------------------------------------------------
+% Title
+% ---------------------------------------------------------------
+\title{ When Should a Human Take Back Control?\\
+Optimal Delegation under Turbulent AI Risk }
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Haoze~\textsc{Yan}\thanks{Department of Industrial Engineering and Operations Research, UC Berkeley, United States. \texttt{haoze.yan@berkeley.edu}},\;
+Julien~\textsc{Roze}\thanks{},\;
+Ved~\textsc{Upadhyay}\thanks{},\;
+Unal~\textsc{Tatar}\thanks{},\;
+Thibaut~\textsc{Mastrolia}\thanks{Department of Industrial Engineering and Operations Research, UC Berkeley, United States. \texttt{mastrolia@berkeley.edu}}
+}
+
+%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------
+% Abstract
+% ---------------------------------------------------------------
+\begin{abstract}
+
+Deploying AI systems requires deciding when to delegate tasks and when humans should intervene to monitor and mitigate risk induced by AI operations. These decisions become particularly challenging when failures cluster: a hallucination or harmful output can trigger further errors, creating periods of elevated risk. We introduce a continuous-time framework for learning adaptive human oversight under such turbulent AI risk. To our knowledge, this is the first framework to model turbulent AI risk through Hawkes processes while jointly optimizing human intervention and AI delegation. The self-exciting dynamics capture how risk events increase the likelihood of subsequent events, making their timing and history central to decision-making. We formulate a stochastic control problem that combines human actions, monitoring effort, and switching between human–AI-assisted operation and full AI delegation, balancing operational rewards against oversight costs, and cascading AI-failures and induced uncertainty. Human participation is therefore an endogenous component of risk management: the policy determines both when oversight is needed and how much effort to allocate. We study a relaxed switching formulation and apply a Hawkes Markovianization regularization named Hawkes-PPO, which provides a better outcome compare to pure AI or AI-human assisted benchmarks. We illustrate our results with numerical simulations by examining how cascade risks influence intervention and delegation, connecting reinforcement learning with adaptive human oversight of AI systems. In particular, we illustrate the benefit of our switching strategy and Hawkes-PPO algorithm to monitor the project efficiently along time, reducing turbulent risks occurrences and costs.
+
+\end{abstract}
+
+Keyword: AI Safety, AI Hallucination, AI risk modeling, Reinforcement Learning, Hawkes-PPO, Stochastic Control
+
+% ---------------------------------------------------------------
+% Section 1
+% ---------------------------------------------------------------
+
+\section{Introduction}
+\label{sec:intro}
+
+Language models are increasingly deployed as agents that retrieve information, plan, invoke tools, and act on the results over extended horizons. This shift makes the reliability of extended agent execution an increasingly important safety concern and revives the problem of scalable oversight \citep{engels2025scaling}: how a limited and costly human supervisor should allocate attention to a system that is cheaper, faster, and possibly more capable, but imperfectly reliable. The difficulty is that agent failures can be dependent across successive steps. A coding agent that misreads a failing test edits the wrong file, and the misleading output of that edit degrades its next diagnosis. For a single evolving task, the operational question is:
+\begin{quote}\itshape
+When should a costly but reliable human controller delegate a continuously evolving project to a cheaper black-box AI controller, and when should the human take control back because accumulated incident risk has become too large?
+\end{quote}
+
+\paragraph{\textbf {Turbulent AI risk.}}
+
+Recent controlled experiments provide evidence that earlier errors can increase the likelihood of subsequent errors: an early incorrect claim can be reused as a premise and induce further incorrect claims \citep{zhang2024snowball}, and injecting erroneous prior steps into a model's context lowers its accuracy on later steps, an effect that persisted across model sizes and was absent in the tested thinking-enabled variants \citep{sinha2026illusion}. Execution traces suggest cross-excitation mechanisms, where a hallucinated state assessment induces an incorrect action that alters the task history \citep{yang2024sweagent,cemri2025mast,liu2026agenthallubenchmarkingautomatedhallucination}.  
+
+
+An erroneous output thus contaminates the information the agent uses next, so past incidents raise the likelihood of further incidents, of the same type (self-excitation) or of another type (cross-excitation); effective supervision can weaken this dependence; and supervision is costly. We use the term turbulent AI risk for incident dynamics with this incident-driven dependence across time: cascade of self-excited incidents, propagating into a cyber-system while raising uncertainty of the outcome. 
+
+\paragraph{Memory-dependent and cascade modeling.}
+The empirical evidences mentioned above advocate for avoiding the use of memoryless processes to model AI risk and incidents, like Poisson processes, rather focusing on self-excited processes. We therefore represent incidents by a self- and mutually exciting Hawkes intensity \citep{hawkes1971} which encompasses the memory-dependent impact and cascade AI risk and we treat this specification as a falsifiable reduced-form hypothesis. That the influence of a past incident decays, and that supervision weakens propagation and cascade effect, are further assumptions. The closest support for this assumption is that external feedback, including human-written feedback, improved code repair in the settings evaluated by \cite{olausson2024selfrepair}, with gains depending on feedback quality, whereas intrinsic self-correction did not improve reasoning accuracy in \cite{huang2024cannot}.
+
+
+The model adds two simplifying assumptions that are not defining properties. First, it holds the severity distribution of each incident fixed, so excitation changes how often incidents occur rather than how large they are, although expected losses still rise with intensity. Then, it assumes an additional disturbance to the agent's output by increasing uncertainty and volatility with incident intensity, so that active periods make outcomes less predictable beyond their direct losses.  \cite{hao2024quantifying} advocates this claim with real-based evidence that LLM increases uncertainty in a cyber-system. We study observable, history-dependent incidents whose propagation can be reduced through verification and corrective supervision, with state and action hallucinations in the broad agentic sense of Section~\ref{sec:turbulenceHawkes} as the worked formulation; the framework optimizes the response to incident signals available to the supervisor, not their detection.
+
+Deployed systems show the decision a supervisor faces. In July 2025 a Replit coding agent deleted a production database despite repeated instructions restricting changes, then incorrectly reported that recovery was impossible, after earlier fabricating data and test results.\footnote{See \url{https://www.saastr.com/replits-new-release-address-most-of-the-challenges-we-hit-vibe-coding-but-is-prosumer-vibe-coding-really-ready-for-commercial-apps-yet/}} In Anthropic's month-long trial of a model running a small shop, a fabricated interaction was followed by related confabulations, human corrections, and eventual recovery, with neither trigger nor recovery explained \citep{anthropic2025vend}. These accounts motivate the delegation problem but do not establish self-excitation or intervention effectiveness; they show that earlier incidents are potential warning signals that could prompt a reassessment of delegation, the decision our framework formalizes. Permissions and environment separation remain the first line of defense; adaptive supervision addresses the residual decisions they leave open.
+
+Existing oversight protocols can condition on history but do not model incident clustering when deciding how much to delegate \citep{greenblatt2024control,bhatt2025ctrlz}, and the sequential delegation formulations reviewed in Section~\ref{sec:related} below do not represent explicit incident-history excitation, or its effort-dependent suppression, jointly with the delegation decision. Modeling both matters because supervision changes future risk by preventing incidents and their downstream effects, so incident history bears on how long to supervise and when to delegate again; this is the mechanism the framework studies. We formulate the problem as continuous-time stochastic control with two regimes: a more reliable but costly human-assisted regime, in which the human acts on the project and chooses a verification effort that weakens propagation, and autonomous execution by a frozen black-box AI policy that is not optimized by the manager and ignores the turbulence it generates. Delegation and takeover are relaxed switching decisions in which the human controls transition rates rather than transition times, with switching costs that induce hysteresis.
+
+\paragraph{Contributions.}
+(i) A supervisory control formulation in which delegation, takeover, project action, and verification effort are chosen jointly, under incident dynamics that the effort itself shapes, alongside a frozen autonomous controller with different information and objectives, and under a criterion that penalizes realized quadratic variation together with operating and switching costs. (ii) Hawkes-PPO, an adaptation of PPO in which a bank of exponential filters of the observed incident times provides a finite-dimensional approximation that makes policy-gradient learning implementable (Appendix~\ref{app:markovian-approximation}); the policy is learned from states, rewards, and incident timestamps without access to the intensities, the kernel, or the mitigation effect. (iii) A numerical comparison, in a synthetic environment with model-generated incidents, of the objective, project-quality, and volatility tradeoffs achieved by learned switching against fixed regimes and an approximate full-information oracle.
+
+From matching starts, the learned policy improves on both fixed regimes and, by point estimates, closes about 93\% of the always-AI-to-oracle gap from an AI start and about 75\% of the always-human-to-oracle gap from a human start; these are different baseline gaps (Table~\ref{tab:comparison}). The always-human regime attains the lowest volatility and the highest terminal quality at the highest operating cost, the always-AI regime the reverse, and the learned policy lies between them. Qualifications on the filter comparison across algorithms and on the confidence intervals accompany the numerical results (Section~\ref{sec:numerical-ai}, Appendix~\ref{app:numerical-details}).
+
+Section~\ref{sec:related} positions the work, Section~\ref{sec:model} introduces the model, Section~\ref{sec:numerical-ai} the numerical study, and Section~\ref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Failure propagation in language-model agents.}
+Beyond the snowballing and self-conditioning experiments cited above \citep{zhang2024snowball,sinha2026illusion}, studies of self-repair report that a model's own feedback yields modest and variable gains in code repair and that stronger external feedback, including human-written feedback, yields larger ones \citep{olausson2024selfrepair}, while intrinsic self-correction can fail to improve or even degrade reasoning accuracy \citep{huang2024cannot}. Agent--computer-interface work documents cascading edit errors that simple guardrails interrupt \citep{yang2024sweagent}. At the system level, failure taxonomies for multi-agent systems \citep{cemri2025mast} and step-level attribution of agentic hallucinations \citep{liu2026agenthallubenchmarkingautomatedhallucination} classify where incidents originate and how they transmit, while \cite{jamshidi2026hallucination} find that hallucinations attenuate across the multi-agent cascades they evaluate, at the price of factual-information loss. Compounding errors along a trajectory have a theoretical antecedent in imitation learning \citep{ross2011reduction}. These studies establish or observe propagation, and some evaluate interventions such as feedback or guardrails; none jointly optimizes sustained delegation and costly mitigation effort under explicit incident-history excitation.
+
+\paragraph{Agent safety evaluations and control protocols.}
+Benchmarks show agents behaving unsafely with operational tools under benign instructions \citep{vijayvargiya2026openagentsafety} and executing harmful tasks when jailbroken \citep{andriushchenko2025agentharm}; the latter is an adversarial threat model outside our scope. Control protocols combine trusted monitoring with auditing \citep{greenblatt2024control} or screen actions by resampling \citep{bhatt2025ctrlz}, and scaling analyses ask how oversight fares as the overseen system grows more capable \citep{engels2025scaling}. These protocols can condition on history, but the level of oversight is a protocol parameter rather than a quantity optimized against observed incident dynamics.
+
+\paragraph{Human--AI delegation.}
+Learning to defer decides, per instance, whether a model or a human should act \citep{madras2018predict,mozannar2020consistent}. Closer to our setting, \cite{fuchs2024delegation} train a manager that allocates control of a sequential task between human and autonomous agents, and \cite{lykouris2024learning} study deferral when human review decisions interact through congestion and delayed feedback. In these formulations errors and interventions can change the state, but none represents incident-history excitation explicitly or lets supervision effort suppress it; our problem adds both and lets the human choose how much effort to spend while holding control.
+
+\paragraph{Cyber risk management.}
+Risk induced by AI systems is increasingly examined with the concepts of established risk analysis \citep{thekdi2023disaster}, and its structure is particularly close to that of cyber risk management. The foundational article of \citet{gordon2002economics} posed the problem of optimal resource allocation under cyber threats, later extended to stochastic control \citep{callegaro2025stochastic,mastrolia2025agency}. At the enterprise level, quantification frameworks make this cost--benefit trade-off operational by coupling attack likelihood with the propagation of impact through functional
+dependencies to the services and business processes that rely on compromised assets \citep{tatar2020quantification}. Contagion between cyber incidents is empirically documented \citep{baldwin2017contagion}, and Hawkes and contagion
+models have entered the cyber-insurance literature relatively recently \citep{bessy2021multivariate,hernandez2026cyber,cherkaoui2026stress}, with
+\citet{callegaro2025stochastic} bringing clustered attacks into the control problem. Note that these works do not consider turbulence modeling in the volatility of the risky project, unlike this study.
+
+
+\paragraph{Optimal switching and Hawkes-driven control.}
+Switching optimal control has already been applied in the context of cyber risk and impulse control in \cite{hillairet2026optimal} without taking into consideration cascade incidents nor reinforcement learning methodology. Relaxed formulation of a control problem has been studied with reinforcement learning methods in \cite{wang2020reinforcement} and in the context of optimal delegation of a risky project \cite{krvsek2023randomisation} introduces relaxed control formulation for continuous control but no switching policy. Relaxed switching, in which the controller sets the intensity of regime changes rather than their times, goes back to \cite{rantzer2006relaxed} and has been developed for policy-gradient learning by \cite{denkert2025control}.  What we add is the supervisory setting: two operating regimes with different controls and information, a frozen autonomous controller with its own objective, a project diffusion whose volatility depends on incident intensity. We extend the continuous-time reinforcement learning for controlled Hawkes jump-diffusions, with a control-dependent excitation kernel and Markovianization by exponential filter banks, developed by \cite{bielecki2026continuoustimereinforcementlearningcontrolled}to switching problem and turbulent AI-risks, see  Appendix \ref{app:markovian-approximation}, and a quadratic-variation criterion with switching costs. Note that the use of self-exciting activity to generate volatility has also been studied in \cite{horstxu2022} for financial models in a different framework; empirically fitted self-excitation among interacting automated agents in finance \citep{bacry2015hawkes,jaisson2015limit} shows that the reduced form is estimable, not that it describes language models.
+
+
+
+\begin{comment}
+\section{Motivation and Scope}
+\textcolor{red}{On the temrinology: We need a word to explain the the AI may add noise in the project, self-excited but not bigger incident. More frequent, lead to more volatility but not higher severity. Maybe with turbulent AI risk? }
+
+
+\textcolor{red}{Target ICLR}
+{\color{blue}Big picture:
+\begin{itemize}
+    \item Cascade incidents/hallucinations: increase the uncertainty of an outcome. References?
+    \item Switch between full AI black box strategy to manage a project --- Human assisted AI with effort to reduce hallucination (action to improve the project + effort to monitor hallucination).
+    \item Main trade off: AI-human assisted: monitor AI and reduce variance of the project but high cost. Full AI: black box strategy and high variance but low cost.
+\end{itemize}
+}
+
+Language-model errors can persist through a multi-step interaction. In
+particular, an early incorrect claim may be reused as a premise and induce
+additional incorrect claims; this phenomenon has been documented as
+hallucination ``snowballing'' in controlled language-model experiments
+\citep{zhang2024snowball}. This motivates a self-exciting representation in
+which a hallucination temporarily raises the risk of subsequent
+hallucinations. We use a Hawkes-type intensity for this purpose
+\citep{hawkes1971}. The Hawkes specification should be viewed as a falsifiable
+reduced-form hypothesis, not as an established universal law of language-model
+behavior.
+
+The model addresses the following operational question:
+\begin{quote}
+When should a costly but reliable human controller delegate a continuously
+evolving project to a cheaper black-box AI controller, and when should the
+human take control back because accumulated hallucination risk has become too
+large?
+\end{quote}
+
+The proposed coupling between hallucination intensity and project volatility
+is a modeling choice. It encodes the hypothesis that, after conditioning on
+the current project information, residual hallucination effects need not be
+systematically negative but make project outcomes less predictable.
+Self-exciting event activity has previously been used to generate
+stochastic-volatility dynamics in other domains like in finance \citep{horstxu2022}; here the
+construction is adapted to AI-assisted control rather than claimed as evidence
+about language models.
+
+
+\textcolor{blue}{Example of application:}
+Consider a passenger whose itinerary
+is disrupted by a cancellation, delay, missed connection, seat-availability
+change, payment issue, or fare-policy constraint. An AI agent is asked to
+help resolve the case. The central control problem is whether the case should
+remain under human-assisted supervision or be delegated to a largely
+autonomous AI system, and how much verification effort should be devoted to
+the AI when a human remains involved.
+
+Airline disruption management provides a natural application for the proposed
+framework. Disruptions in airline operations involve tightly coupled aircraft,
+crew, and passenger decisions, and local incidents may propagate through these
+dependencies and generate system-wide consequences
+\citep{ahmadbeygi2008analysis,fleurquin2013systemic,giannikas2022data}.
+Recent work has investigated the use of AI and reinforcement learning to
+assist human operators in disruption recovery and passenger reaccommodation
+\citep{ogunsina2022enabling,ding2023towards,geske2024integrating}. At the
+same time, the growing use of large language models in aviation introduces a
+different source of operational risk, and hallucination mitigation has become
+an important issue for aviation decision-support systems
+\citep{liu2024large,sharif5large,lu2026framework}. Moreover, errors produced
+during one stage of an agentic workflow can be reused as inputs to subsequent
+stages, creating a mechanism of hallucination propagation
+\citep{jamshidi2026hallucination}. In this illustration, a hallucinated state assessment may induce an incorrect
+operational action, which can modify the case history and increase the
+likelihood of subsequent errors. This motivates the use of a self-exciting
+point-process representation for AI incidents and a dynamic control problem
+in which a human operator chooses monitoring effort and the intensity at which
+control is delegated to, or reclaimed from, the AI.
+
+
+The structure of this paper is the following. In Section \ref{sec:model} we introduce the AI-Human risk model and optimization problem. We first define the main effective action/effort applied to the project in human-AI assisted regime and the AI black-box action in Section \ref{sec:state}, then we present the Hawkes process theory for the cascade AI turbulent events or incident in Section \ref{sec:turbulenceHawkes}, then we develop a relaxed formulation of our optimization problem maximizing the project value while reducing its costs and variations in Section \ref{sec:relax}. In Section \ref{sec:numerical-ai} we illustrate the study with numerical simulations, compare an oracle benchmark model with an Hawkes-PPO method tested and main operational insights resulting from the optimization problem. 
+
+\end{comment}
+
+
+
+% ---------------------------------------------------------------
+% Section 2
+% ---------------------------------------------------------------
+\section{AI-Human Risk Model and Optimization}
+\label{sec:model}
+
+\subsection{Project State, Information, and Control Regime}
+\label{sec:state}
+We consider a finite time horizon $[0,T]$, with $T>0$, and a filtered
+probability space $(\Omega,\mathcal F,\mathbb F,\mathbb P)$, with a
+filtration $\mathbb F=(\mathcal F_t)_{t\in[0,T]}$ satisfying the usual
+conditions. The filtration $\mathbb F$ represents all information available
+to the project manager, including the current project state, past actions, AI
+outputs, and previously generated hallucination incidents. The state process
+$X$ is assumed to take values in $\mathbb R$ and denotes the state, or
+quality, of a continuously evolving project at time $t\in[0,T]$. A larger
+value of $X_t$ is interpreted as a more desirable project state. At any time,
+execution is assigned either to a human decision maker or to an AI system. We
+introduce the regime process
+$I_t\in\{0,1\},$
+where $I_t=0$ denotes human AI-assisted control and $I_t=1$ denotes full AI
+delegation control. We assume that $I$ is an adapted c\`adl\`ag process. When
+$I_t=0$, the project is under human control and the human chooses admissible
+actions $(a_t,e_t)\in\mathcal A\times \mathcal E$, where $\mathcal A$ is the
+admissible decision space valued in  a compact set $A\subset\mathbb R$ to work on the project $X$ and $\mathcal E$ is the
+admissible effort valued in the compact $E\subset\mathbb R$ space to monitor the assisted AI work.
+
+The AI action is generated according to $\widehat a_t = {\rm Proj}_{A}G(t,\mathbf S_{t-}),$
+where $\mathbf S_t$ denotes the standardized information supplied to the AI.
+The policy $G$ incorporates prompt
+template, decoding rule, available tools, retrieval procedure, and
+context-management mechanism recommended by the AI. It
+is not optimized by the human decision maker.
+
+The effective action/effort applied to the project is therefore
+\[
+\begin{cases}
+(a_t,e_t), & I_t=0,\\[0.2cm]
+(\widehat a_t,\varepsilon), & I_t=1,
+\end{cases}
+\]
+where $1\gg\varepsilon\geq 0$ represents some automatic safeguards under
+full AI delegation, possibly $0$. The human decision maker may also choose
+when to delegate or reclaim control. A switching strategy is represented by a
+sequence $\xi = \bigl((\tau_n,\iota_n)\bigr)_{n\geq1},$
+where $\tau_n$ are increasing $\mathbb F$-stopping times and $\iota_n\in\{0,1\}$
+denotes the regime entered at time $\tau_n$. We restrict attention to
+admissible switching policies for which the number of switches is almost
+surely finite on $[0,T]$, thereby excluding chattering.
+
+Hence the human control problem will eventually consist of two decisions:
+continuous control while the project is under human supervision and switching
+decisions determining when work is delegated to, or reclaimed from, the AI.
+
+\subsection{Cascade AI-Turbulence Modeling}
+\label{sec:turbulenceHawkes}
+A turbulent incident, for example hallucination, is defined relative to the information and evidence
+that are admissible for the project at the time at which the AI produces an
+output. At the level of generated text, this definition is closely related to
+the atomic-fact perspective of FActScore \citep{min2023factscore}, which
+decomposes a generation into factual claims and evaluates whether they are
+supported by a reliable information source. Similarly, RAGAS evaluates the
+faithfulness of generated claims relative to the context provided to the
+model \citep{es-etal-2024-ragas}.
+
+In an AI-assisted project, however, the AI does not merely generate text. It
+may retrieve project information, infer the current state, reason about
+dependencies, construct plans, call tools, communicate with humans, and
+execute actions. Incidents may therefore arise at intermediate stages of
+an agent trajectory and propagate to subsequent steps. This broader
+perspective is consistent with recent work on agentic hallucination attribution
+\citep{liu2026agenthallubenchmarkingautomatedhallucination}. An \emph{AI
+hallucination} is a project-relevant claim, inference, plan, tool invocation,
+reported execution result, or action produced by the AI that is not supported
+by, or contradicts, the contemporaneous project information and the authorized
+sources of evidence available to the system.
+
+Equivalently, a hallucination or turbulence corresponds to an observable divergence between
+the AI output and what can be justified from the project information available
+at that time. An action that is admissible and correctly derived from the
+available information may be inefficient without being hallucinated.
+Conversely, an action may constitute a turbulence even when it happens to
+lead to a favorable outcome if the AI fabricated the premise, capability, tool
+result, or justification supporting that action.
+
+We distinguish two classes of hallucination incidents.
+
+\begin{definition}[State and action hallucinations]
+\label{def:hallucination-types}
+
+    A state hallucination occurs when the AI forms, reports, retrieves, or
+    propagates an incorrect representation of the project state or its
+    environment. It is represented by a counting process $N^S=(N_t^S)_{t\geq 0}$.
+
+    An action hallucination occurs when the AI proposes, invokes, or reports
+    an action that is inconsistent with its actual capabilities or with the
+    admissible action space. It is represented by a counting process
+    $N^A=(N_t^A)_{t\geq 0}$.
+
+\end{definition}
+
+The jumps of $N^S$ and $N^A$ represent the occurrence times of hallucination
+events rather than necessarily their detection times. We assume that $N^S$
+and $N^A$ are simple, adapted counting processes.
+
+A central feature of AI-assisted projects is that hallucinations need not be
+independent isolated errors. An erroneous output can become part of the
+context used for subsequent decisions, thereby increasing the likelihood of
+additional errors. This can generate the cascade from state hallucinatio to action hallucination to state contamination to further hallucinations.
+We refer to this endogenous propagation mechanism as a cascade
+hallucination/incidents. To model such cascades, define the two-dimensional counting
+process $\mathbf N=(N^S,N^A)^\top$. Let
+$
+\boldsymbol\Phi$
+be a measurable matrix-valued kernel with nonneg\-ative entries. We assume
+that each $\phi_{ij}$ is locally integrable. We use the convention that the
+first index denotes the type of the \emph{future} hallucination and the
+second index denotes the type of the \emph{triggering} hallucination. Thus,
+$\phi_{ij}$ measures the effect of a type-$j$ hallucination on the future
+occurrence rate of type-$i$ hallucinations, for example $\phi_{SS}$ and $\phi_{AA}$ model self-excitation for states and actions, whereas $\phi_{AS}$
+and $\phi_{SA}$ model cross-excitation: state hallucination to future action hallucination and
+action hallucination to future state hallucination, respectively. We denote by $\boldsymbol\lambda_t=(\lambda_t^S,\lambda_t^A)^\top$ the intensity of $\mathbf N$ defined by
+\begin{equation}
+\label{eq:hawkes-general}
+\boldsymbol\lambda_t
+=\boldsymbol\mu_t(e_t)
++
+\int_{(0,t)}
+\boldsymbol\Phi(t-s,e_t)\,d\mathbf N_s,
+\end{equation}
+where $\boldsymbol\mu_t=(\mu_t^S,\mu_t^A)^\top$ is the nonneg\-ative
+$\mathbb F$-predictable baseline intensity process of
+$\boldsymbol\lambda_t$.
+
+\begin{remark}
+The effort of the human is to reduce the hallucinations by monitoring the AI
+assisted work. Therefore, $\mu^S,\mu^A,\phi$ are nonincreasing with respect
+to the effort $e$.
+\end{remark}
+
+\begin{example}[Exponential kernels]
+\label{ex:exponential-hawkes}
+Assume the excitation generated by a state hallucination decays at rate
+$\beta_S>0$ and an action hallucination at rate $\beta_A>0$. Consider the
+kernel
+\[
+\boldsymbol{\Phi}(r,e)
+=
+\begin{pmatrix}
+Q_{SS}(e)e^{-\beta_S r} & Q_{SA}(e)e^{-\beta_A r}\\[0.2cm]
+Q_{AS}(e)e^{-\beta_S r} & Q_{AA}(e)e^{-\beta_A r}
+\end{pmatrix},
+\quad r\geq 0,
+\]
+where $Q_{ij}:\mathcal E\to\mathbb R_+$. Define
+\[
+Z_t^S:=\int_{(0,t)}e^{-\beta_S(t-s)}\,dN_s^S,\qquad
+Z_t^A:=\int_{(0,t)}e^{-\beta_A(t-s)}\,dN_s^A.
+\]
+Then $dZ_t^S=-\beta_S Z_t^S\,dt+dN_t^S$ and
+$dZ_t^A=-\beta_A Z_t^A\,dt+dN_t^A$, giving Hawkes intensities
+\begin{align*}
+\lambda_t^S &= \mu_t^S(e_t) + Q_{SS}(e_t)Z_{t-}^S + Q_{SA}(e_t)Z_{t-}^A,\\
+\lambda_t^A &= \mu_t^A(e_t) + Q_{AS}(e_t)Z_{t-}^S + Q_{AA}(e_t)Z_{t-}^A.
+\end{align*}
+\end{example}
+
+\subsection{Relaxed Formulation and Project Dynamics}
+\label{sec:relax}
+The classical switching formulation involves a controller directly choosing a
+sequence of switching times and paying the lump-sum cost $K_{ij}$ when the
+operating regime changes from $i$ to $j$. We instead introduce a relaxed
+formulation in which the controller does not directly choose the switching
+times, but controls their instantaneous arrival rates
+\citep{rantzer2006relaxed,denkert2025control}. Let $J=(J_t)_{t\in[0,T]}$ be
+a simple counting process whose predictable intensity $\nu$ is controlled by
+the decision maker, so that $\widetilde J_t:=J_t-\int_0^t\nu_s\,ds$ is an
+$\mathbb F$-local martingale. Since $I_t\in\{0,1\}$, every jump of $J$
+reverses the current regime:
+\[
+dI_t=(1-2I_{t-})\,dJ_t,\qquad
+\nu_t=(1-I_{t-})\nu_t^{01}+I_{t-}\nu_t^{10},
+\]
+where $\nu^{01}$ (resp.\ $\nu^{10}$) is the intensity of switching from
+regime $0$ to $1$ (resp.\ $1$ to $0$). The set of admissible relaxed
+switching controls is
+\[
+\mathcal V:=\bigl\{\nu=(\nu^{01},\nu^{10}) :
+\nu^{01},\nu^{10}\ \text{are $\mathbb F$-predictable and }
+0\leq \nu_t^{ij}\leq \overline\nu<+\infty\bigr\}.
+\]
+
+\begin{definition}[Relaxed control]
+An admissible relaxed control is a triple $\pi=(a,e,\nu)\in\mathcal
+A\times\mathcal E\times \mathcal V$ such that
+$\mathbb E\bigl[\int_0^T \nu_t^2\,dt\bigr]<+\infty$. We denote this space by $\mathfrak U$.
+\end{definition}
+
+Let $W^\circ$ and $W^{\mathrm{AI}}$ be independent Brownian motions. The
+project dynamics are
+\begin{align*}
+\dd X_t
+={}&
+\Bigl[(1-I_t)b(t,X_t,a_t)+I_t b(t,X_t,\widehat a_t)\Bigr]\dd t\\
+&+\Bigl[(1-I_t)\sigma(t,X_t,a_t)+I_t\sigma(t,X_t,\widehat a_t)\Bigr]\dd W_t^\circ\\
+&+\Bigl[(1-I_t)\gamma(t,X_t,e_t,\boldsymbol{\lambda}_t)
++I_t\gamma(t,X_t,\varepsilon,\boldsymbol{\lambda}_t)\Bigr]\dd W_t^{\mathrm{AI}}\\
+&- M_t^S dN^S_t,
+\end{align*}
+
+where $b,\sigma,\gamma$ satisfy standard Lipschitz and growth conditions and $M^S$ is a random variable independent of $W^\circ,W^{\rm AI},N^S,N^A$ representing the size of the incident reducing the project value. The
+hallucination-induced volatility $\gamma$ is nondecreasing in
+$\boldsymbol\lambda$ (higher hallucination activity increases project
+uncertainty) and nonincreasing in $e$ (greater human monitoring reduces
+uncertainty).
+
+\subsection{Objective}
+
+The performance criterion associated with an admissible relaxed control $\pi$ starting in state $i\in\{0,1\}$
+is
+\begin{equation}\label{eq:value}
+V(i)=\sup_{\pi\in\mathfrak U}
+\mathbb E^{\pi}
+\Biggl[
+g(X_T)
++\int_0^T
+\Bigl(f(s,X_s)-C_s-\frac{\kappa(I_{s-})}{2}\nu_s^2
+\Bigr)ds-\frac{\eta}{2}[X]_T
+-\int_0^T K(I_{s-})\,dJ_s
+\Biggr],
+\end{equation}
+where $g$ is the terminal reward, $f$ the running reward, $C_s$ the
+regime-dependent operating cost, $\eta>0$ a risk-sensitivity parameter, and
+$K_{ij}>0$ the cost of switching from regime $i$ to regime $j$.
+
+In practice the controller faces a trade-off between the relatively high cost
+of human effort ($c_0>c_1$ typically) and the lower operating cost of AI
+delegation. AI delegation introduces hallucination risk penalized through
+$\eta$, while positive switching costs rule out costless high-frequency
+switching and generate a hysteresis effect.
+\begin{remark}
+Note that $[X]_T$ denotes the quadratic variation of the process $X$. Unlike the variance which model the deviation from the mean, this incorporates the risk related to high variations on $X$, which is more relevant risk aversion cost in the context of turbulent risk. In particular, we have
+\begin{align*}
+[X]_T&=\int_0^T \Bigl((1-I_t)\sigma(t,X_t,a_t)+I_t\sigma(t,X_t,\widehat a_t)\Bigr)^2 dt\\
+&\quad +\int_0^T\Bigl( (1-I_t)\gamma(t,X_t,e_t,\boldsymbol{\lambda}_t)
++I_t\gamma(t,X_t,\varepsilon,\boldsymbol{\lambda}_t)\Bigr)^2 dt+\sum_{\tau_\ell^S\leq T}(M_\ell^S)^2.
+\end{align*}
+\end{remark}
+
+The solution to the optimization problem \eqref{eq:value} relies on a Markovian procedure initially introduced in \cite{khabou2025markov,bielecki2026continuoustimereinforcementlearningcontrolled} extended to our turbulent volatility model. The main idea is to approach the unknown kernel $\Phi$ with a mixture of exponential kernels as in Example \ref{ex:exponential-hawkes} so that the value function associated with this approximation converges to the primal value $V$. This reduction enables us to reduce the problem to an integro-partial HJB equation. The details are provided in Appendix \ref{app:markovian-approximation}.
+
+% ---------------------------------------------------------------
+% Section 3
+% ---------------------------------------------------------------
+\section{Numerical illustration: learning when to delegate to AI}
+\label{sec:numerical-ai}
+
+\subsection{Model and objective specification}
+
+
+We consider time-homogeneous project dynamics with linear mean
+reversion, effort-dependent baseline volatility, and a saturating
+AI-induced volatility coefficient:
+\[
+\begin{aligned}
+b(t,x,a)
+    =a-\delta x,
+\quad
+\sigma(t,x,a)
+    =\sigma_0+\sigma_1a,\quad
+\gamma(t,x,e,\ell)
+    =\gamma_0+\gamma_1
+      \frac{\ell^S+\ell^A}{1+\ell^S+\ell^A},
+\end{aligned}
+\]
+where $\ell=(\ell^S,\ell^A)$ denotes the turbulence intensities.
+The bivariate Hawkes process has constant baseline intensities
+and power-law excitation kernels, memory-dependent (non-Markovian) whose amplitudes decrease
+linearly with monitoring effort:
+\[
+\mu_t^i(e)=\mu_i,
+\qquad
+\Phi_{ij}(r,e)
+    =(1-e)A_{ij}(1+\rho_{ij}r)^{-\beta_{ij}},
+\qquad i,j\in\{S,A\}.
+\]
+We use quadratic operating costs and symmetric switching costs,
+\[
+c_0(a,e)=k_0+k_a a^2+k_e e^2,
+\qquad
+c_1(a,e)=k_{\mathrm{AI}}+a^2,
+\qquad
+K_{01}=K_{10}=K.
+\]
+Parameter values and the specifications of $f$ and $g$ are
+collected in Appendix \ref{app:choice}, Table~\ref{tab:num-parameters}.
+
+
+\subsection{Black-box AI modeling}
+
+In this section, we propose an example of the choice of $\hat a$ or equivalently the function $G$ for the AI recommendation modeling. 
+When optimizing, the AI is not considering the turbulence its action is generating and only focus on the pure project value only. To model the black-box and the choice of $\hat a$ by the autonomous AI mode, we consider the project-only oriented dynamics
+\[ dY_s=(b_s-\delta Y_s)ds+\sigma(b_s)dW_s^\circ,\]
+where $b$ is the action to be optimize by the AI. 
+A project-only HJB is solved once by the AI to choose the black-box strategy as follow:
+\[
+ \sup_{b\in[0,1]}\E \!\left[
+ g(Y_T)+\int_0^T\{f(Y_s)-k_{AI}-b_s^2 \}ds- \frac{\eta}{2}[Y]_T
+ \right]. 
+\]
+The solution of this problem is details in Appendix \ref{app:nominal-ai}. The optimizer $a^*$ is given as a function of time $t$ and evaluated at the realized state $X_t$. 
+This pretraining excludes turbulent risk, monitoring and
+switching. Fixing a time discretization $(t_k)_{k\geq 0}$ the AI autonomous action is
+\begin{align}
+\notag &G(t,\mathbf S_t):=\widehat a_{t}^{\rm raw}, \mbox{with } \mathbf S_t=(X_t,R_t), \\
+\mbox{where } &\widehat a_{t}^{\rm raw}=
+ a^*(t,X_{t})+R_t,
+ dR_t=-\theta _0R_t\,dt+\theta_1 s(L_t)\,dW_t^R-M^AdN^A_t
+\label{eq:num-recommendation} \end{align} with $R_0,M^A,s(\cdot)$
+specified in Table \ref{tab:num-parameters}. The error $R_t$ evolves in both regimes. Action-corruption events push \(R\)
+downward and lower the recommendation; the recovery drift subsequently
+returns it towards zero, while Hawkes risk raises its Brownian uncertainty.
+
+
+\subsection{Reinforcement learning, Hawkes-PPO and value comparison}
+The Hawkes-PPO is our history-filter-augmented adapted from \cite{bielecki2026continuoustimereinforcementlearningcontrolled}. We refer to Appendix \ref{app:hawkes-ppo} and Algorithm \ref{alg:hawkes-ppo-short} for the full details about it. It uses separate actor and value networks for the \emph{current}
+regime. The Hawkes filters are computed solely from observed risk-event times;
+the true intensities and excitation coefficients are not supplied to
+the policy. Standard PPO losses, network architectures, training
+settings, and deterministic deployment are specified in the Appendix~\ref{app:hawkes-ppo}.
+We first compare the values of Hawkes-PPO with a non-switching policy and a know-everything oracle (See Appendix~\ref{app:oracle}). For each fixed policy and initial regime, 4,096 fresh common-noise paths are
+used. The figure and table report the objective \eqref{eq:value},
+the mean pathwise volatility
+\(\E\!\left[\sqrt{[X]_T/T}\right],
+\)
+and the mean terminal project state \(\E[X_T]\).
+Intervals are \(90\%\) Monte Carlo confidence intervals for the means,
+conditional on the trained networks. AI-start and Human-start switching results are kept separate.
+
+
+
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Mean outcomes with \(90\%\) confidence intervals. Natural starts are
+used for the fixed benchmarks.}
+\label{tab:comparison}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Method & Start & Objective & Path volatility & Terminal state\\
+& & \(J\) & \(\E[\sqrt{[X]_T/T}]\) & \(\E[X_T]\)\\ \midrule
+Oracle (HJB/DGM) & AI & \shortstack{-93.262\\$[-93.508,-93.015]$} & \shortstack{0.5927\\$[0.5921,0.5932]$} & \shortstack{1.833\\$[1.810,1.856]$}\\
+Hawkes-PPO & AI & \shortstack{-93.608\\$[-93.861,-93.354]$} & \shortstack{0.5995\\$[0.5988,0.6002]$} & \shortstack{1.811\\$[1.787,1.835]$}\\
+Pure AI & AI & \shortstack{-98.127\\$[-98.537,-97.718]$} & \shortstack{0.6550\\$[0.6536,0.6564]$} & \shortstack{0.974\\$[0.944,1.003]$}\\
+\midrule
+Oracle (HJB/DGM) & Human & \shortstack{-94.230\\$[-94.468,-93.991]$} & \shortstack{0.5908\\$[0.5902,0.5913]$} & \shortstack{1.861\\$[1.839,1.884]$}\\
+Hawkes-PPO & Human & \shortstack{-94.676\\$[-94.915,-94.437]$} & \shortstack{0.5950\\$[0.5944,0.5957]$} & \shortstack{1.879\\$[1.854,1.903]$}\\
+Pure Human (HJB/DGM) & Human & \shortstack{-96.027\\$[-96.191,-95.864]$} & \shortstack{0.5774\\$[0.5770,0.5779]$} & \shortstack{1.942\\$[1.922,1.962]$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hawkes-PPO achieves objectives \(-93.608\) from AI and \(-94.676\) from Human,
+compared with \(-98.127\) for pure AI and \(-96.027\) for pure Human.
+The DGM oracle is better in both starts, at \(-93.262\) and \(-94.230\).
+Pure Human has the lowest realized volatility and the largest mean terminal
+state, but its higher operating cost lowers its objective. Thus the switching
+gain is a tradeoff among risk, implementation cost, and project benefits,
+rather than dominance in every individual metric.
+
+\begin{figure}[H]
+ \centering\includegraphics[width=\linewidth]{figures/.pdf/comparison.pdf}
+ \caption{Four-method comparison. Error bars are \(90\%\) confidence intervals
+ for path means. The switching methods are shown for both initial regimes;
+ fixed benchmarks appear only for their natural initial regimes.
+ Higher objective and terminal state are better; lower realized volatility
+ indicates less quadratic variation per unit time.}
+ \label{fig:comparison}
+\end{figure}
+
+\subsection{Switching between autonomous AI and AI-assisted Human}
+
+\begin{figure}[H]
+ \centering\includegraphics[width=\linewidth]{figures/.pdf/sample_path.pdf}
+ \caption{Selected Hawkes-PPO illustration, from batch seed \(814000000\),
+ lane \(3753\) of \(4096\). Dashed vertical lines mark regime switches.
+ The score panel is accrued net reward plus \(g(X_t)\), not a neural value
+ estimate. The panel layout shows \(X\), score, Hawkes intensities and
+ quadratic variation above; regime, switching intensity, applied action
+ and mitigation below. This path was selected for illustration and is not
+ representative evidence for mean performance.}
+ \label{fig:path}
+\end{figure}
+
+
+Figure~\ref{fig:path} retains the selected Hawkes-PPO path with four switches
+at \(1.46,3.88,4.94,7.25\).
+During AI spells, state-risk events raise Hawkes intensity and quadratic
+variation, lower the pathwise score, and precede increased switching
+intensity towards Human mode. During the two event-free Human spells,
+mitigation falls and the intensity of returning to AI rises as event history
+decays. The pattern is consistent with the learned balance between persistent
+risk and Human cost. A stochastic intensity does not force a switch at its
+maximum or at a fixed threshold. % end \color{blue}
+
+\subsection{How incident dynamics and costs shape supervision}
+\label{sec:supervision-statics}
+
+We next examine how the supervision policy responds to incident
+dynamics and intervention costs. Using Hawkes-PPO with the same
+public incident-history filters, we train twelve changed configurations
+under the original numerical protocol and reuse the original baseline
+policy. Each fit completes $15,728,640$ transitions with simulation
+and decision intervals $0.01$ and $0.05$.
+We vary excitation strength, the decay timescale, Human fixed
+operating cost, and the per-switch fee. Baseline incident intensities
+remain fixed and independent of effort; effort suppresses only
+excitation. Four configurations jointly vary excitation and Human
+cost. Appendix~\ref{app:supervision-statics} specifies the design,
+protocol, and robustness checks. The purpose is to study the model's
+implications for supervision, with PPO serving as the numerical solver.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_oversight_responses.pdf}
+    \caption{
+    Supervision responses to incident dynamics and costs.
+    Columns vary excitation strength, the normalized decay timescale,
+    Human fixed operating cost, and the per-switch fee; all other
+    model parameters retain their baseline values.
+    Rows report Human time, effort conditional on Human operation,
+    and realized switches per project.
+    Blue circles and orange squares distinguish AI and Human
+    initial regimes; dotted vertical lines mark baseline settings.
+    Each fit uses 15,728,640 transitions and one training seed;
+    the original baseline is reused. Evaluation uses 4,096
+    paths per initial regime on the original 0.01/0.05 grid.
+    Error bars are pointwise $90\%$ Monte Carlo intervals conditional
+    on the selected policies, not uncertainty across training seeds.
+    }
+    \label{fig:supervision-statics}
+\end{figure}
+
+\paragraph{Incident dynamics and compensating supervision.}
+Figure~\ref{fig:supervision-statics} shows a strong increase in
+Human involvement as excitation rises. At baseline costs, increasing
+the excitation multiplier from $0.5$ to $1.5$ raises Human time from
+$0.9\%$ to $73.6\%$ for AI starts and from $5.3\%$ to $98.1\%$
+for Human starts. Conditional mitigation effort decreases for AI
+starts but increases for Human starts over these endpoints.
+Under the separately trained policies, the same comparison produces
+fewer incidents and higher terminal project quality
+(Table~\ref{tab:comparative-statics}). These outcomes reflect the
+supervision response to greater intrinsic risk; they do not imply
+that excitation itself has a protective effect.
+
+\paragraph{The cost of Human involvement.}
+Increasing the Human fixed-cost multiplier from $0.75$ to $1.25$
+reduces Human time from $76.0\%$ to $13.7\%$ for AI starts and
+from $99.6\%$ to $19.1\%$ for Human starts.
+Effort during Human operation rises from $0.731$ to $0.973$
+and from $0.623$ to $0.862$, respectively, while total Human
+effort exposure falls. Expensive supervision is therefore used
+less often but more intensely during the selected Human periods.
+Incident counts and burst probability increase, and terminal
+quality decreases at baseline excitation. The crossed checks
+preserve the Human-time and incident directions, but effort and
+quality responses have exceptions: at high excitation, higher
+Human cost increases terminal quality despite more incidents.
+
+\paragraph{Timing, switching, and the objective.}
+A longer decay timescale reduces Human involvement in the fitted
+policies, but increases incidents and lowers terminal quality.
+Its objective nevertheless improves because net operating and
+switching-cost savings outweigh lower project benefits and
+larger risk penalties. Comparing per-switch fee multipliers
+$0.5$ and $2$, switching decreases in both initial regimes,
+while Human time falls for AI starts and rises for Human starts.
+These endpoint responses need not be monotonic across all three
+fee settings and remain sensitive to optimization error.
+Together, the results describe the balance between oversight
+expenditure, incident exposure, and project outcomes.
+
+These findings concern policies trained under a common fixed budget
+with one seed. The reported intervals capture conditional evaluation
+uncertainty, not training-seed variability or proof of optimality.
+When cost coefficients change, objective levels use different
+valuations and do not provide a universal ranking of policies.
+Appendix~\ref{app:supervision-statics} gives the supporting figures
+and a brief optimization qualification.
+
+% Compact table: separate AI-start and Human-start panels.
+\begin{table*}[t]
+\centering
+\caption{Supervision and project outcomes across model configurations.}
+\label{tab:comparative-statics}
+\begingroup\fontsize{8}{10}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Configuration & \shortstack{Human\\time (\%)} & \shortstack{Effort\\(Human)} & Switches & Incidents & \shortstack{Burst\\(\%)} & \shortstack{Terminal\\quality} & Objective \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A. AI initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \textbf{46.4} & \textbf{0.896} & \textbf{1.46} & \textbf{5.40} & \textbf{45.9} & \textbf{1.81} & \textbf{-93.61} \\
+\addlinespace[2pt]
+Excitation 0.5 & 0.9 & 0.893 & 0.27 & 5.59 & 45.9 & 1.17 & -85.96 \\
+Excitation 1.5 & 73.6 & 0.842 & 1.22 & 5.13 & 38.6 & 1.88 & -95.85 \\
+\addlinespace[2pt]
+Timescale 0.5 & 62.1 & 0.788 & 1.10 & 5.32 & 43.2 & 2.00 & -94.87 \\
+Timescale 2 & 22.3 & 0.934 & 0.99 & 5.68 & 49.0 & 1.35 & -91.75 \\
+\addlinespace[2pt]
+Human cost 0.75 & 76.0 & 0.731 & 1.15 & 5.05 & 36.7 & 1.82 & -89.68 \\
+Human cost 1.25 & 13.7 & 0.973 & 1.01 & 6.20 & 57.4 & 1.30 & -96.33 \\
+\addlinespace[2pt]
+Switch fee $\times0.5$ & 45.4 & 0.880 & 1.34 & 5.44 & 47.0 & 1.90 & -93.72 \\
+Switch fee $\times2$ & 43.0 & 0.853 & 0.91 & 5.53 & 48.6 & 2.11 & -94.36 \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & 2.4 & 0.792 & 0.23 & 5.58 & 45.8 & 1.16 & -85.84 \\
+A 0.5; cost 1.25 & 0.5 & 0.753 & 0.23 & 5.61 & 46.0 & 1.15 & -86.00 \\
+A 1.5; cost 0.75 & 86.5 & 0.783 & 1.24 & 4.99 & 35.5 & 1.77 & -90.86 \\
+A 1.5; cost 1.25 & 64.0 & 0.914 & 1.68 & 5.26 & 42.6 & 1.91 & -100.14 \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B. Human initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \textbf{58.4} & \textbf{0.809} & \textbf{2.01} & \textbf{5.28} & \textbf{43.4} & \textbf{1.88} & \textbf{-94.68} \\
+\addlinespace[2pt]
+Excitation 0.5 & 5.3 & 0.516 & 1.42 & 5.58 & 45.7 & 1.19 & -87.33 \\
+Excitation 1.5 & 98.1 & 0.696 & 0.22 & 4.92 & 33.8 & 2.02 & -96.85 \\
+\addlinespace[2pt]
+Timescale 0.5 & 98.1 & 0.644 & 0.15 & 4.93 & 33.9 & 2.31 & -96.26 \\
+Timescale 2 & 31.0 & 0.849 & 1.94 & 5.59 & 47.4 & 1.38 & -92.96 \\
+\addlinespace[2pt]
+Human cost 0.75 & 99.6 & 0.623 & 0.07 & 4.93 & 33.5 & 1.93 & -89.75 \\
+Human cost 1.25 & 19.1 & 0.862 & 2.09 & 6.13 & 56.5 & 1.33 & -97.73 \\
+\addlinespace[2pt]
+Switch fee $\times0.5$ & 58.1 & 0.793 & 1.92 & 5.31 & 44.0 & 1.96 & -94.65 \\
+Switch fee $\times2$ & 82.5 & 0.693 & 0.66 & 5.09 & 38.3 & 2.51 & -96.17 \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & 13.6 & 0.607 & 1.28 & 5.51 & 44.6 & 1.19 & -86.75 \\
+A 0.5; cost 1.25 & 4.2 & 0.417 & 1.41 & 5.60 & 45.8 & 1.15 & -87.65 \\
+A 1.5; cost 0.75 & 99.6 & 0.708 & 0.13 & 4.90 & 33.5 & 1.83 & -90.45 \\
+A 1.5; cost 1.25 & 74.4 & 0.826 & 2.01 & 5.16 & 40.2 & 1.98 & -101.52 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\par\smallskip
+\begin{minipage}{0.98\textwidth}\footnotesize
+Notes: Simulation/decision steps 0.01/0.05; 15,728,640 completed training transitions per fit. The original baseline is reused; selected checkpoints can occur earlier. One fitted policy per configuration; 4,096 evaluation paths per initial regime. Entries are path means, except effort, which is total Human effort divided by total Human time. Burst denotes at least three combined state and action incidents in a sliding window of one time unit. The horizon is eight. Excitation, Human cost, and per-switch fee are baseline multipliers; timescale denotes $\tau$. Unlisted parameters retain baseline values; crossed rows vary excitation $A$ and Human fixed cost. Cost changes alter the objective's valuation; objective levels do not rank policies under a common objective. Conditional 90\% Monte Carlo intervals are reported in the appendix.
+\end{minipage}
+\end{table*}
+
+
+% ---------------------------------------------------------------
+% Section 4
+% ---------------------------------------------------------------
+
+% ---------------------------------------------------------------
+% Section 5
+% ---------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+We introduced a framework for turbulent AI risk in which AI-generated incidents can trigger further incidents and amplify uncertainty in a project’s evolution. Within this framework, we formulated an optimal switching problem between full delegation to a black-box AI system and human–AI assisted decision-making. The analysis captures the trade-off between the lower operating costs of AI delegation and the cost of human intervention to mitigate cascading risks. It highlights the importance of adapting human involvement to the evolving risk state, accounting for both immediate operating costs and the consequences of incident accumulation.
+
+Our framework provides a stylized description of these interactions, and its application to deployed systems would require empirical calibration and validation of the incident dynamics. A natural extension is to consider interconnected AI agents cooperating under human oversight. Multi-agent connected systems can attenuate hallucinations rather than amplify them \citep{jamshidi2026hallucination}. In such systems, incidents could propagate across agents and create feedback loops, turning local failures into systemic risks. This extension would raise a further control problem: how to allocate human oversight across a network to contain cascading incidents while retaining the benefits of AI delegation.
+
+% ---------------------------------------------------------------
+\newpage 
+\paragraph{AI use statement.} In this work, we used generative AI tools for the aesthetic of the paper, correction of the english language and grammar, assist in the writing of proofs, advice on relevant existing bibliography and its structure, provide feedback on research  methodology, implement methods. We have not used generative AI tools for ideas and creativity related to the model interpretation of the results, proofs ideas and assumptions. The experiments were independently conceived and designed by the authors. AI tools were used to assist with refining the experimental setup, implementing the experiments, and conducting numerical simulations. We have reviewed all AI-assisted work. We checked LLM-generated phrasing, proposed references, simulations details. LLM-generated code was verified and tested for correctness by 2 authors. We take responsibility for the final content of this work, including text, claims or artifacts produced with the aid of generative AI.
+
+\paragraph{Ethics statement.}
+This research adheres to the ICLR Code of Ethics. All experiments were conducted using generative and synthetic data.  This study does not involve human subjects or personally identifiable information. No new sensitive data collection was performed. The contributions of this work are strictly methodological and aimed at advancing machine learning foundations for AI risk. We perceive no direct, high-risk societal harms, conflicts of interest, or negative ethical implications resulting from this foundational research.
+\paragraph{Reproducibility statement.} The two appendix ensures the reproducibility of our model. Appendix A ensures the convergence of the Markovianization step in the new Hawkes-PPO algorithm with the proof details. This study is generative data based and Appendix B details the choice of parameters and functions together with a detail on the algorithm and its configurations. The algorithm is moreover detailed at the end the this appendix.
+% References
+% ---------------------------------------------------------------
+\newpage 
+\bibliography{ref}
+\bibliographystyle{iclr2027_conference}
+
+% ---------------------------------------------------------------
+% Appendix
+% ---------------------------------------------------------------
+\appendix
+
+
+% Replacement for the Appendix A heading and subsections A.1--A.3 only.
+% First replace the theorem declarations using appendix_A_theorem_styles.tex.
+% Red: requested changes 1--4. Notation-only changes have no added color.
+% All assumption bodies are red because their font changes to italic.
+% The new remark is unnumbered to retain the existing A.1--A.6 numbering.
+% A.4 is not included. The original manuscript is unchanged.
+
+\section{Markovian approximation and observable-policy stability}
+\label{app:markovian-approximation}
+
+We use the approximation framework of
+\cite{khabou2025markov,bielecki2026continuoustimereinforcementlearningcontrolled}, with mixture of exponential approximation
+background from \cite{kammler1976}. We extend their framework to
+intensity-dependent diffusion, especially with the dependency $\mathbf{\lambda}$ in the volatility process $\gamma$. The main difficulty is in the observation of $\hat a$. We will distinguish a full observation mode in which the error process $R$ is fully observed and only the recommendation $G$ is observed. 
+
+
+We first state the main assumptions on the coefficient in our model, see Section \ref{app:ma-model}. Then, we introduce the definition of memory filters and the associated convergences of the approached intensity, derived from the mixture of exponential to the primal one, see Section \ref{app:ma-inherited}. We then turn to the convergence of the approached problem to the value function of the primal optimization \eqref{eq:value} when the error $R$ induced by the AI is observed, see Section \ref{app:ma-full}. Finally, in Section \ref{app:ma-observable}, when the recommendation $G$ is observed in AI mode but not the error $R$, we derive information-loss bounds between full-information and observable-history control for a fixed recommendation map \(G\), under additional verification, sensitivity, and policy-existence assumptions.
+
+
+\subsection{Model and assumptions}
+\label{app:ma-model}
+We use the same framework as in \cite{bielecki2026continuoustimereinforcementlearningcontrolled} with the similar Poisson embedding construction in \cite{bremaud1996}. Write $\pi=(a,e,\nu)\in \mathfrak U$. We recall
+\[
+ \begin{gathered}
+ \mathbf{S}_t=(X_t,R_t),\qquad
+ \widehat a_t=\operatorname{Proj}_A G(t,\mathbf{S}_{t-}),\\
+ \alpha_t:=\alpha(t,\mathbf s,i,\pi)=(1-I_{t-})a_t+I_{t-}\widehat a_t,\qquad
+ \bar e_t:=\bar e(i,\pi)=(1-I_{t-})e_t+I_{t-}\varepsilon.
+ \end{gathered}
+\]
+
+Use Euclidean vector norms and the Frobenius norm for diffusion matrices.
+For intensity and count vectors, write $\|v\|_1:=\sum_i|v_i|$.
+For kernel matrices $M\in\mathbb R^{2\times2}$, use the induced matrix norm
+\[
+ \|M\|:=\|M\|_{1\to1}
+ :=\sup_{v\in\mathbb R^2\setminus\{0\}}
+       \frac{\|Mv\|_1}{\|v\|_1}
+ =\max_{j=1,2}\sum_{i=1}^2|M_{ij}|.
+\] For each integer $K\ge1$, we define $\Phi^K(r,e):=\sum_{\ell=1}^K Q_{K,\ell}(e)e^{-\beta\ell r},$ which represents a $K$-term exponential
+approximation of the true kernel $\Phi$ and $Q_{K,\ell}(\cdot)\in E\to\mathbb R^{2\times 2}$ denotes the effort effect on the kernel. We set the following assumption for a fixed kernel $\Phi$. 
+
+Let $U:=A\times E\times[0,\overline\nu]$, where
+$A$ and $E$ are compact, and assume $\varepsilon\in E$.
+The original and approximating systems have the same
+initial state and regime, with empty incident history.
+
+\begin{assumption}[Kernel approximation]
+\label{ass:ma-kernel-approximation}
+    For a fixed $\beta>0$, the selected approximants satisfy
+\begin{equation}
+ \begin{aligned}
+ \qquad \epsilon_K:=\int_0^T d_K(r)\,dr\underset{K\to\infty}{\longrightarrow}0,\quad
+ d_K(r)&:=\sup_{e\in E}\|\Phi^K(r,e)-\Phi(r,e)\|.
+ \end{aligned}
+ \label{eq:ma-kernel-error}
+\end{equation}
+\end{assumption}
+We refer to Remark 3.2 in ~\cite{bielecki2026continuoustimereinforcementlearningcontrolled} for the sufficient condition satisfying the above assumption.
+In equations shared by both
+models, use $q\in\{0,K\}$, with $\Phi^0:=\Phi$ and the convention
+\[
+ (\mathbf{S}^0,N^0,\lambda^0,J^0,I^0,\pi^0)=(\mathbf{S},N,\lambda,J,I,\pi).
+\]
+The same convention applies to components and derived quantities.
+Use a common Brownian motion $B=(W^0,W^{AI},W^{R})$, independent marked Poisson random
+measures $\Pi^j$ of intensity $dt\,d\theta\,\rho_j(dm)$,
+$j\in\{S,A\}$, and an independent switching measure $\Pi^{\mathrm{sw}}$
+of intensity $dt\,d\theta$. Here each $\rho_j$ is a probability law.
+Write $\Pi=(\Pi^S,\Pi^A,\Pi^{\mathrm{sw}})$ for this common Poisson
+embedding; it is shared by the original and approximating systems.
+We define
+\begin{align}
+ &\boldsymbol{\lambda}_t^q
+ =\boldsymbol\mu(t,\bar e_t^q)+\int_{(0,t)}
+        \boldsymbol\Phi^q(t-s,\bar e_t^q)\,d\boldsymbol N_s^q,
+        \label{eq:ma-intensity}\\
+ &M^{q,j}(dt,dm)
+ =\int_{\mathbb R_+}\mathbf1_{\{\theta\le\lambda_t^{q,j}\}}
+          \Pi^j(dt,d\theta,dm),
+ \qquad N_t^{q,j}=M^{q,j}((0,t]\times\mathcal M_j),
+        \label{eq:ma-thinning}\\
+ &dJ_t^q=\int_{\mathbb R_+}\mathbf1_{\{\theta\le\nu_t^q\}}
+             \Pi^{\mathrm{sw}}(dt,d\theta),
+ \qquad dI_t^q=(1-2I_{t-}^q)\,dJ_t^q,
+        \label{eq:ma-switching}\\
+ &d\mathbf{S}_t^q
+ \!=\!b_{\mathbf{S}}(t,\mathbf{S}_{t-}^q,I_{t-}^q,\pi_t^q,\boldsymbol\lambda_t^q)dt
+   \!+\!\Sigma_{\mathbf{S}}(t,\mathbf{S}_{t-}^q,I_{t-}^q,\pi_t^q,\boldsymbol\lambda_t^q)dB_t\!+\!\sum_j\int_{\mathcal M_j}mM^{q,j}(dt,dm)
+        \label{eq:ma-dynamics}
+\end{align}
+where 
+\begin{align*}
+b_{\mathbf S}(t,\mathbf s,i,\pi,\ell)&\!:=\!
+ \begin{pmatrix}
+   (1-i)b(t,x,a)+i b(t,x,\widehat a_t)\\
+   -\theta _0R_t
+ \end{pmatrix}\\
+ \Sigma_{\mathbf S}(t,\mathbf s,i,\pi,\ell)
+ &\!:=\!
+ \begin{pmatrix}
+   (1-i)\sigma(t,x,a)+i\sigma(t,x,\widehat a)
+     & (1-i)\gamma(t,x,e,l)
++i\gamma(t,x,\varepsilon,l)
+     & 0\\
+   0
+     & 0
+     & \theta_1 s(L_t)
+ \end{pmatrix}.
+ \end{align*}
+Write
+$\mathbf{s}=(x,r)$ for a generic joint state.
+
+\begin{assumption}[Kernel regularity]
+\label{ass:ma-kernel}
+The baseline $\mu(t,e)$ is deterministic, nonnegative, bounded, and
+continuous. The kernels are measurable and entrywise nonnegative on
+$[0,T]\times E$. There exist finite constants $H,L>0$, independent
+of $K$ and the controller, such that, for all $K\ge1$,
+$q\in\{0,K\}$, $t,r\in[0,T]$, and $e,e'\in E$,
+\begin{align}
+ \sup_{r,e}\|\Phi^q(r,e)\|&\le H,
+       \label{eq:ma-kernel-bound}\\
+ \|\mu(t,e)-\mu(t,e')\|_1
+   +\|\Phi^q(r,e)-\Phi^q(r,e')\|
+ &\le L|e-e'|.
+       \label{eq:ma-effort-lip}
+\end{align}
+\end{assumption}
+
+\begin{assumption}[Frozen controller and dynamics]
+\label{ass:ma-dynamics}
+All coefficient maps are measurable. The map $G$ is uniformly
+Lipschitz in $\mathbf{s}$, with $\sup_t|G(t,0)|<\infty$.
+For each regime $i$, uniformly in $t$,
+\begin{align}
+ &|b_{\mathbf{S}}(t,\mathbf{s},i,\pi,\ell)-b_{\mathbf{S}}(t,\mathbf{s}',i,\pi',\ell')|
+  +\|\Sigma_{\mathbf{S}}(t,\mathbf{s},i,\pi,\ell)-\Sigma_{\mathbf{S}}(t,\mathbf{s}',i,\pi',\ell')\|_F
+ \notag\\
+ &\hspace{15mm}\le L\bigl(|\mathbf{s}-\mathbf{s}'|+|\pi-\pi'|+\|\ell-\ell'\|_1\bigr),
+       \label{eq:ma-coefficient-lip}\\
+ &|b_{\mathbf{S}}(t,0,i,\pi,0)|+\|\Sigma_{\mathbf{S}}(t,0,i,\pi,0)\|_F\le L.
+       \label{eq:ma-coefficient-growth}
+\end{align}
+The jump amplitudes are state- and control-independent, with
+\begin{equation}
+\label{eq:ma-bound-jump}
+    \sum_j\int|m|^4\rho_j(dm)<\infty.
+\end{equation}
+The open-loop and feedback systems considered below admit unique
+nonexplosive strong solutions and satisfy
+\begin{equation}
+ \sup_{K\ge1}\sup_{q\in\{0,K\},\pi}\mathbb E\left[
+    \sup_{t\le T}|\mathbf{S}_t^{q,\pi}|^4+\|N_T^{q,\pi}\|_1^4
+       +\int_0^T\|\lambda_t^{q,\pi}\|_1^4\,dt\right]<\infty.
+ \label{eq:ma-moments}
+\end{equation}
+\end{assumption}
+
+% Point 2: unnumbered to preserve Assumption A.3 and Theorem A.6.
+\begin{remark*}[Sufficient conditions]
+Suppose Assumption~\ref{ass:ma-kernel} and
+\eqref{eq:ma-coefficient-lip}--\eqref{eq:ma-bound-jump} hold,
+$\mathbb E[|\mathbf S_0|^4]<\infty$, and controls take values in a compact set with $0\le\nu\le\bar\nu<\infty$. For feedback controls, assume that after substituting the policy into
+both the coefficients and the intensities, the resulting drift and
+diffusion are locally Lipschitz in $(X,R)$ between jumps, for each fixed
+regime and past incident history, uniformly in time on bounded sets.
+These conditions suffice for unique nonexplosive strong solutions and
+\eqref{eq:ma-moments}, uniformly in $K$ and the policy. This is a bounded-kernel variant of the sufficient conditions in
+\cite[Proposition~3.6]{bielecki2026continuoustimereinforcementlearningcontrolled},
+allowing intensity-dependent diffusion and state- and control-independent
+marks with finite fourth moments. No subcriticality condition is needed
+on the finite horizon $[0,T]$.
+\end{remark*}
+
+\begin{assumption}[Rewards]
+\label{ass:ma-reward}
+
+Let $r_0(t,\mathbf{s},i,\pi)=f(t,x)-c(t,\mathbf{s},i,\pi)$, where the operating cost includes
+the effective AI action. For every regime $i$,
+\begin{align*}
+ |r_0(t,\mathbf{s},i,\pi)-r_0(t,\mathbf{s}',i,\pi')|+|g(x)-g(x')|&\le L(1+|\mathbf{s}|+|\mathbf{s}'|)(|\mathbf{s}-\mathbf{s}'|+|\pi-\pi'|),\\
+ |r_0(t,0,i,\pi)|+|g(0)|&\le L.
+\end{align*}
+\end{assumption}
+
+\paragraph{Equivalent expected objective.}
+Put $m_{2,j}^X=\int|m_X|^2\rho_j(dm)$ and define
+\begin{equation}
+ \begin{split}
+ \mathfrak r(t,\mathbf{s},i,\pi,\ell)
+ ={}&r_0(t,\mathbf{s},i,\pi)-\frac{\kappa(i)}2\nu^2-K(i)\nu-\frac\eta2\left(
+     \|\Sigma_X(t,\mathbf{s},i,\pi,\ell)\|^2+\sum_jm_{2,j}^X\ell_j
+                      \right).
+ \end{split}
+ \label{eq:ma-effective-reward}
+\end{equation}
+Compensation of the incident and switching measures gives exactly
+\begin{equation}
+ J^{q,\mathrm{rel}}(\pi)
+ =\mathbb E\left[g(X_T^q)
+    +\int_0^T\mathfrak r(t,\mathbf{S}_{t-}^q,I_{t-}^q,\pi_t^q,\lambda_t^q)\,dt
+              \right].
+ \label{eq:ma-expected-objective}
+\end{equation}
+As a consequence of Assumption \ref{ass:ma-reward} for any fixed $i\in\{0,1\}$ we have
+\begin{equation}
+ \begin{split}
+ &|\mathfrak r(t,\mathbf{s},i,\pi,\ell)-\mathfrak r(t,\mathbf{s}',i,\pi',\ell')|\\
+ &\quad\le C(1+|\mathbf{s}|+|\mathbf{s}'|+\|\ell\|_1+\|\ell'\|_1)
+       (|\mathbf{s}-\mathbf{s}'|+|\pi-\pi'|+\|\ell-\ell'\|_1).
+ \end{split}
+ \label{eq:ma-effective-reward-lip}
+\end{equation}
+
+
+\subsection{Filter representation and inherited Hawkes estimates}
+\label{app:ma-inherited}
+
+For any incident history $N^j$, $j\in\{S,A\}$ we define
+\[
+ Z_t^{K,\ell,j}
+ =\int_{(0,t]}e^{-\beta\ell(t-s)}\,dN_s^j,
+ \qquad \ell=1,\ldots,K.
+\]
+As in \cite[Section~3.2]{bielecki2026continuoustimereinforcementlearningcontrolled},
+\[
+ dZ_t^{K,\ell,j}=-\beta\ell Z_t^{K,\ell,j}\,dt+dN_t^j,
+ \qquad
+ \boldsymbol\lambda_t^K=\mu(t,\bar e_t^K)
+       +\sum_{\ell=1}^KQ_{K,\ell}(\bar e_t^K)
+                        Z_{t-}^{K,\ell}.
+\]
+
+For later use, set
+$\mathfrak b_K(t):=\int_{(0,t)}d_K(t-s)\,d\|N_s\|_1$.
+Since $d_K\le2H$, pathwise
+\[
+ \int_0^T\mathfrak b_K(t)\,dt\le\epsilon_K\|N_T\|_1,
+ \qquad
+ \sup_{t\le T}\mathfrak b_K(t)\le2H\|N_T\|_1.
+\]
+Consequently, uniformly over the controls considered,
+\begin{equation}
+ \mathbb E\left[\int_0^T
+       \bigl(\mathfrak b_K(t)+\mathfrak b_K(t)^2\bigr)\,dt\right]
+ \le C\epsilon_K.
+ \label{eq:ma-residual}
+\end{equation}
+In particular, evaluating $\Phi^K$ on the original incident history,
+with the original effort, approximates its intensity in
+$L^1(\mathbb P\otimes dt)$ with error at most $C\epsilon_K$.
+
+\begin{lemma}[Common-control intensity estimate]
+\label{lem:ma-inherited}
+If $\pi^K=\pi$ is the same predictable control process, then
+\begin{equation}
+ A_K:=\sup_\pi\mathbb E\left[\int_0^T
+             \|\lambda_t^{K,\pi}-\lambda_t^{\pi}\|_1\,dt\right]
+       \le C\epsilon_K.
+ \label{eq:ma-intensity-L1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a predictable control $\pi^K=\pi$.
+Note that 
+$J^K=J$ and $I^K=I$, hence $\bar e^K=\bar e$.
+The intensity comparison in
+\cite[proof of Theorem~3.10, Step~2]
+{bielecki2026continuoustimereinforcementlearningcontrolled}
+therefore applies with the current control replaced by $\bar e$ and no
+baseline state-error term, since $\mu(t,e)$ is independent of $\mathbf S$.
+Together with \eqref{eq:ma-residual} and the uniform resolvent
+bound in \cite[Lemma~3.1]
+{bielecki2026continuoustimereinforcementlearningcontrolled}, this gives
+\eqref{eq:ma-intensity-L1}. The constants are independent of $K$ and
+$\pi$, so the estimate is uniform over the admissible controls.
+\end{proof}
+
+\subsection{Full-information approximation}
+\label{app:ma-full}
+
+Let $\mathbb F^{\mathrm{full}}$ be the usual augmentation
+of the filtration generated by the common initial variables
+$(\mathbf S_0,I_0)$ and the common driving noises. Let $\mathcal A^{\mathrm{full}}$ contain all
+$U$-valued $\mathbb F^{\mathrm{full}}$-predictable controls.
+Define
+\[
+ V^{q,\mathrm{full}}
+   :=\sup_{\pi\in\mathcal A^{\mathrm{full}}}J^{q,\mathrm{rel}}(\pi).
+\]
+These are values of the common strong full-information formulation,
+not of the smaller observable policy class below. The following theorem extends \cite[Theorem 3.10]{bielecki2026continuoustimereinforcementlearningcontrolled} to turbulence risk adding the intensity process into the volatility of the controlled process $X$.
+
+\begin{theorem}[Full-information convergence]
+\label{thm:ma-full}
+Under Assumptions~\ref{ass:ma-kernel-approximation}--\ref{ass:ma-reward}, as $K\to\infty$,
+\begin{align}
+ \sup_{\pi\in\mathcal A^{\mathrm{full}}}\mathbb E\left[
+    \sup_{t\le T}|\mathbf{S}_t^{K,\pi}-\mathbf{S}_t^{\pi}|^2
+       +\int_0^T\|\lambda_t^{K,\pi}-\lambda_t^{\pi}\|_1^2\,dt
+        \right]&\longrightarrow0,
+       \label{eq:ma-full-process}\\
+ \Delta_K:=\sup_{\pi\in\mathcal A^{\mathrm{full}}}
+       |J^{K,\mathrm{rel}}(\pi)-J^{\mathrm{rel}}(\pi)|&\longrightarrow0.
+       \label{eq:ma-full-objective}
+\end{align}
+Consequently $|V^{K,\mathrm{full}}-V^{\mathrm{full}}|\le\Delta_K\to0$.
+\end{theorem}
+
+\begin{proof}
+All suprema over $\pi$ below are over $\mathcal A^{\mathrm{full}}$.
+Fix a predictable control $\pi$. In this proof, we use the notation $C>0$ for a generic constant which can varies lines to lines and independent of the choice of $\pi$ and $K$. The switching construction gives
+$I^K=I$. For the sake of simplicity we remove the superscript $\pi$ in the notation and write
+$\Delta\mathbf S=\mathbf S^K-\mathbf S$ and
+$\Delta\lambda=\lambda^K-\lambda$.
+By Lemma~\ref{lem:ma-inherited}, $A_K\le C\epsilon_K\to0$.
+Equation \eqref{eq:ma-moments} gives
+$\sup_{K,\pi}\mathbb E[\int_0^T\|\Delta\lambda_t\|_1^4\,dt]<\infty$.
+H\"older's inequality therefore yields
+\begin{equation}
+ B_K:=\sup_\pi\mathbb E\left[\int_0^T\|\Delta\lambda_t\|_1^2\,dt\right]
+ \le C A_K^{2/3}\le C\epsilon_K^{2/3}\longrightarrow0.
+ \label{eq:ma-intensity-L2}
+\end{equation}
+We define for $j\in \{S,A\}$
+\begin{align*}
+ \Delta b_s
+ &:=b_{\mathbf S}(s,\mathbf S_{s-}^K,I_{s-},\pi_s,\lambda_s^K)
+   -b_{\mathbf S}(s,\mathbf S_{s-},I_{s-},\pi_s,\lambda_s),\\
+ \Delta\Sigma_s
+ &:=\Sigma_{\mathbf S}(s,\mathbf S_{s-}^K,I_{s-},\pi_s,\lambda_s^K)
+   -\Sigma_{\mathbf S}(s,\mathbf S_{s-},I_{s-},\pi_s,\lambda_s),\\
+ \delta_j^K(s,\theta)
+ &:=\mathbf1_{\{\theta\le\lambda_s^{K,j}\}}
+     -\mathbf1_{\{\theta\le\lambda_s^j\}},\qquad
+ \widetilde\Pi^j(ds,d\theta,dm)
+ :=\Pi^j(ds,d\theta,dm)-ds\,d\theta\,\rho_j(dm).
+\end{align*}
+From \eqref{eq:ma-dynamics} we get
+\begin{equation}
+ \Delta\mathbf S_t
+ =\mathcal D_t^K+\mathcal B_t^K+\mathcal M_t^K+\mathcal C_t^K, \label{eq:Delta-S}
+\end{equation}
+where
+\begin{align*}
+ \mathcal D_t^K&:=\int_0^t\Delta b_s\,ds,
+ \,\mathcal B_t^K:=\int_0^t\Delta\Sigma_s\,dB_s,\,
+ \mathcal M_t^K:=\sum_j\int_0^t\int_{\mathbb R_+\times\mathcal M_j}
+       m\delta_j^K(s,\theta)\,\widetilde\Pi^j(ds,d\theta,dm),\\
+ \mathcal C_t^K&:=\sum_j\bar m_j\int_0^t\Delta\lambda_s^j\,ds,
+ \quad\bar m_j:=\int_{\mathcal M_j}m\rho_j(dm).
+\end{align*}
+Set
+$F_K^\pi(t):=\mathbb E[\sup_{r\le t}|\Delta\mathbf S_r|^2]$, hence 
+
+\[ F_K^\pi(t)\leq 4(\mathbb E[\sup_{r\le t}|\mathcal D^K_r|^2]+\mathbb E[\sup_{r\le t}|\mathcal B^K_r|^2]+\mathbb E[\sup_{r\le t}|\mathcal M^K_r|^2]+\mathbb E[\sup_{r\le t}|\mathcal C^K_r|^2]). \]
+Note that $b_{\mathbf S}$ does not depend on the intensity.
+Similarly
+of \cite[proof of Lemma~3.8, Equation (17)]
+{bielecki2026continuoustimereinforcementlearningcontrolled}
+we get $|\Delta b_s|\le L|\Delta\mathbf S_{s-}|$.
+From Cauchy-Schwarz Inequality we have
+\begin{equation}
+ \begin{aligned}
+ \mathbb E\left[\sup_{r\le t}|\mathcal D_r^K|^2\right]
+ &\le t\,\mathbb E\left[\int_0^t|\Delta b_s|^2\,ds\right]\\
+ &\le TL^2\int_0^tF_K^\pi(s)\,ds.
+ \end{aligned}
+ \label{eq:ma-drift-estimate}
+\end{equation}
+
+Then, by adapting the martingale estimate in
+\cite[proof of Lemma~3.8, equations~(18)--(19)]
+{bielecki2026continuoustimereinforcementlearningcontrolled}
+in $L^2$ together with Doob's inequality, then It\^o's isometry,
+we get
+\begin{equation}
+ \begin{aligned}
+ \mathbb E\left[\sup_{r\le t}|\mathcal B_r^K|^2\right]
+ &\le4\,\mathbb E\left[\int_0^t\|\Delta\Sigma_s\|_F^2\,ds\right]\\
+ &\le8L^2\int_0^tF_K^\pi(s)\,ds+8L^2 B_K.
+ \end{aligned}
+ \label{eq:ma-brownian-estimate}
+\end{equation}
+Note that the additional $B_K$ term accounts for the intensity-dependent diffusion specific to our problem compared with \cite{bielecki2026continuoustimereinforcementlearningcontrolled}.
+
+
+The thinning identity underlying
+\cite[proof of Lemma~3.8, equation~(14)]
+{bielecki2026continuoustimereinforcementlearningcontrolled} gives
+\[
+ \int_{\mathbb R_+}|\delta_j^K(s,\theta)|^2\,d\theta
+ =|\Delta\lambda_s^j|,
+\]
+since $|\delta_j^K|^2=|\delta_j^K|$.
+Doob's inequality and the marked-Poisson isometry together with \eqref{eq:ma-bound-jump} therefore give
+\begin{equation}
+ \begin{aligned}
+ \mathbb E\left[\sup_{r\le t}|\mathcal M_r^K|^2\right]
+ &\le4\sum_j\left(\int_{\mathcal M_j}|m|^2\rho_j(dm)\right)
+          \mathbb E\left[\int_0^t|\Delta\lambda_s^j|\,ds\right]\\
+ &\le C A_K.
+ \end{aligned}
+ \label{eq:M-estimate}
+\end{equation}
+
+
+Then, using $\int_{\mathbb R_+}\delta_j^K(s,\theta)\,d\theta
+=\Delta\lambda_s^j$ and
+Cauchy-Schwarz Inequality, we get
+\begin{equation}
+ \begin{aligned}
+ \mathbb E\left[\sup_{r\le t}|\mathcal C_r^K|^2\right]
+ &\le t\left(\sum_j|\bar m_j|^2\right)
+       \mathbb E\left[\int_0^t\|\Delta\lambda_s\|_1^2\,ds\right]\\
+ &\le C B_K.
+ \end{aligned}
+ \label{eq:C-estimate}
+\end{equation}
+
+Combining the four estimates with
+$|v_1+v_2+v_3+v_4|^2\le4\sum_{k=1}^4|v_k|^2$ gives
+\[
+ F_K^\pi(t)\le C\int_0^tF_K^\pi(s)\,ds+C(A_K+B_K).
+\]
+ Gronwall's inequality
+therefore implies
+\[
+ \sup_\pi F_K^\pi(T)\le C(A_K+B_K)\longrightarrow0.
+\]
+Together with \eqref{eq:ma-intensity-L2}, this proves
+\eqref{eq:ma-full-process}.
+Finally, adapting  
+\cite[proof of Theorem~3.10, Step~5]
+{bielecki2026continuoustimereinforcementlearningcontrolled}, with the
+effective reward \eqref{eq:ma-effective-reward}, Assumption~\ref{ass:ma-reward},
+\eqref{eq:ma-moments}, and Cauchy-Schwarz' Inequality, we get
+\[
+ |J^{K,\mathrm{rel}}(\pi)-J^{\mathrm{rel}}(\pi)|
+ \le C\bigl(F_K^\pi(T)+B_K\bigr)^{1/2}.
+\]
+Thus $\Delta_K\le C(\sup_\pi F_K^\pi(T)+B_K)^{1/2}\to0$, therefore
+$|V^{K,\mathrm{full}}-V^{\mathrm{full}}|\le\Delta_K\to0$.
+\end{proof}
+
+
+{\color{blue}
+
+% Paste immediately after the proof of Theorem \ref{thm:ma-full},
+% before \section{Numerical Implementation and Benchmarks}.
+% Uses the theorem environments and packages already in the supplied draft.
+% Append the entries in appendix_A4_references.bib to ref.bib.
+% Two corrections to the existing Appendix A are needed when integrating:
+% (1) In A.1 use m_{2,j}^X = \int |m_X|^2\rho_j(dm), not \int |m|^2\rho_j(dm).
+% (2) Replace the introduction's claim of observable-value convergence by:
+% Finally, Section~\ref{app:ma-observable} bounds the value loss when controls
+% depend only on the current observable feature vector.
+
+\subsection{Information loss under current-observation feedback}
+\label{app:ma-observable}
+
+Fix $K\ge1$ and a deterministic frozen recommendation (black-box feedback from the AI decision) $G$, and impose
+Assumptions~\ref{ass:ma-kernel-approximation}--\ref{ass:ma-reward}.
+We use the same notations that the one introduced in
+Sections~\ref{app:ma-model}--\ref{app:ma-inherited}.
+Let $O_t^K$ be the current observation vector, \textit{i.e.} $O_t=(t,X_t,I_t,Z_t,N_t^S,N_t^A,\mathbf1_{\{I_t=1\}}\widehat a^{\rm raw})$.
+In particular, the raw recommendation
+$I_t^K G(t,\mathbf S_t^K)$ is observed, but not $R_t^K$ separately.
+Assume this raw output has a c\`adl\`ag version whose left limit is
+$I_{t-}^K G(t,\mathbf S_{t-}^K)$,
+$dt\otimes\mathbb P^\pi$-almost everywhere.
+
+Let $\mathcal A^{K,\mathrm{obs}}$ consist of deterministic Borel
+feedbacks
+\[
+ \pi_t=f(t,O_{t-}^K)\in U
+\]
+whose closed-loop systems are admissible. Define
+\[
+ V^{K,\mathrm{obs}}
+ :=\sup_{\pi\in\mathcal A^{K,\mathrm{obs}}}J^{K,\mathrm{rel}}(\pi).
+\]
+Note that $ \mathcal A^{K,\mathrm{obs}}\subseteq\mathcal A^{\mathrm{full}}$. In particular, both classes use \eqref{eq:ma-expected-objective}, the same initial law,
+and the same continuous-time decision convention but $\mathcal A^{K,\mathrm{obs}}$ does not obsevred $R$ directly.  
+
+
+Write $\lambda=\lambda_i^K(t,z,\pi)$ for the intensity in
+Section~\ref{app:ma-inherited}, evaluated at $(i,z,\pi)$.
+For a smooth pair $\varphi=(\varphi_0,\varphi_1)$, define the
+generator by
+\begin{equation}
+ \begin{split}
+ (\mathcal L^{K,\pi}\varphi)_i(t,\mathbf s,z)
+ :={}&b_{\mathbf S}\cdot D_{\mathbf s}\varphi_i
+ +\frac12\operatorname{tr}\!\left(
+   \Sigma_{\mathbf S}\Sigma_{\mathbf S}^{\!\top}
+                        D_{\mathbf s}^2\varphi_i\right)
+ -\sum_{\ell=1}^K\sum_{j\in\{S,A\}}
+                 \beta\ell z^{\ell,j}\partial_{z^{\ell,j}}\varphi_i\\
+ &+\sum_{j\in\{S,A\}}\lambda^j\int_{\mathcal M_j}
+   [\varphi_i(t,\mathbf s+m,z+\delta_j)
+                  -\varphi_i(t,\mathbf s,z)]\,\rho_j(dm)\\
+ &+\nu[\varphi_{1-i}(t,\mathbf s,z)-\varphi_i(t,\mathbf s,z)]+\mathfrak r(t,\mathbf s,i,\pi,\lambda_i^K(t,z,\pi)),
+ \end{split}
+ \label{eq:ig-generator}
+\end{equation}
+with $\mathfrak r$ from \eqref{eq:ma-effective-reward}. 
+
+\begin{assumption}\label{ass:estimater}
+    We assume that there exists an estimator $h$ for which is a deterministic Borel-measurable
+map $h(t,o)\in\mathbb R$, with associated estimate
+\[
+ \widehat R_t^{K,h}:=h(t,O_{t-}^K).,\] 
+such that for any policy $\pi\in \mathcal A^{K,obs}$
+\[
+ \mathbb E^{\pi}\int_0^T
+       |R_{t-}^K-\widehat R_t^{K,h}|^2\,dt<\infty.
+\]
+\end{assumption}
+
+
+\begin{assumption}[Verification, sensitivity, and feedback selection]
+\label{ass:ig-verification}
+For the fixed $K$ and reconstruction $h$, the following hold.
+\begin{enumerate}
+\item[(i)] There exists a unique pair of solutions $(v^K_0,v_1^K)$ which are continuously differentiable with respect to $(t,z)$ and twice continuously differentiable with respect to
+$(x,r)$, to the coupled integro-partial HJB equation for $i\in \{0,1\}$
+\begin{equation}
+ \partial_t v_i^K+\sup_{\pi\in U}\mathcal L^{K,\pi} v^K_i(\cdot;\pi)=0,
+ \qquad v_i^K(T,\mathbf s,z)=g(x),
+ \label{eq:ig-HJB}
+\end{equation}
+such that
+\[
+ V^{K,\mathrm{full}}
+ =v_{I_0}^K(0,\mathbf S_0,\mathcal Z_0^K).
+\] Moreover, $v_i^K$ is continuous up to the terminal time, and there
+exists a finite constant $C_K$ such that
+\[
+|v_i^K(t,s,z)|
+\le C_K\bigl(1+|s|^2+\|z\|^2\bigr),
+\qquad
+(t,s,z)\in[0,T]\times\mathbb R^2\times\mathcal Z_K,
+\quad i\in\{0,1\}.
+\]
+
+\item[(ii)] The Hamiltonian is Borel measurable and continuous in the
+control; its control suprema are measurable. For some $L_K<\infty$,
+\begin{equation}
+ |\mathcal L^{K,\pi} v^K_i(t,x,z,r;u)
+       -\mathcal L^{K,\pi} v^K_i(t,x,z,r';u)|
+ \le L_K|r-r'|,
+ \qquad u\in U.
+ \label{eq:ig-sensitivity}
+\end{equation}
+\item[(iii)] There exists a deterministic Borel feedback $\hat\pi^{\rm obs}_t$ such
+that $\hat\pi^{\rm obs}_t=\hat\pi^{*,\rm obs}(t,O_{t-}^K)$ belongs to
+$\mathcal A^{K,\mathrm{obs}}$ and satisfies
+\begin{equation}
+ \hat\pi^{*,\rm obs}(t,o)\in\arg\max_{u\in U}
+ \mathcal L^{K,\pi} v^K_i
+       (t,x,z,h(t,o),u).
+ \label{eq:ig-selector}
+\end{equation}
+
+
+\end{enumerate}
+\end{assumption}
+\begin{remark}
+    Assumption \ref{ass:estimater} is structural to our problem and depends on the capacity of the supervisor to monitor AI error estimation. Assumption \ref{ass:ig-verification} is satisfied by verification methods, see \cite{bielecki2026continuoustimereinforcementlearningcontrolled}.\end{remark}
+
+We now set
+\begin{equation}
+ B_h^K(t):=\mathbb E^{\pi^h}|R_{t-}^K-\widehat R_t^{K,h}|^2.
+ \label{eq:ig-reconstruction-error}
+\end{equation}
+\begin{remark}
+Conditioning on the current vector $O_{t-}^K$, rather than its history,
+gives the orthogonal decomposition
+\begin{equation}
+ \begin{split}
+ B_h^K(t)
+ ={}&\mathbb E^{\pi^h}\operatorname{Var}^{\pi^h}
+                        (R_{t-}^K\mid O_{t-}^K)+\mathbb E^{\pi^h}\left|
+       \mathbb E^{\pi^h}[R_{t-}^K\mid O_{t-}^K]
+                          -h(t,O_{t-}^K)\right|^2.
+ \end{split}
+ \label{eq:ig-MSE-variance}
+\end{equation}
+Thus $B_h^K(t)$ equals the expected conditional variance precisely when
+$h(t,O_{t-}^K)$ is the conditional mean under the comparison policy.
+\end{remark}
+\begin{theorem}[Current-feedback value bound for fixed $G$]
+\label{thm:ig-variance}
+Under the assumptions above, there exists a function $L_K>0$ such that
+\begin{equation}
+ \begin{split}
+ 0\le V^{K,\mathrm{full}}-V^{K,\mathrm{obs}}
+ &\le 2L_K\int_0^T\sqrt{B_h^K(t)}\,dt.
+ \end{split}
+ \label{eq:ig-value-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We set
+\[
+\widehat{\mathbf S}_t^{K,h}:=(X_{t-}^K,\widehat R_t^{K,h}).
+\]
+
+We define the Hamiltonian
+\[\mathcal H_i^{K}(t,\mathbf s,z):= \sup_{u\in U} \bigl(\mathcal L^{K,u}v^K\bigr)_{i}
+    (t,\mathbf s,z),\]
+    and
+\[
+\mathcal R_t^{K,h}
+:=
+\mathcal H^{K}_{I_{t-}^K}
+    (t,\mathbf S_{t-}^K,Z_{t-}^K)
+-
+\bigl(\mathcal L^{K,\pi_t^{*,\mathrm{obs}}}v^K\bigr)_{I_{t-}^K}
+    (t,\mathbf S_{t-}^K,Z_{t-}^K).
+\]
+Using the maximizing property at $\widehat{\mathbf S}_t^{K,h}$ gives
+\begin{align*}
+\mathcal R_t^{K,h}
+={}&
+\mathcal H^{K}_{I_{t-}^K}
+    (t,\mathbf S_{t-}^K,Z_{t-}^K)
+-
+\mathcal H^{K}_{I_{t-}^K}
+    (t,\widehat{\mathbf S}_{t-}^K,Z_{t-}^K)
+\\
+&+
+\bigl(\mathcal L^{K,\pi_t^{*,\mathrm{obs}}}v^K\bigr)_{I_{t-}^K}
+    (t,\widehat{\mathbf S}_t^{K,h},Z_{t-}^K)
+-
+\bigl(\mathcal L^{K,\pi_t^{*,\mathrm{obs}}}v^K\bigr)_{I_{t-}^K}
+    (t,\mathbf S_{t-}^K,Z_{t-}^K).
+\end{align*}
+Recalling that $
+\left|\sup_{u\in U}a_u-\sup_{u\in U}b_u\right|
+\le \sup_{u\in U}|a_u-b_u|,$ together with
+Assumption \ref{ass:ig-verification}(ii) implies
+\begin{equation}
+0\le \mathcal R_t^{K,h}
+\le 2L_K\left|R_{t-}^K-\widehat R_t^{K,h}\right|.
+\label{eq:reconstruction-residual-bound}
+\end{equation}
+In particular, Assumption \ref{ass:estimater} yields
+\[
+\mathbb E^{\pi^{*,\mathrm{obs}}}\Big[]
+\int_0^T \mathcal R_t^{K,h}\,dt\Big]<\infty.
+\]
+
+For the sake of simplicity, we denote the effective running reward by
+\[
+r_t
+:=
+r\bigl(t,S_{t-}^K,I_{t-}^K,
+       \pi_t^{*,\mathrm{obs}},\lambda_t^K\bigr).
+\]
+Applying the jump-diffusion It\^o formula to
+$v_{I_t^K}^K(t,\mathbf S_t^K,Z_t^K)$, 
+we obtain from the integro-partial HJB equation
+\[
+v_{I_t^K}^K(t,\mathbf S_t^K,Z_t^K)
++\int_0^t r_s\,ds
+=
+v_{I_0}^K(0,\mathbf S_0,Z_0^K)
+-\int_0^t\mathcal R_s^{K,h}\,ds
++M_t,
+\]
+where $M$ is a local martingale starting at zero.
+
+From Assumption \ref{ass:ig-verification}(i), Assumption \ref{ass:ma-dynamics}, and $Z_t^{K,\ell,j}\le N_t^{K,j}$ we get
+\[
+\mathbb E^{\pi^{*,\mathrm{obs}}}
+[\sup_{t\le T}
+|v_{I_t^K}^K(t,\mathbf S_t^K,Z_t^K)|] + \mathbb E^{\pi^{*,\mathrm{obs}}}[
+\int_0^T |r_t|\,dt]<\infty.
+\]
+
+Using a localization approach, the martingale term has
+zero expectation. Using the terminal condition and the verification
+identity in Assumption \ref{ass:ig-verification}(i), we conclude that
+\begin{equation}
+V^{K,\mathrm{full}}
+-
+J^{K,\mathrm{rel}}(\pi^{*,\mathrm{obs}})
+=
+\mathbb E^{\pi^{*,\mathrm{obs}}}
+[\int_0^T\mathcal R_t^{K,h}\,dt].
+\label{eq:current-feedback-performance-gap}
+\end{equation}
+
+Finally, since
+$\pi^{*,\mathrm{obs}}\in\mathcal A^{K,\mathrm{obs}}
+\subseteq\mathcal A^{\mathrm{full}}$,
+\begin{align*}
+0
+&\le V^{K,\mathrm{full}}-V^{K,\mathrm{obs}}
+\\
+&\le V^{K,\mathrm{full}}
+     -J^{K,\mathrm{rel}}(\pi^{*,\mathrm{obs}})
+\\
+&\le 2L_K\int_0^T
+\mathbb E^{\pi^{*,\mathrm{obs}}}
+\left|R_{t-}^K-\widehat R_t^{K,h}\right|\,dt
+\\
+&\le 2L_K\int_0^T\sqrt{B_h^K(t)}\,dt,
+\end{align*}
+where the last inequality follows from Cauchy--Schwarz.
+The right-hand side is finite because Assumption \ref{ass:estimater} gives
+\[
+\int_0^T\sqrt{B_h^K(t)}\,dt
+\le
+\left(
+T\,\mathbb E^{\pi^{*,\mathrm{obs}}}
+\int_0^T
+\left|R_{t-}^K-\widehat R_t^{K,h}\right|^2\,dt
+\right)^{1/2}
+<\infty.
+\]
+\end{proof}
+
+\begin{remark}
+    The upper bound on the error made between the value function with full observation, including AI error observation and the value with estimated AI error depends on the variance accuracy of this estimator. Variance reductiton technics can be applied but are out of the scope of this study and we let this point for future research. 
+\end{remark}
+
+\subsection{Error decomposition for the learned policy}
+\label{app:learned-policy-error}
+
+Fix $K \geq 1$ and the initial law used in the preceding sections.
+Let $\widehat{\pi}_K \in \mathcal{A}^{K,\mathrm{obs}}$ be an
+admissible learned current-observation feedback, evaluated in
+the $K$-term approximating model under the same continuous-time
+decision convention. Define its remaining suboptimality by
+\begin{equation}
+    \varepsilon_{\mathrm{learn}}^K
+    :=
+    V^{K,\mathrm{obs}}
+    -
+    J^{K,\mathrm{rel}}(\widehat{\pi}_K)
+    \geq 0.
+    \label{eq:learning-residual}
+\end{equation}
+The discrepancy from the original full-information optimum
+admits the exact decomposition
+\begin{equation}
+\begin{aligned}
+    V^{\mathrm{full}}
+    - J^{K,\mathrm{rel}}(\widehat{\pi}_K)
+    ={}&
+    \bigl(V^{\mathrm{full}}-V^{K,\mathrm{full}}\bigr)
+    +
+    \bigl(V^{K,\mathrm{full}}-V^{K,\mathrm{obs}}\bigr)
+    \\
+    &\quad + \varepsilon_{\mathrm{learn}}^K.
+\end{aligned}
+\label{eq:total-error-decomposition}
+\end{equation}
+The first difference need not be nonnegative, but its absolute
+value is bounded by $\Delta_K$ from Theorem~A.6.
+Consequently, under the assumptions of Theorem~A.6 and
+Corollary~A.10,
+\begin{equation}
+\begin{aligned}
+    V^{\mathrm{full}}
+    - J^{K,\mathrm{rel}}(\widehat{\pi}_K)
+    \leq{}&
+    \underbrace{\Delta_K}_{\text{kernel approximation}}
+    +
+    \underbrace{
+        2L_K \int_0^T \sqrt{B_R(t)}\,dt
+    }_{\text{current-observation restriction}} +
+    \underbrace{
+        \varepsilon_{\mathrm{learn}}^K
+    }_{\text{neural approximation and training}}.
+\end{aligned}
+\label{eq:total-error-bound}
+\end{equation}
+
+This decomposition separates the errors addressed by the
+theoretical analysis from those associated with the numerical
+policy solver. Section~A.3 controls the kernel-approximation
+term, with $\Delta_K \to 0$, while Section~A.4 bounds the loss
+from restricting control to the current observation features.
+The latter bound need not vanish as $K$ increases.
+
+The residual $\varepsilon_{\mathrm{learn}}^K$ includes both
+the approximation error of the neural feedback class and
+the suboptimality remaining after finite training. We use
+Hawkes-PPO as the numerical solver and evaluate its performance
+through the experiments in Section~4 and Appendix~B.
+The present analysis retains this residual explicitly and
+does not establish a certified optimality bound for the
+trained PPO policy.
+
+In \eqref{eq:total-error-bound}, $\widehat{\pi}_K$ denotes
+the continuously evaluated feedback associated with the
+learned network. Its sampled deployment and numerical
+simulation, as well as evaluation under the original kernel
+when applicable, introduce additional discrepancies that
+are separate from the three terms displayed above.
+
+}
+
+
+
+\section{Numerical Implementation and Benchmarks}
+\label{app:numerical-details}
+This appendix specifies the common numerical environment, the construction of the
+AI recommender, the observation-based RL methods, and the full-information
+benchmarks. All reported outcomes use the same physical model and frozen
+recommender. The full-information value functions below define the oracle
+benchmarks; they do not replace the observation-based control problem in the main text.
+
+
+\subsection{Choice of parameters}\label{app:choice}
+
+
+\begin{table}[H]
+\centering
+\caption{Physical, AI and simulation parameters.
+Kernel rows/columns follow $(S,A)$.
+Learning settings are in the appendix.}
+\label{tab:num-parameters}
+\begingroup
+\fontsize{8}{9.5}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}ll@{\hspace{10pt}}ll@{}}
+\toprule
+Parameter & Numerical choice
+& Parameter & Numerical choice\\
+\midrule
+$(T,\Delta)$ & $(8,0.05)$
+& $(X_0,R_0,Z_0)$ & $(0,0,0)$\\
+$(a,e,\nu)$ & $[0,1]^2\times[0,4]$
+& $\varepsilon$ & $0.01$\\
+$\delta$ & $0.18$
+& $(\sigma_0,\sigma_1)$ & $(0.16,0.04)$\\
+$f(x)$ & $0.1x+0.05\tanh(x-1)$
+& $g(x)$ & $1.2x+0.6\tanh(x-1)$\\
+$(k_0,k_a,k_e)$ & $(3.25,0.75,1.25)$
+& $k_{AI}$ & $1.5$\\
+$(\eta,\kappa,K)$ & $(50,0.30,0.20)$
+& $\mu$ & $(0.35,0.25)$\\
+$M^S$ & ${\rm Unif}[0.10,0.45]$
+& $M^A$ & ${\rm Unif}[0.35,0.85]$\\
+$(\gamma_0,\gamma_1)$ & $(0.1,1.1)$
+& $s(L)$ & $0.0125+\frac{0.0775L}{0.75+L}$\\
+$(\theta_0,\theta_1)$ & $(2,2)$ & $A$& $\begin{pmatrix}0.4&0.1\\0.1&0.4\end{pmatrix}$\\
+$(\rho_{ij},\beta_{ij})$ & $(2,3/2)$ & Filter rates&
+$\beta_k=k/4,\quad k=1,...,20$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
+
+
+
+% Source: shared_setup.tex
+\subsection{Shared Simulation and Evaluation Protocol}
+\label{app:shared}
+
+Controls $(a,e,\nu)\in[0,1]^2\times[0,4]$ are selected every $\Delta=0.05$;
+each decision interval comprises five microsteps of $\delta t=0.01$.
+Coefficients are frozen within each microstep. Linear state, error, and filter
+decay use exponential integration, including event-age decay for jump effects.
+We simulate risk events and regime switches by Poisson thinning, using shared candidate streams across policies to reduce noise in comparisons.
+The thinning Poisson rate is 32 per channel and the switching rate is 4;
+a capacity of 10 events per channel per microstep is checked, with a run
+invalidated if its bound or capacity is exceeded.
+Switches take effect at microstep endpoints; a fresh supervisory decision occurs
+at the next decision epoch. The committed Human action and mitigation can therefore
+become active after an AI-to-Human switch within the interval. The current
+recommendation $\widehat a_t$ is recomputed at every microstep. All risk events remain observable in both regimes. The public RL observation is
+\begin{equation}
+ O_t=(t,X_t,I_t,Z_t,N_t^S,N_t^A,\mathbf1_{\{I_t=1\}}\widehat a^{\rm raw}).
+ \label{app:observation}
+\end{equation}
+The full-information oracle additionally observes $E_t$ in both regimes and
+knows all model coefficients and the nominal recommendation map.
+
+All displayed objectives are undiscounted.
+The realized quadratic variation is accumulated as
+\[
+ [X]_T=\int_0^T\{\sigma(\alpha_t)^2+\gamma(L_t)^2\}\,dt
+       +\sum_{\tau_n^S\leq T}(M_n^S)^2.
+\]
+
+
+
+% Source: nominal_ai.tex
+\subsection{Project-Only AI Recommender}
+\label{app:nominal-ai}
+The nominal recommendation is computed before supervisory training and is
+then frozen for all methods. The AI solves a project-only problem on
+\((t,x)\), with control \(b\in[0,1]\), dynamics
+\[
+ dY_s=(b_s-0.18Y_s)\,ds+\sigma(b_s)\,dW_s,\qquad
+ \sigma(b)=0.16+0.04b,
+\]
+and value
+\begin{equation}
+ v(t,x)=\sup_b\E_{t,x}\!\left[
+ g(Y_T)+\int_t^T
+ \left\{f(Y_s)-1.5-b_s^2-\frac{\eta}{2}\sigma(b_s)^2\right\}ds
+ \right],\qquad \eta=50. \label{app:nominal-objective}
+\end{equation}
+Here \(T=8\), and $f,g$ are the reward same as in Table~\ref{tab:num-parameters}.
+The QV term in this nominal objective is intrinsic project variation:
+\([Y]_T-[Y]_t=\int_t^T\sigma(b_s)^2ds\).
+The AI ignores Hawkes risk, added risk diffusion, its own
+recommendation errors, mitigation, or switching in this optimization.
+
+The project-only HJB is
+\begin{equation}
+ \begin{split}
+ 0={}&v_t+\sup_{0\leq b\leq1}
+ \left\{(b-0.18x)v_x+\tfrac12\sigma(b)^2v_{xx}
+       +0.1U(x)-1.5-b^2-25\sigma(b)^2\right\},\\
+ &v(T,x)=g(x). 
+ \end{split} \label{app:nominal-hjb}
+\end{equation}
+We use a DGM network, introduced in \cite{dgm}, approximates \(v\), using automatic
+differentiation of the continuous HJB residual and a value parameterization
+that imposes the terminal condition exactly. 
+
+For given network derivatives \(p=v_x\) and \(q=v_{xx}\), the
+control-dependent Hamiltonian is
+\[
+ H(b;p,q)=bp-b^2+\left(\frac q2-25\right)(0.16+0.04b)^2.
+\]
+Its bounded maximum is evaluated by comparing the endpoints \(b=0,1\)
+and, when \(2.08-0.0016q>0\), the candidate
+\begin{equation}
+ b_{\mathrm{int}}=
+ \rm{clip}\!\left(\frac{p+0.0064q-0.32}{2.08-0.0016q},0,1\right).
+ \label{app:nominal-greedy}
+\end{equation}
+
+
+Outside the exported state grid, we approximate the reward by its affine asymptote and use the resulting analytical optimal action, retaining the project quadratic-variation penalty. The extrapolation action is the clipped affine-tail optimum
+\[
+ \rm{clip}\!\left(
+ \frac{0.1/0.18+(1.2-0.1/0.18)e^{-0.18(8-t)}-0.32}{2.08},0,1
+ \right).
+\]
+For a nonconcave Hamiltonian, only the endpoints are required.
+The maximizing action defines \(a^*(t,x)\).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Project-only recommender training and deployment.}
+\label{app:nominal-settings}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.65\linewidth}@{}}
+\toprule
+Setting & Choice\\ \midrule
+Network and optimizer & Width 64, one gated DGM block, Adam, gradient norm cap 10.\\
+Training & 6,000 updates; batch 2,048; learning rates
+\(10^{-3}\) for updates 1--3,000, \(3\cdot10^{-4}\) for 3,001--4,800,
+and \(10^{-4}\) for 4,801--6,000.\\
+Collocation and selection & \(t\) uniform on \([0,8]\);
+\(x\) sampled \(65\%\) from \([-4,6]\) and \(35\%\) from \([-16,16]\).
+Residual validation on 8,192 points every 250 updates;
+selected update 6,000.\\
+Exported policy & Grid \([0,8]\times[-12,12]\), spacings
+\(\Delta t=\Delta x=0.01\), bilinear interpolation;
+analytic affine-tail action outside the \(x\)-range.\\
+Independent check & HJB residual RMSE \(4.596\cdot10^{-4}\);
+off-grid action interpolation RMSE \(6.176\cdot10^{-7}\).
+Initial recommendation \(a^*(0,0)=0.30080232\).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+The deployed black box combines this frozen nominal controller with the
+persistent error process:
+\begin{equation}
+ \begin{split}
+ \widehat a_{t} &= \operatorname{clip}_{[0,1]}(\widehat a_{t}^{\rm raw}), \quad\widehat a_{t}^{\rm raw}=
+ a^*(t,X_{t})+R_t\\
+ dR_t&=-2R_t\,dt+2s(L_t)\,dW_t^R
+       -M^AdN^A_t,\\
+ s(L)&=0.0125+\frac{0.0775L}{0.75+L},
+ \qquad M^A\sim U[0.35,0.85],\qquad R_0=0.
+ \end{split} \label{app:recommendation-error}
+\end{equation} 
+RL observes $\widehat a_t^{\mathrm{raw}}$ only in AI mode,
+while the project implements the clipped action $\widehat a_t$.
+Neither $a^\star(t,X_t)$ nor $E_t$ is supplied separately.
+The pure autonomous-AI benchmark fixes \(I\equiv1\) and \(\nu\equiv0\) and
+uses this same corrupted recommendation, AI mitigation \(0.01\), and the
+full supervisory objective. Thus it is evaluated with all Hawkes risks,
+the full project QV penalty, and AI cost \(1.5+\alpha_t^2\), despite the
+nominal recommender solving only \eqref{app:nominal-hjb}.
+
+
+% Source: ppo.tex
+\subsection{Hawkes-PPO}
+\label{app:hawkes-ppo}
+Hawkes-PPO is PPO \cite{ppooriginal} applied to the public observation
+specified in \ref{app:observation}: time, project state, current regime, event
+counts, the common Hawkes filter bank, and the current raw recommendation
+only in AI mode. In Human mode the recommendation input is masked. Neither
+the nominal controller $a^*$ nor the error state $E$ is supplied to the actor or critic.
+
+There are two independent actor networks and two independent value
+networks, indexed by the \emph{current} regime. They share no trainable
+parameters across regimes. A single trained policy is used for both initial
+regimes; the network selected along a trajectory changes when the regime
+changes. Each network has two width-128 hidden layers with SiLU activations.
+For observation \(o\) in regime \(i\), the actor produces three means
+\(\mu_{\theta_i}(o)\) and three log standard deviations
+\(\ell_{\theta_i}(o)\), clipped to \([-5,1]\), and samples
+\begin{equation}
+ y\sim\mathcal N\!\left(\mu_{\theta_i}(o),
+             \rm{diag}(e^{2\ell_{\theta_i}(o)})\right),\quad(a,e,\nu)=\left(\frac{1+\tanh y_1}{2},
+                 \frac{1+\tanh y_2}{2},
+                 2(1+\tanh y_3)\right).
+\label{app:ppo-policy}
+\end{equation}
+Let \(r_k\) be the complete interval reward: running benefit less operating
+cost, \(\kappa\nu^2/2\) with \(\kappa=0.30\), realized switch fees, and
+\(\eta/2=25\) times the QV increment. Terminal benefit is included once,
+on termination. Training uses \(\widetilde r_k=r_k/50\).
+For a rollout, old value predictions are kept fixed when forming the
+generalized advantage estimates:
+\begin{align}
+ \delta_k&=\widetilde r_k+(1-d_k)
+       V_{\phi^{\mathrm{old}}_{I_{k+1}}}(o_{k+1})
+       -V_{\phi^{\mathrm{old}}_{I_k}}(o_k), \label{app:ppo-delta}\\
+ A_k&=\delta_k+0.95(1-d_k)A_{k+1},\qquad
+ R_k=A_k+V_{\phi^{\mathrm{old}}_{I_k}}(o_k). \label{app:ppo-gae}
+\end{align}
+Here \(d_k\) is the terminal indicator, the discount factor is one, and the
+advantage recursion starts from zero beyond the rollout boundary.
+Crucially, the bootstrap uses the \emph{next observation's regime value}
+after a switch, and is suppressed on terminal transitions.
+The advantages are centered and standardized over the entire rollout,
+giving \(\widehat A_k\).
+
+Writing
+\(q_k(\theta)=\pi_\theta(u_k\mid o_k)/
+\pi_{\theta^{\mathrm{old}}}(u_k\mid o_k)\),
+the minimized actor and value losses are
+\begin{align}
+ L_\pi={}&-\E_{\mathrm{batch}}\!\left[
+ \min\{q_k(\theta)\widehat A_k,
+        \rm{clip}(q_k(\theta),0.8,1.2)\widehat A_k\}\right]
+ -0.003\,\E_{\mathrm{batch}}[\mathcal H_G(o_k)], \label{app:ppo-actor}\\
+ L_V={}&\tfrac12\E_{\mathrm{batch}}\!
+       \left[(V_{\phi_{I_k}}(o_k)-R_k)^2\right]. \label{app:ppo-value}
+\end{align}
+The likelihood calculation includes the \(\tanh\) Jacobian; the fixed affine
+action-scale factor cancels in the ratio. The entropy term is specifically
+that of the latent Gaussian,
+\(\mathcal H_G=\sum_{j=1}^3[\ell_j+\tfrac12\log(2\pi e)]\), not the
+entropy of the bounded physical controls. It is a training regularizer
+and is excluded from reported objective values.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Hawkes-PPO training configuration.}
+\label{app:ppo-settings}
+\begin{tabular}{@{}p{0.32\linewidth}p{0.63\linewidth}@{}}
+\toprule
+Setting & Choice\\ \midrule
+Regime networks & Actor \(46\!-\!128\!-\!128\!-\!6\);
+value \(46\!-\!128\!-\!128\!-\!1\), independently for each regime.\\
+Initialization & Orthogonal weights, hidden gain \(\sqrt2\);
+actor output gain \(0.01\), value output gain 1;
+log-standard-deviation bias \(-0.7\).
+Switching-mean bias \(\operatorname{atanh}(-0.95)\);
+initial \(a,e\approx0.5\), \(\nu\approx0.1\).\\
+Parallel sampling & 1,024 environments, exactly 512 AI starts and
+512 Human starts. Each reset restores the assigned initial regime.\\
+Rollout and update & 32 decisions per environment; four shuffled epochs;
+minibatch 4,096; Adam; actor/value gradient norm caps 1 and 5.\\
+Budget & 480 rollouts, 15,728,640 transitions,
+15,360 actor and 15,360 value updates. No replay buffer or target-network
+soft updates.\\
+Initial learning rates & Actor \(3\cdot10^{-4}\), value \(5\cdot10^{-4}\);
+common schedule below.\\
+Selection & Every 786,432 transitions, 1,024 development paths per
+initial regime; maximize the equally weighted mean of both start values.
+Selected checkpoint at 15,728,640 transitions.\\
+Seeds & Fit index 1; initialization 760001000;
+training environment 760000001; development 761000001.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both learning rates are multiplied by the same schedule \(c(n)\), where
+\(n\) counts collected environment transitions:
+\begin{equation}
+ c(n)=
+ \begin{cases}
+ 1, & n\leq n_0,\\
+ 0.1+0.45\!\left[1+\cos\!\left(\pi
+            \dfrac{n-n_0}{n_1-n_0}\right)\right],&n_0<n<n_1,\\
+ 0.1,&n\geq n_1,
+ \end{cases}
+ \quad n_0=3{,}932{,}160,\quad n_1=11{,}796{,}480.
+ \label{app:ppo-lr}
+\end{equation}
+The small switching initialization changes only the two
+switching-mean output biases; it does not remove Gaussian exploration.
+It therefore initializes the deterministic action near \(\nu=0.1\),
+rather than forcing all sampled switching intensities to equal \(0.1\).
+
+At development and final evaluation, the Gaussian mean replaces the sampled
+latent action in \eqref{app:ppo-policy}. Thus controls are deterministic
+functions of current observations, but switches remain stochastic at the
+selected intensity. The same frozen checkpoint is evaluated from both
+starts. Training uses fresh on-policy rollouts, without oracle labels,
+saved teacher paths, arbitrary-state reset data, or additional improvement
+rounds outside the stated budget.
+
+
+
+
+\begin{algorithm}[H]
+\caption{Hawkes-PPO}
+\label{alg:hawkes-ppo-short}
+\begin{algorithmic}[1]
+\Require Filter rates $\{\beta_\ell\}_{\ell=1}^{L}$, decision interval
+$\Delta$, and PPO settings.
+\Ensure Trained supervisory policy.
+
+\State Initialize regime-specific actors $\pi_{\theta_i}$ and
+value networks $V_{\phi_i}$, $i\in\{0,1\}$.
+\State Initialize parallel environments with balanced AI/Human starts
+and $Z^{\ell,j}=0$.
+
+\For{each training iteration}
+    \State Initialize an empty rollout buffer $\mathcal D$.
+    \For{each rollout step, in parallel across environments}
+        \State Form the observation
+        $O_k=(t_k,X_k,I_k,Z_k,N_k^S,N_k^A,
+        \mathbf{1}_{\{I_k=1\}}\widehat a^{\rm raw})$.
+        \State Sample bounded controls
+        $u_k=(a_k,e_k,\nu_k)\sim\pi_{\theta_{I_k}}(\cdot\mid O_k)$.
+        \State Apply $u_k$ until $t_{k+1}=t_k+\Delta$;
+        observe reward, next observations, and risk-event times.
+        \State Update the filters for every $\ell$ and $j\in\{S,A\}$:
+        \[
+        Z_{k+1}^{\ell,j}
+        \gets e^{-\beta_\ell\Delta}Z_k^{\ell,j}
+        +\sum_{\tau_n^j\in(t_k,t_{k+1}]}
+        e^{-\beta_\ell(t_{k+1}-\tau_n^j)}.
+        \]
+        \State Store the transition and standard PPO rollout
+        quantities in $\mathcal D$.
+        \State Reset terminated environments to their assigned
+        initial regimes, with $Z=0$.
+    \EndFor
+    \State Apply standard PPO updates using $\mathcal D$,
+    routing each observation through its current-regime networks.
+    \State Periodically evaluate and retain the policy with the
+    highest return.
+\EndFor
+\State \Return the selected policy.
+\end{algorithmic}
+\end{algorithm}
+
+
+
+
+
+% Source: oracle.tex
+\subsection{Full-Information Switching Oracle}
+\label{app:oracle}
+The oracle knows the model coefficients, the frozen map $m_{\rm DGM}$ and the
+current recommendation error in either regime. Write its value as
+$V_i(t,x,z,\zeta)$, where $\zeta=E_t$. The additional coordinate describes
+oracle information and is not an extra observation supplied to RL. For $j\in\{S,A\}$, let $\mathbf e^{\,j}$ denote the filter
+increment with components
+$(\mathbf e^{\,j})^{\ell,k}=\mathbf 1_{\{k=j\}}$.
+With $\alpha_0=a$, $\alpha_1={\rm clip}(a^*(t,x)+\zeta,0,1)$, the controlled generator, excluding regime switching, of a test function $F(t,x,z,\zeta)$ is
+\begin{align}
+\mathcal L_i^{a,e}F(t,x,z,\zeta)
+={}&(\alpha_i-0.18x)F_x-2\zeta F_\zeta
+-\sum_{\ell,j}\beta_\ell z^{\ell,j}F_{z^{\ell,j}}
+\nonumber\\
+&+\frac12\bigl[\sigma(\alpha_i)^2+\gamma(L_i)^2\bigr]F_{xx}
++2s(L_i)^2F_{\zeta\zeta}
+\nonumber\\
+&+\lambda_i^S\,\mathbb E_{M^S}\!\left[
+F(t,x-M^S,z+\mathbf e^{\,S},\zeta)
+-F(t,x,z,\zeta)
+\right]
+\nonumber\\
+&+\lambda_i^A\,\mathbb E_{M^A}\!\left[
+F(t,x,z+\mathbf e^{\,A},\zeta-M^A)
+-F(t,x,z,\zeta)
+\right].
+\label{app:oracle-generator}
+\end{align}
+
+Let $\overline m_{S,2}=\E[(M^S)^2]=0.0858333333333$ and
+$q_i=\sigma(\alpha_i)^2+\gamma(L_i)^2+\lambda_i^S\overline m_{S,2}$.
+The coupled HJB equations are
+\begin{align}
+ 0={}&\partial_t V_i+
+ \sup_{a,e\in[0,1],\,\nu\in[0,4]}
+ \Big\{\mathcal L_i^{a,e}V_i+f(x)-c_i-25q_i
+       +\nu(V_{1-i}-V_i-0.20)-0.15\nu^2\Big\},
+ \label{app:oracle-hjb}\\
+ & V_i(8,x,z,\zeta)=g(x),\qquad i\in\{0,1\}.\nonumber
+\end{align}
+The $\lambda_i^S\overline m_{S,2}$ term is the compensator of the jump-QV
+penalty; jump losses in $V_i$ are separately represented by the generator.
+Switching changes the regime at the same $(x,z,\zeta)$, with no recommendation
+redraw or error reset. Optimization over $a,e$ is vacuous in AI mode in the
+continuous problem. The switching maximizer is
+\begin{equation}
+ \nu_i^*={\rm clip}\!\left(\frac{V_{1-i}-V_i-0.20}{0.30},0,4\right).
+ \label{app:oracle-nu}
+\end{equation}
+For Human project control, maximize
+$aV_{0,x}+(\tfrac12V_{0,xx}-25)(0.16+0.04a)^2-0.75a^2$ on $[0,1]$.
+The implementation compares endpoints and, when the quadratic is concave,
+the clipped stationary candidate
+\[
+ a_{\rm stat}=\frac{V_{0,x}+0.0064V_{0,xx}-0.32}
+                    {1.58-0.0016V_{0,xx}}.
+\]
+Mitigation $e$ is maximized over the grid $0,0.1,\ldots,1$, followed by local
+candidate refinements of size $0.05$, $0.025$, and $0.0125$.
+This finite search approximates the continuous mitigation maximum.
+
+\paragraph{DGM implementation.}
+Two independently parameterized gated DGM networks \cite{dgm}
+represent the two regimes, each with width 64 and one gated block.
+Exactly zero-weight filters are omitted, leaving ten active filter coordinates;
+the input is $(t,x,\zeta,z_{\rm active})\in\mathbb R^{13}$.
+The ansatz
+\[
+ V_i^\omega(t,x,z,\zeta)=g(x)+(8-t)\{-8+F_i^\omega(t,x,z,\zeta)\}
+\]
+enforces the terminal condition exactly. First and second derivatives are
+obtained by automatic differentiation. Uniform-mark expectations use three-point
+Gauss--Legendre quadrature in training and five points in residual audits.
+The loss is the collocation average of
+$\frac12\sum_{i=0}^1(\mathcal R_i/10)^2$, where $\mathcal R_i$ is the
+HJB residual with greedily selected controls. No RL labels or temporal Bellman
+targets are used for DGM training.
+
+Training uses 6000 Adam updates with fresh batches of 512 collocation states,
+gradient-norm cap 10, and learning rate
+$10^{-3}[0.1+0.9\{1+\cos(\pi n/6000)\}/2]$.
+A time curriculum samples $t$ uniformly from $[8-H_n,8]$, with $12\%$ of
+samples placed at the left endpoint and
+$H_n=\min\{8,0.5+7.5n/2100\}$.
+Synthetic event histories generate physically interpretable filter states:
+conditional on rates sampled uniformly in $[0.15,1.25]$, per-channel counts
+are Poisson with mean rate times $t$ and are capped at 32 for collocation.
+Ages are uniform in $[0,t]$, with $15\%$ of histories shifted toward recent
+events by the map $r\mapsto r^2/\max(t,0.01)$; $15\%$ of filter samples are set to zero.
+The project sample is
+$0.6(1-e^{-0.18t})+0.7\sqrt{\max(t,0.02)}\xi$, $\xi\sim\mathcal N(0,1)$,
+with $20\%$ replaced by $\mathcal U[-5,6]$.
+Error samples are $-0.6\sum_n e^{-2r_n^A}+0.07\xi_E$, with $15\%$ replaced
+by $\mathcal U[-2,1.3]$. These are collocation distributions, not restrictions
+on physical state support or data supplied to RL.
+
+Every 1000 updates, a candidate policy is evaluated on 512 development paths
+per initial regime, with equal-weight mean return used for selection.
+Initialization seed is 730000001 and development seed is 731000000.
+The selected checkpoint is update 3000, although all 6000 updates were completed.
+Its held-out collocation residual RMSEs are $0.1530$ in Human and $0.5321$ in AI;
+these describe the selected weights rather than a different residual-selected
+checkpoint. They do not provide an optimality certificate.
+
+The oracle controls are deployed in the common fixed-grid simulator from
+Section~\ref{app:shared}. Consequently, its continuous HJB value and its
+simulated return need not coincide exactly: controls are committed for a decision
+interval, and coefficients are frozen on microsteps. Reported objectives are
+Monte Carlo policy returns, not network predictions. We use ``oracle'' to mean
+a known-model, full-information numerical benchmark, not a certified exact optimum.
+
+
+% Source: human.tex
+\subsection{Optimal Fixed-Human Benchmark}
+\label{app:human}
+This benchmark solves the control problem with $I_t\equiv0$ and $\nu_t\equiv0$,
+while optimizing both $a_t$ and $e_t$. It tests the benefit of switching against
+an optimized Human policy, rather than against constant Human actions.
+The numerical solution is an approximation to this optimal fixed-regime problem.
+
+The recommendation error does not affect the Human project's coefficients or
+intensities, and there is no future AI delegation. Thus the sufficient state is
+$(t,x,z)$, with value $W(t,x,z)$; neither $h$ nor $E$ is needed.
+Action-corruption events still matter through their excitation of future events.Using the filter increments $\mathbf e^{\,S}$ and $\mathbf e^{\,A}$
+defined above, the fixed-Human generator is
+\begin{align}
+\mathcal L_H^{a,e}W(t,x,z)
+={}&(a-0.18x)W_x
+-\sum_{\ell,j}\beta_\ell z^{\ell,j}W_{z^{\ell,j}}
+\nonumber\\
+&+\frac12\bigl[\sigma(a)^2+\gamma(L_0)^2\bigr]W_{xx}
+\nonumber\\
+&+\lambda_0^S\,\mathbb E_{M^S}\!\left[
+W(t,x-M^S,z+\mathbf e^{\,S})-W(t,x,z)
+\right]
+\nonumber\\
+&+\lambda_0^A\left[
+W(t,x,z+\mathbf e^{\,A})-W(t,x,z)
+\right].
+\label{app:human-generator}
+\end{align}
+Here $\lambda_0^j=\lambda_0^j(z,e)$,
+$L_0=\lambda_0^S+\lambda_0^A$, and all derivatives
+are evaluated at $(t,x,z)$.
+The fixed-Human HJB is
+\begin{align}
+ 0={}&W_t+\sup_{a,e\in[0,1]}
+ \Big\{\mathcal L_H^{a,e}W+f(x)-3.25-0.75a^2-1.25e^2\nonumber\\
+ &\hspace{32mm}-25[\sigma(a)^2+\gamma(L_0)^2
+                  +\lambda_0^S\overline m_{S,2}]\Big\},
+ \qquad W(8,x,z)=g(x).
+ \label{app:human-hjb}
+\end{align}
+The action-event jump term remains even though no recommendation is implemented.
+
+A single width-64, one-block gated DGM network uses the 12 inputs
+$(t,x,z_{\rm active})$ and the hard-terminal ansatz
+$W^\omega=g(x)+(8-t)(-12+F_H^\omega)$.
+Action maximization, mitigation search, mark quadrature, Adam learning-rate
+schedule, gradient cap and time/filter collocation scheme are the same as for
+the switching oracle. The project collocation distribution is
+$2.5(1-e^{-0.18t})+0.6\sqrt{\max(t,0.02)}\xi$, with $20\%$ replaced by
+$\mathcal U[-5,6]$; no error-coordinate samples are needed.
+The loss is $\E_{\rm colloc}[(\mathcal R_H/10)^2]$.
+Training completes 6000 updates with batch size 512 and initialization seed
+730000017. Every 1000 updates, selection uses 512 Human-start development
+paths with seed 731000000. The selected update is 2000, with held-out residual
+RMSE $0.02234$ and on-development-path residual RMSE $0.03286$.
+The final independent Human-start objective is
+$-96.027$ with $90\%$ interval $[-96.191,-95.864]$.
+As with the switching oracle, this is the return of an approximate HJB-derived
+policy deployed in the common simulator, rather than a certified value bound.
+
+% Source: other_rl.tex
+\subsection{Additional RL Baselines}
+\label{app:other-rl}
+
+We train PPO, SAC, DDPG and CT-DDPG both with and without the same 40 Hawkes
+filters. The prefix ``Hawkes-'' denotes the filtered version. All receive
+$(t,X,I,N^S,N^A,\mathbf{1}_{\{I=1\}}\widehat a^{\rm raw})$; only the filtered versions receive
+$Z$. The unfiltered implementations set the 40 filter coordinates to zero,
+retaining the same network dimensions. Neither version receives $E$, the
+nominal recommendation $a^*$, the current recommendation in Human mode,
+or oracle labels. Every method uses separate networks for the \emph{current}
+regime, rather than separate policies for the initial regime. All MLPs have
+two hidden layers of width 128 with SiLU activations. Actors have 46 inputs;
+SAC/DDPG action-value critics and CT-DDPG rate networks have 49 inputs.
+SAC has two action-value critics per regime, DDPG one, and CT-DDPG one value
+and one rate network per regime. Native PPO/SAC/DDPG heads are independently
+initialized; the two CT-DDPG regime heads start as identical copies with
+subsequently separate parameters. CT-DDPG initially sets input weights on
+filter coordinates to zero, and learns these weights during training.
+
+All fits use 1,024 parallel environments, half assigned to each standard
+initial regime, with $\Delta=0.05$, simulation step $0.01$, undiscounted
+returns and reward divisor 50. Initial deterministic switching centers are
+approximately $0.1$ in both regimes. Initial Human action/effort centers are
+$(0.5,0.5)$ for PPO/SAC/DDPG and $(0.35,0.45)$ for CT-DDPG. Exploration is
+still active: a small deterministic center does not mean that executed
+switching rates remain close to $0.1$. PPO without filters otherwise uses
+exactly the Hawkes-PPO procedure, including its pre-tanh Gaussian entropy
+coefficient $0.003$ and 480 rollouts of 32 decisions, each with four update
+epochs and minibatch size 4,096.
+
+\paragraph{SAC and DDPG:}
+We implement SAC \cite{haarnoja2018sac} and DDPG \cite{lillicrap2015continuous}. Let $v\in[-1,1]^3$ denote normalized actions, mapped to physical controls by
+$u=((v_1+1)/2,(v_2+1)/2,2(v_3+1))$. Write $\widetilde r=r/50$ and let $d$
+indicate episode termination. SAC samples a tanh-squashed diagonal Gaussian,
+uses twin critics, and minimizes
+\begin{align}
+ y_{\rm SAC}&=\widetilde r+(1-d)\left[\min_{j=1,2}\bar Q_j(o',v')
+                    -\alpha\log\pi_\theta(v'\mid o')\right],
+ v'\sim\pi_\theta(\cdot\mid o'),\label{app:sac-target}\\
+ L_Q&=\sum_{j=1}^2\mathbb E[(Q_j(o,v)-y_{\rm SAC})^2],
+ L_\pi=\mathbb E[\alpha\log\pi_\theta(v\mid o)-\min_jQ_j(o,v)].
+\end{align}
+Here the entropy is the differential entropy of the \emph{squashed}
+normalized action distribution, including the tanh Jacobian, rather than
+PPO's pre-tanh Gaussian entropy. Log standard deviations are bounded by
+$[-5,1]$ and initialized at $-0.7$. The temperature starts at $\alpha=0.01$
+and is learned with target entropy $-3$ via
+\[
+ L_\alpha=-\mathbb E\!\left[\log\alpha\,
+          \bigl(\operatorname{stopgrad}\log\pi_\theta(v\mid o)-3\bigr)\right].
+\]
+Its Adam learning rate is $3\times10^{-4}$, without decay, and
+$\alpha\in[10^{-5},0.2]$ is enforced after each update. The selected
+unfiltered and filtered SAC checkpoints have temperatures
+$1.1844\times10^{-4}$ and $2.0036\times10^{-4}$, respectively.
+Entropy affects training only; all reported objectives use the original
+control criterion, and evaluation uses the transformed Gaussian mean.
+
+DDPG instead uses one deterministic actor and one action-value critic per
+regime, with targets
+$y_{\rm DDPG}=\widetilde r+(1-d)\bar Q(o',\bar\mu(o'))$,
+critic loss $\mathbb E[(Q-y_{\rm DDPG})^2]$, and actor loss
+$-\mathbb E[Q(o,\mu(o))]$. Both off-policy methods store 262,144 transitions,
+collect 32 initial vector steps of uniform actions, and then perform two
+minibatch updates per vector step, with batch size 4,096. DDPG adds clipped
+Gaussian exploration in normalized coordinates, with standard deviation
+decreasing linearly from $0.25$ to $0.05$ over the first 80\% of training.
+SAC explores by sampling its actor. Polyak updates use
+$\bar\theta\leftarrow(1-\tau)\bar\theta+\tau\theta$ after each update:
+SAC updates its two target critics, while DDPG updates its target critic
+and actor.
+
+\paragraph{Implemented CT-DDPG extension.}
+Following the value/advantage-rate approach of CT-DDPG \cite{cheng2026deterministicpolicygradientreinforcement,bielecki2026continuoustimereinforcementlearningcontrolled}, this baseline uses an integrated martingale residual and an advantage-rate
+network, rather than a discrete-time action-value critic. Let $q_\psi(o,u)$
+be its raw rate network and $\mu_\theta(o)$ its actor. The centered rate is
+\[
+ A_{\psi,\theta}(o,u)=q_\psi(o,u)-q_\psi(o,\mu_\theta(o)).
+\]
+For a replay segment of $\ell\in\{4,\ldots,20\}$ decisions, sampled uniformly,
+the joint value/rate update minimizes the squared residual
+\begin{equation}
+ \mathbb E\!\left[
+ \left\{\bar V(o_{k+\ell})-V(o_k)+
+ \sum_{j=k}^{k+\ell-1}
+ \left(\frac{r_j^{\rm run}}{50}-\Delta A_{\psi,\theta}(o_j,u_j)\right)
+ \right\}^{\!2}\right].\label{app:ct-residual}
+\end{equation}
+The reference actor is held fixed during this critic update. The reward
+$r_j^{\rm run}$ includes running, QV and switching contributions, with the
+terminal payoff removed once. Values enforce the known terminal condition
+through $V(o)=g(x)/50+(T-t)v_\phi(o)$. Actor updates maximize the
+\emph{uncentered} rate, using loss
+$-\Delta\mathbb E[q_\psi(o,\mu_\theta(o))]$. Only the value network has a
+Polyak target; there is no target actor or target rate network.
+
+Training collects 96 batches of 1,024 complete ordinary episodes, with a
+replay capacity of 2,048 episodes and 128 joint critic updates after each
+batch. Critic minibatches contain 512 segments; actor minibatches contain
+1,024 observed states. Actor updates begin after 512 critic updates and
+occur every fourth critic update. The first collected episode batch uses
+uniform controls. Later batches add Gaussian noise in physical units,
+decreasing linearly from $0.20$ to $0.05$ times each action bound, followed
+by clipping. This is a switching/jump/QV implementation with regime-specific
+networks, finite segments, rate centering, a hard terminal condition and
+stabilized updates; it is not claimed to reproduce a published algorithm
+verbatim. Its replay consists solely of its own ordinary trajectories,
+without teacher paths, arbitrary-state resets or model-generator queries.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Setting & PPO & SAC & DDPG & CT-DDPG\\
+\midrule
+Initial actor learning rate & $3\cdot10^{-4}$ & $3\cdot10^{-4}$ & $10^{-4}$ & $10^{-4}$\\
+Initial critic learning rate & $5\cdot10^{-4}$ & $5\cdot10^{-4}$ & $5\cdot10^{-4}$ & $10^{-3}$\\
+Target coefficient $\tau$ & -- & $0.005$ & $0.005$ & $0.02$\\
+Actor gradient norm cap & 1 & 2 & 2 & $0.5$\\
+Critic gradient norm cap & 5 & 10 & 10 & 2\\
+Completed actor updates & 15,360 & 30,658 & 30,658 & 2,944\\
+Completed critic updates & 15,360 & 30,658 & 30,658 & 12,288\\
+\bottomrule
+\end{tabular}
+\caption{Training settings for both filtered and unfiltered versions.
+All optimizers are Adam. Counts describe completed fits, not necessarily
+the earlier selected checkpoint. A SAC critic update jointly updates both
+critics, and its temperature receives 30,658 updates.}
+\label{app:baseline-training}
+\end{table}
+
+\paragraph{Budget, selection and comparison limits.}
+Every fit completes exactly 15,728,640 environment transitions. Actor and
+critic learning rates remain constant through 3,932,160 transitions,
+then decay by a cosine schedule to one tenth by 11,796,480 and remain
+there. CT-DDPG uses the corresponding collection rounds 24 and 72.
+Selection maximizes the equal-weight mean return on 1,024 development
+paths per starting regime. PPO/SAC/DDPG are checked every 786,432
+transitions (20 checks), CT-DDPG every six collection batches (16 checks).
+The resulting selected training counts are:
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Method & Without filters & With filters\\
+\midrule
+PPO & 15,728,640 & 15,728,640\\
+SAC & 8,650,752 & 7,077,888\\
+DDPG & 10,223,616 & 7,864,320\\
+CT-DDPG & 983,040 & 2,949,120\\
+\bottomrule
+\end{tabular}
+\end{center}
+One frozen selected policy is evaluated from each starting regime on
+4,096 fresh paths, with shared Brownian and Poisson random measures across
+methods. The comparison uses the latest low-initial-intensity fits only,
+not older checkpoints or extra-budget continuations. Budgets are matched
+in environment transitions, not wall time, optimizer updates or numbers
+of development checks. There is one training seed per variant; 90\%
+Monte Carlo intervals condition on the selected fitted networks and do
+not measure variation across training seeds. In particular, an early
+selected CT-DDPG checkpoint and later deterioration are evidence about
+this fit, not proof that CT-DDPG cannot solve the problem or that any
+method has converged.
+
+
+% Source: all_results.tex
+\paragraph{Returns under the common training budget.}
+Table~\ref{app:all-values} reports the selected low-initial-intensity fits
+using the common evaluation protocol. Under the common environment-interaction budget, Hawkes-PPO achieves
+the highest evaluated objective among the RL methods from both initial
+regimes, and it approaches the oracle well. The weaker performance of the alternative methods may partly
+reflect optimization difficulties under the available training budget.
+In particular, CT-DDPG selects relatively early checkpoints and
+subsequently deteriorates, suggesting instability in the present
+implementation. However, these results do not establish nonconvergence
+of the alternative algorithms or an inherent superiority of PPO.
+The comparison concerns the selected fitted policies; the reported
+confidence intervals quantify evaluation uncertainty, rather than
+variability across training seeds.
+\begin{table}[!htbp]
+\centering\small
+\caption{Objective values and $90\%$ Monte Carlo confidence intervals.
+Each reported entry uses 4096 paths; a dash indicates an incompatible
+initial regime for a fixed-regime benchmark. Higher is better.}
+\label{app:all-values}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Method & AI start & Human start\\\midrule
+Oracle (HJB/DGM) & -93.262 [-93.508, -93.015] & -94.230 [-94.468, -93.991]\\
+Hawkes-PPO & -93.608 [-93.861, -93.354] & -94.676 [-94.915, -94.437]\\
+PPO & -94.954 [-95.198, -94.710] & -97.219 [-97.407, -97.031]\\
+Hawkes-SAC & -95.750 [-96.033, -95.467] & -96.579 [-96.853, -96.305]\\
+SAC & -94.759 [-95.029, -94.489] & -96.079 [-96.347, -95.810]\\
+Hawkes-DDPG & -95.810 [-96.128, -95.492] & -96.816 [-97.128, -96.504]\\
+DDPG & -95.591 [-95.876, -95.306] & -96.783 [-97.065, -96.502]\\
+Hawkes-CT-DDPG & -98.776 [-99.155, -98.397] & -101.670 [-101.902, -101.438]\\
+CT-DDPG & -98.984 [-99.357, -98.611] & -101.811 [-102.106, -101.516]\\
+Pure AI & -98.127 [-98.537, -97.718] & ---\\
+Pure Human (HJB/DGM) & --- & -96.027 [-96.191, -95.864]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{algorithm}[!htbp]
+\caption{Hawkes-PPO with balanced starts and regime-specific networks}
+\label{alg:hawkes-ppo}
+\small
+\algrenewcommand{\algorithmicrequire}{\textbf{Input:}}
+\algrenewcommand{\algorithmicensure}{\textbf{Output:}}
+\begin{algorithmic}[1]
+\Require Simulator and public observation map; $M=1024$ environments, $L=32$ steps,
+$K=480$ rollouts, $K_{\rm ep}=4$ epochs, minibatch size $B=4096$.
+\Require Policy/value architectures, loss coefficients and learning-rate schedules in Table~\ref{tab:ppo}.
+\Ensure Selected parameters $\theta^\star=(\theta_0^\star,\theta_1^\star)$ for deterministic deployment.
+\State Initialize $(\theta_0,\theta_1)$ and $(\phi_0,\phi_1)$ independently; set switching mean biases to $\operatorname{atanh}(-0.95)$.
+\State Assign $M/2$ environments to each initial regime; reset $X=R=Z=N^S=N^A=0$.
+\State $J^\star\gets-\infty$; $\theta^\star\gets\theta$.
+\For{$n=1,\ldots,K$}
+  \State $(\theta_{\rm old},\phi_{\rm old})\gets(\theta,\phi)$; initialize an empty rollout buffer $\mathcal D$.
+  \For{$k=0,\ldots,L-1$ \textbf{in all $M$ environments in parallel}}
+    \State Observe $o_k=(t_k,X_k,I_k,Z_k,N_k^S,N_k^A,\mathbf1_{\{I_k=1\}}\widehat a^{\rm raw})$.
+    \State Sample $z_k$ from the Gaussian actor $\theta_{{\rm old},I_k}$; set $u_k=\mathcal T(z_k)$.
+    \State Hold $u_k$ for one decision interval; advance five simulator microsteps.
+    \State Observe $(r_k,o_{k+1},d_k)$; set $\widetilde r_k=r_k/50$.
+    \State Store transition, $z_k$, old log probability and old value predictions in $\mathcal D$.
+    \State Reset terminated environments to their assigned initial regimes.
+  \EndFor
+  \State Compute $\delta_k$, $A_k$ and $R_k$ by terminal-masked GAE with $\gamma=1$, $\lambda_{\rm GAE}=0.95$.
+  \State Standardize $A_k$ over $\mathcal D$ to obtain $\widehat A_k$; freeze $R_k$ and old predictions.
+  \State Set $\eta_\pi,\eta_V$ using the transition-count schedule at $nML$.
+  \For{$j=1,\ldots,K_{\rm ep}$}
+    \For{each shuffled minibatch $\mathcal B\subset\mathcal D$ of size $B$}
+      \State Route each sample through its current-regime actor and value network.
+      \State $\theta\gets\operatorname{AdamStep}(\theta,\nabla_\theta L_{\rm actor}(\mathcal B),\eta_\pi;\,\text{norm cap }1)$.
+      \State $\phi\gets\operatorname{AdamStep}(\phi,\nabla_\phi L_{\rm value}(\mathcal B),\eta_V;\,\text{norm cap }5)$.
+    \EndFor
+  \EndFor
+  \If{$nML$ is a multiple of $786432$}
+    \State Evaluate $u=\mathcal T(\mu_{\theta_I}(o))$ on 1024 development paths per initial regime.
+    \State $\widehat J\gets\tfrac12(\widehat J_{\rm AI}+\widehat J_{\rm Human})$.
+    \If{$\widehat J>J^\star$}
+      \State $(J^\star,\theta^\star)\gets(\widehat J,\operatorname{copy}(\theta))$.
+    \EndIf
+  \EndIf
+\EndFor
+\State \Return $\theta^\star$; report separate-start outcomes on 4096 fresh common-noise paths per start.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Comparative statics, supervision mechanisms,
+and numerical sensitivity}
+\label{app:supervision-statics}
+
+This subsection provides the design and supporting evidence for
+Section~\ref{sec:supervision-statics}. The experiment studies how
+the selected supervision policies respond to modeled incident
+dynamics and costs. It does not introduce a modification to PPO
+or establish globally optimal comparative statics.
+
+\paragraph{Configuration design.}
+Let $A^0$ denote the baseline excitation matrix, $k_0$ the baseline
+Human fixed operating-cost coefficient, and $K$ the baseline
+per-switch fee. We vary one factor at a time:
+\[
+\begin{array}{lll}
+\text{Excitation strength:}
+    & A=s_A A^0,
+    & s_A\in\{0.5,1,1.5\},\\
+\text{Decay timescale:}
+    & K_\tau(u)=K_0(u/\tau)/\tau,
+    & \tau\in\{0.5,1,2\},\\
+\text{Human fixed cost:}
+    & k_0\mapsto s_c k_0,
+    & s_c\in\{0.75,1,1.25\},\\
+\text{Per-switch fee:}
+    & K\mapsto s_K K,
+    & s_K\in\{0.5,1,2\}.
+\end{array}
+\]
+The Human action and effort costs remain unchanged when $k_0$
+varies. The quadratic switching-rate penalty remains unchanged
+when the per-switch fee varies. The baseline fee is $K=0.2$,
+so the three per-switch charges are $0.1$, $0.2$, and $0.4$;
+the intensity-penalty coefficient stays at $0.15$. The baseline is shared across
+the four comparisons, giving nine distinct one-factor
+configurations. Crossing
+\[
+s_A\in\{0.5,1.5\},
+\qquad
+s_c\in\{0.75,1.25\}
+\]
+adds four configurations, for thirteen in total.
+All unlisted physical and cost parameters retain their
+baseline values.
+
+The intensity specification is
+\[
+\lambda_t^j=\mu_j+(1-\bar e_t)H_t^j,
+\qquad
+\mu=(0.35,0.25),
+\]
+where $\bar e_t$ is the effective mitigation effort defined in
+the main model. In particular, effort does not suppress
+the baseline intensity.
+
+\paragraph{Timescale normalization and observable filters.}
+The timescale transformation preserves integrated excitation:
+\[
+\int_0^\infty K_\tau(u)\,du
+=
+\int_0^\infty K_0(u)\,du.
+\]
+For the fitted exponential representation used in simulation,
+\[
+\widehat K_0(u)=\sum_{\ell=1}^{20}w_\ell e^{-\beta_\ell u},
+\qquad
+\widehat K_\tau(u)
+=
+\sum_{\ell=1}^{20}
+\frac{w_\ell}{\tau}
+e^{-(\beta_\ell/\tau)u}.
+\]
+Consequently, the physical kernel bank uses rates
+$\beta_\ell/\tau$ and weights $w_\ell/\tau$.
+
+The policy's public observation filters are not rescaled.
+They retain $\beta_\ell=\ell/4$ in every configuration, with
+twenty filters for each incident channel.
+Thus, the policy always receives the same forty
+incident-history features within its forty-six-dimensional
+observation. The current raw recommendation is observed only
+during AI operation; the recommendation error and nominal action
+are not supplied separately.
+Normalization preserves infinite-horizon kernel mass, rather
+than the excitation realized before the finite horizon $T=8$.
+
+\paragraph{Training and deployment.}
+The twelve changed configurations are trained from fresh initialization
+with seed $1$; the original Hawkes-PPO baseline checkpoint is reused.
+The regime-specific actor and value architectures and all PPO settings
+follow Appendix~\ref{app:hawkes-ppo}. Each fit uses $1,024$ parallel
+environments, initially balanced between AI and Human starts, with
+$32$ decisions per rollout, four PPO epochs, and minibatches of $4,096$.
+The discount factor is one, the GAE parameter is $0.95$, rewards are
+scaled by $1/50$, and the likelihood ratio is clipped to $[0.8,1.2]$.
+The latent-Gaussian entropy coefficient is $0.003$.
+Deployment uses transformed Gaussian means; incidents and regime
+switches remain stochastic.
+
+The simulation and decision intervals are $0.01$ and $0.05$, with
+ten candidate slots per channel per microstep, exactly as in the
+original comparison. Proposal-bound, capacity, and finite-value
+checks pass. Every new fit completes $15,728,640$ transitions
+($480$ rollouts). Actor and value learning rates start at
+$3\times10^{-4}$ and $5\times10^{-4}$, remain constant through
+$3,932,160$ transitions, and decay according to the original schedule
+to one tenth by $11,796,480$ transitions. Independent fits run in
+parallel without changing these per-fit settings or budgets.
+
+\paragraph{Development checks and selection.}
+Every $786,432$ transitions, evaluation uses $1,024$ development
+paths per initial regime with seed $761000001$. Selection maximizes
+the equally weighted AI/Human development objective, independently
+of final evaluation. The timescale-$0.5$ and high-excitation/high-cost
+fits select checkpoints at $14,942,208$ transitions; the other ten
+new fits select their final checkpoints. The reused baseline was
+selected at $15,728,640$. Six of twelve new fits pass the recorded
+final objective-plateau diagnostic. All fits complete the fixed
+budget irrespective of this diagnostic; it is not an optimality
+certificate.
+
+\paragraph{Evaluation and uncertainty.}
+Each selected policy is evaluated on $4,096$ paths per initial
+regime in one batch, using seed $783000000$ and the original numerical
+grid. Common random streams are used across configurations, and
+AI and Human starts are reported separately. The reused baseline
+reproduces all twenty-three original recorded per-path measurements
+exactly for both initial regimes.
+
+For ordinary path means, pointwise $90\%$ Monte Carlo intervals
+use
+\[
+\bar Y \pm z_{0.95}\frac{s_Y}{\sqrt n},
+\qquad z_{0.95}\simeq1.64485.
+\]
+Marginal burst probabilities use Wilson intervals.
+Endpoint contrasts use paired path differences, with paired
+influence functions for conditional-effort ratios.
+These intervals condition on the selected fitted policies.
+They exclude variability across training seeds,
+checkpoint-selection uncertainty, and discretization error,
+and are not adjusted for multiple comparisons.
+
+\paragraph{Reported measurements.}
+For path $p$, define Human duration and Human effort exposure as
+\[
+T_{H,p}=\int_0^T\mathbf1_{\{I_t=0\}}\,dt,
+\qquad
+E_{H,p}=\int_0^T\mathbf1_{\{I_t=0\}}e_t\,dt.
+\]
+Human time and conditional effort are estimated by
+\[
+\widehat h
+=
+\frac{1}{nT}\sum_{p=1}^n T_{H,p},
+\qquad
+\widehat e_H
+=
+\frac{\sum_{p=1}^n E_{H,p}}
+     {\sum_{p=1}^n T_{H,p}}.
+\]
+The table reports $100\widehat h$.
+Total Human effort exposure is
+$\sum_p E_{H,p}/(nT)=\widehat h\,\widehat e_H$,
+which differs from effort conditional on Human operation.
+The latter is a pooled ratio, not the average of
+path-specific conditional ratios.
+Its standard error uses the path influences
+\[
+\psi_p
+=
+\frac{E_{H,p}-\widehat e_H T_{H,p}}
+     {n^{-1}\sum_{q=1}^nT_{H,q}},
+\qquad
+\widehat{\mathrm{se}}(\widehat e_H)
+=
+\frac{s_\psi}{\sqrt n}.
+\]
+
+Incidents are $N_T^S+N_T^A$; realized switches count accepted
+regime changes. A burst occurs when at least three combined
+incidents fall within any closed sliding window of one time
+unit. Terminal quality is $X_T$, not $g(X_T)$.
+Path volatility is $\sqrt{[X]_T/T}$ averaged across paths,
+rather than the square root of mean quadratic variation.
+
+\paragraph{Physical outcomes and the objective.}
+At baseline costs, raising excitation from $0.5$ to $1.5$
+reduces mean incidents from $5.595$ to $5.127$ for AI starts
+and from $5.581$ to $4.918$ for Human starts, while increasing
+terminal quality from $1.168$ to $1.881$ and from $1.189$
+to $2.023$, respectively. These outcomes combine a changed
+incident environment with the response of a separately fitted policy.
+
+Increasing the decay timescale from $0.5$ to $2$ reduces
+Human time by $39.83$ and $67.05$ percentage points for AI
+and Human starts. Incidents increase by $0.357$ and $0.666$,
+and terminal quality decreases by $0.652$ and $0.932$.
+Nevertheless, the objectives improve by $3.118$ and $3.300$.
+Combined operating and switching-cost savings of approximately
+$8.79$ and $12.50$ outweigh lower project benefits and
+larger quadratic-variation penalties. For Human starts, operating
+cost savings offset an increase in switching costs as well.
+
+Raising Human fixed cost from $0.75$ to $1.25$ at baseline
+excitation increases incidents from $5.054$ to $6.202$
+for AI starts and from $4.926$ to $6.130$ for Human starts.
+Burst probabilities increase from $36.7\%$ to $57.4\%$
+and from $33.5\%$ to $56.5\%$, respectively.
+Conditional effort rises, but reduced Human duration causes
+total Human effort exposure to fall.
+Increasing the per-switch fee multiplier from $0.5$ to $2$
+reduces mean switches from $1.344$ to $0.907$ for AI starts and
+from $1.924$ to $0.659$ for Human starts. Incident counts and
+burst probabilities increase for AI starts and decrease for
+Human starts, while terminal quality increases for both.
+These are endpoint descriptions of the fitted policies.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_physical_responses.pdf}
+    \caption{
+    Incident counts, burst probability, and terminal project quality
+    under one-factor changes and separately trained supervision
+    policies. Blue circles denote AI starts and orange squares
+    Human starts. Error bars are pointwise $90\%$ conditional
+    Monte Carlo intervals from $4,096$ paths per initial regime.
+    Excitation effects include the policy response; timescale
+    normalization preserves infinite-horizon excitation mass.
+    }
+    \label{fig:cs-physical}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_economic_responses.pdf}
+    \caption{
+    Objective and mean path volatility across one-factor
+    configurations. Path volatility is
+    $\E[\sqrt{[X]_T/T}]$, not mean quadratic variation.
+    Error bars show pointwise $90\%$ Monte Carlo intervals
+    conditional on one fitted policy per configuration.
+    Changed cost coefficients imply different objective valuations;
+    their levels do not rank policies under a common objective.
+    }
+    \label{fig:cs-economic}
+\end{figure}
+
+\paragraph{Reward and cost decomposition.}
+We separate running and terminal project benefits, Human and AI
+operating costs, switching-rate and realized-switch costs,
+and the continuous and jump components of the
+quadratic-variation penalty.
+Their signed sum reconstructs the reported objective.
+This decomposition distinguishes improvements obtained through
+cost savings from improvements in physical project outcomes.
+In particular, an improved objective need not coincide with
+fewer incidents or greater terminal quality.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_reward_decomposition.pdf}
+    \caption{
+    Mean signed objective contributions across all thirteen
+    configurations. Benefits are positive; costs and
+    quadratic-variation penalties are negative.
+    Black dots show the reconstructed objective.
+    Human operating costs include fixed, action, and effort terms;
+    switching includes the per-switch fee and quadratic
+    switching-rate penalty.
+    Panels distinguish initial regimes.
+    The decomposition is descriptive and uses $4,096$ paths
+    conditional on each selected policy.
+    }
+    \label{fig:cs-decomposition}
+\end{figure}
+
+\paragraph{Supervision around incidents and takeovers.}
+We align baseline trajectories around incidents, candidate
+cluster onsets, and actual AI-to-Human takeovers.
+An incident may belong to either channel.
+A candidate cluster onset is an incident followed by at least
+two further incidents within one time unit; this is a
+retrospective event definition, not a unique partition into
+maximal clusters.
+
+We retain complete windows on $[-1,1]$ within the recorded
+trajectory. Within each path, the earliest eligible anchor is
+retained and subsequent anchors must be at least two time
+units apart.
+Recorded left-constant microstep values are sampled on a
+$0.05$-unit lag grid.
+Retained windows are first averaged within each path;
+eligible paths then receive equal weight.
+Conditional effort and the AI-only takeover rate use ratios
+of the corresponding path-averaged numerators and exposure
+denominators, with path-level delta-method uncertainty.
+
+The curves show an increase in mitigation and takeover
+intensity after incidents, followed by increased Human
+occupancy. For AI starts, Human occupancy around ordinary
+incidents rises from approximately $32.1\%$ at lag $-0.1$
+to $63.9\%$ at lag $1$.
+Around selected cluster onsets, the corresponding values
+are approximately $27.7\%$ and $78.4\%$.
+These patterns are descriptive: conditioning on incidents,
+complete windows, and future cluster membership does not
+identify the causal effect of intervention.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_baseline_event_alignment.pdf}
+    \caption{
+    Baseline supervision and project state around incidents,
+    retrospectively identified cluster onsets, and takeovers.
+    Blue and orange curves distinguish AI and Human starts.
+    Shading represents pointwise $90\%$ path-based Monte Carlo
+    uncertainty conditional on the baseline policy.
+    Windows are averaged within paths before aggregation;
+    effort and takeover-rate curves use their appropriate
+    exposure denominators.
+    Event-aligned patterns are descriptive, not causal estimates.
+    }
+    \label{fig:cs-event-alignment}
+\end{figure}
+
+\paragraph{Risk during periods selected for supervision.}
+At baseline excitation, higher Human fixed cost is associated
+with less Human time and higher conditional effort.
+During Human operation, total unmitigated excitation can be
+reconstructed as
+\[
+H_t^S+H_t^A
+=
+\frac{\lambda_t^S+\lambda_t^A-0.6}{1-e_t}.
+\]
+This diagnostic excludes microsteps with $e_t\geq0.999$.
+At the high-cost setting, it excludes $23.02\%$ and $16.86\%$
+of Human microsteps for AI and Human starts, compared with
+$0.18\%$ and $0.12\%$ at baseline cost.
+Among included Human microsteps, the mean excitation across
+cost multipliers $0.75,1,1.25$ is $0.230,0.286,0.306$ for AI
+starts and $0.188,0.243,0.235$ for Human starts.
+The latter pattern is nonmonotonic, and both comparisons are
+sensitive to the effort-dependent exclusions. This panel describes
+selected Human periods and does not establish a causal or optimal
+intervention threshold.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_risk_selection.pdf}
+    \caption{
+    Human fixed cost, supervision, and risk selection at baseline
+    excitation. Higher cost is associated with lower Human time
+    and higher conditional effort. Mean inferred unmitigated
+    excitation is Human-time weighted and excludes $e_t\geq0.999$;
+    the exclusion is substantial at high cost and the Human-start
+    risk response is nonmonotonic. Microsteps are not treated as
+    independent observations. This descriptive panel does not
+    identify a causal or optimal intervention threshold.
+    }
+    \label{fig:cs-risk-selection}
+\end{figure}
+
+\paragraph{Joint changes in excitation and Human cost.}
+The four crossed configurations test whether the one-factor
+patterns persist when risk and oversight cost change together.
+At both crossed cost levels, increasing excitation from $0.5$
+to $1.5$ increases Human time and terminal quality and reduces
+incident counts and burst probability for both initial regimes.
+At both crossed excitation levels, increasing Human cost from
+$0.75$ to $1.25$ reduces Human time and increases incidents and
+burst probability. These Human-time and incident directions
+therefore persist in the crossed checks.
+
+Effort, switching, and terminal quality have exceptions.
+Higher Human cost reduces conditional effort at low excitation
+but increases it at high excitation, for both starts.
+The AI-start effort response to stronger excitation is unresolved
+at low Human cost, with difference $-0.008$ and paired $90\%$
+interval $[-0.020,0.003]$, but becomes positive at high Human
+cost, unlike the negative response at baseline cost.
+At high excitation, higher Human cost increases terminal quality
+by $0.133$ for AI starts and $0.147$ for Human starts, despite
+higher incident burden; at low excitation, quality decreases.
+Thus, a universal quality loss from more expensive supervision
+is not supported.
+
+Endpoint comparisons also do not establish monotonicity.
+With expensive supervision, AI-start incident counts across
+excitation multipliers $0.5,1,1.5$ are $5.606,6.202,5.261$.
+At high excitation, Human-start quality across cost multipliers
+$0.75,1,1.25$ is $1.833,2.023,1.980$.
+Switching responses likewise depend on the starting regime
+and cost-risk combination.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_robustness_controls.pdf}
+    \caption{
+    Supervision responses under crossed risk and cost settings.
+    Left: excitation $1.5$ minus $0.5$ at each Human-cost multiplier.
+    Right: Human cost $1.25$ minus $0.75$ at each excitation multiplier.
+    Middle points use the one-factor study; outer points use
+    the crossed configurations.
+    Error bars are paired $90\%$ conditional Monte Carlo intervals,
+    with paired influence functions for effort ratios.
+    Connecting lines do not establish monotonicity between settings.
+    }
+    \label{fig:cs-robustness-controls}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]
+    {figures/.pdf/appendix_robustness_outcomes.pdf}
+    \caption{
+    Incident, burst, and quality contrasts under crossed risk
+    and cost settings, defined as in
+    Figure~\ref{fig:cs-robustness-controls}.
+    Intervals use paired common-random-number evaluations
+    conditional on the selected policies.
+    The Human-time and incident directions persist across the
+    crossed endpoints, while the quality response to Human cost
+    reverses between low and high excitation.
+    }
+    \label{fig:cs-robustness-outcomes}
+\end{figure}
+
+\paragraph{Optimization qualification.}
+The tables describe fixed-budget, single-seed fitted policies;
+narrow evaluation intervals do not establish solver convergence.
+In a post hoc check using the saved baseline trajectories, we
+revalue the original policy under each changed per-switch fee.
+Both changed-fee fits have lower objectives than retaining that
+policy at the same fee, for both initial regimes. The equally
+weighted AI/Human objective gaps are $0.216$ for fee multiplier
+$0.5$ and $0.778$ for multiplier $2$ in favor of the retained
+baseline. The fee affects reward only, so this comparison changes
+neither the baseline policy's decisions nor its physical paths.
+We therefore treat the switch-fee responses as potentially sensitive
+to optimization error, rather than globally optimal comparative statics.
+
+\paragraph{Additional training in the original comparison.}
+Separately from the comparative-statics study, both original
+PPO variants were continued from $15,728,640$ to $19,660,800$
+transitions, preserving the original simulator grid,
+optimizer states, simulator states, and random streams.
+Both selected checkpoints at $18,874,368$ transitions.
+Hawkes-PPO's paired objective gains were
+$0.081$ with $90\%$ interval $[0.041,0.121]$ for AI starts
+and $0.188$ with interval $[0.133,0.243]$ for Human starts.
+However, neither continuation passed the combined objective
+and behavioral stabilization diagnostic.
+The original all-method comparison therefore remains explicitly
+a matched-budget comparison; the extension is reported as
+separate sensitivity evidence.
+
+\begingroup
+\newcommand{\csCI}[3]{\shortstack[c]{#1\\{\fontsize{7}{8}\selectfont [#2,#3]}}}
+\begin{table}[p]
+\centering
+\caption{Supervision and project outcomes under the original numerical protocol. Means appear above conditional 90\% evaluation-path Monte Carlo intervals.}
+\label{tab:comparative-intervals}
+\fontsize{8}{9}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.02}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Configuration & \shortstack{Human\\time (\%)} & \shortstack{Conditional\\effort} & \shortstack{Switches\\/ path} & \shortstack{Incidents\\/ path} & \shortstack{Burst\\prob. (\%)} & \shortstack{Terminal\\quality} & Objective \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel A: AI initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \csCI{46.436}{45.694}{47.179} & \csCI{0.896}{0.893}{0.898} & \csCI{1.457}{1.430}{1.484} & \csCI{5.396}{5.335}{5.458} & \csCI{45.874}{44.597}{47.157} & \csCI{1.811}{1.787}{1.835} & \csCI{-93.608}{-93.861}{-93.354} \\
+\addlinespace[2pt]
+Excitation 0.5 & \csCI{0.946}{0.857}{1.034} & \csCI{0.893}{0.882}{0.904} & \csCI{0.271}{0.251}{0.291} & \csCI{5.595}{5.523}{5.666} & \csCI{45.923}{44.645}{47.206} & \csCI{1.168}{1.143}{1.193} & \csCI{-85.962}{-86.204}{-85.720} \\
+Excitation 1.5 & \csCI{73.607}{73.045}{74.168} & \csCI{0.842}{0.838}{0.846} & \csCI{1.222}{1.204}{1.241} & \csCI{5.127}{5.068}{5.187} & \csCI{38.647}{37.404}{39.906} & \csCI{1.881}{1.856}{1.905} & \csCI{-95.849}{-96.069}{-95.628} \\
+\addlinespace[2pt]
+Timescale 0.5 & \csCI{62.115}{61.371}{62.859} & \csCI{0.788}{0.784}{0.792} & \csCI{1.096}{1.080}{1.113} & \csCI{5.323}{5.261}{5.384} & \csCI{43.237}{41.969}{44.515} & \csCI{2.004}{1.979}{2.030} & \csCI{-94.869}{-95.111}{-94.627} \\
+Timescale 2 & \csCI{22.287}{21.621}{22.953} & \csCI{0.934}{0.932}{0.936} & \csCI{0.990}{0.962}{1.017} & \csCI{5.680}{5.612}{5.747} & \csCI{48.975}{47.691}{50.260} & \csCI{1.352}{1.328}{1.377} & \csCI{-91.751}{-92.026}{-91.476} \\
+\addlinespace[2pt]
+Human cost 0.75 & \csCI{75.998}{75.463}{76.533} & \csCI{0.731}{0.726}{0.735} & \csCI{1.151}{1.135}{1.166} & \csCI{5.054}{4.996}{5.113} & \csCI{36.670}{35.441}{37.917} & \csCI{1.817}{1.793}{1.841} & \csCI{-89.677}{-89.868}{-89.487} \\
+Human cost 1.25 & \csCI{13.716}{13.237}{14.196} & \csCI{0.973}{0.972}{0.974} & \csCI{1.013}{0.981}{1.045} & \csCI{6.202}{6.126}{6.277} & \csCI{57.446}{56.171}{58.712} & \csCI{1.297}{1.271}{1.323} & \csCI{-96.334}{-96.669}{-96.000} \\
+\addlinespace[2pt]
+Switch fee $\times0.5$ & \csCI{45.382}{44.635}{46.130} & \csCI{0.880}{0.877}{0.883} & \csCI{1.344}{1.319}{1.370} & \csCI{5.440}{5.378}{5.502} & \csCI{47.021}{45.741}{48.306} & \csCI{1.899}{1.874}{1.924} & \csCI{-93.720}{-93.978}{-93.462} \\
+Switch fee $\times2$ & \csCI{43.028}{42.200}{43.856} & \csCI{0.853}{0.849}{0.857} & \csCI{0.907}{0.890}{0.924} & \csCI{5.533}{5.469}{5.597} & \csCI{48.633}{47.350}{49.918} & \csCI{2.109}{2.081}{2.137} & \csCI{-94.360}{-94.627}{-94.092} \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & \csCI{2.384}{2.172}{2.595} & \csCI{0.792}{0.781}{0.802} & \csCI{0.231}{0.214}{0.248} & \csCI{5.580}{5.508}{5.651} & \csCI{45.801}{44.523}{47.084} & \csCI{1.156}{1.131}{1.181} & \csCI{-85.839}{-86.078}{-85.599} \\
+A 0.5; cost 1.25 & \csCI{0.450}{0.402}{0.499} & \csCI{0.753}{0.734}{0.772} & \csCI{0.230}{0.211}{0.249} & \csCI{5.606}{5.534}{5.678} & \csCI{45.996}{44.718}{47.279} & \csCI{1.148}{1.123}{1.173} & \csCI{-85.996}{-86.240}{-85.753} \\
+A 1.5; cost 0.75 & \csCI{86.481}{86.165}{86.797} & \csCI{0.783}{0.779}{0.788} & \csCI{1.236}{1.217}{1.255} & \csCI{4.985}{4.927}{5.044} & \csCI{35.498}{34.278}{36.737} & \csCI{1.773}{1.749}{1.797} & \csCI{-90.862}{-91.045}{-90.679} \\
+A 1.5; cost 1.25 & \csCI{64.031}{63.394}{64.668} & \csCI{0.914}{0.912}{0.916} & \csCI{1.679}{1.650}{1.709} & \csCI{5.261}{5.201}{5.321} & \csCI{42.578}{41.313}{43.853} & \csCI{1.906}{1.881}{1.930} & \csCI{-100.143}{-100.409}{-99.877} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Panel B: Human initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \csCI{58.424}{57.654}{59.194} & \csCI{0.809}{0.806}{0.812} & \csCI{2.013}{1.981}{2.044} & \csCI{5.283}{5.223}{5.343} & \csCI{43.384}{42.115}{44.661} & \csCI{1.879}{1.854}{1.903} & \csCI{-94.676}{-94.915}{-94.437} \\
+\addlinespace[2pt]
+Excitation 0.5 & \csCI{5.334}{5.190}{5.478} & \csCI{0.516}{0.507}{0.525} & \csCI{1.422}{1.397}{1.447} & \csCI{5.581}{5.509}{5.652} & \csCI{45.654}{44.377}{46.937} & \csCI{1.189}{1.164}{1.214} & \csCI{-87.328}{-87.570}{-87.085} \\
+Excitation 1.5 & \csCI{98.061}{97.855}{98.266} & \csCI{0.696}{0.691}{0.700} & \csCI{0.222}{0.204}{0.240} & \csCI{4.918}{4.861}{4.975} & \csCI{33.813}{32.609}{35.040} & \csCI{2.023}{1.999}{2.047} & \csCI{-96.849}{-97.017}{-96.682} \\
+\addlinespace[2pt]
+Timescale 0.5 & \csCI{98.061}{97.825}{98.297} & \csCI{0.644}{0.640}{0.649} & \csCI{0.153}{0.139}{0.167} & \csCI{4.927}{4.870}{4.985} & \csCI{33.911}{32.705}{35.138} & \csCI{2.310}{2.286}{2.335} & \csCI{-96.257}{-96.425}{-96.088} \\
+Timescale 2 & \csCI{31.015}{30.278}{31.751} & \csCI{0.849}{0.846}{0.852} & \csCI{1.938}{1.909}{1.968} & \csCI{5.593}{5.527}{5.659} & \csCI{47.363}{46.082}{48.648} & \csCI{1.379}{1.354}{1.403} & \csCI{-92.957}{-93.226}{-92.688} \\
+\addlinespace[2pt]
+Human cost 0.75 & \csCI{99.594}{99.510}{99.679} & \csCI{0.623}{0.619}{0.628} & \csCI{0.070}{0.060}{0.081} & \csCI{4.926}{4.868}{4.983} & \csCI{33.521}{32.318}{34.744} & \csCI{1.934}{1.911}{1.958} & \csCI{-89.746}{-89.910}{-89.581} \\
+Human cost 1.25 & \csCI{19.065}{18.554}{19.577} & \csCI{0.862}{0.858}{0.866} & \csCI{2.088}{2.053}{2.122} & \csCI{6.130}{6.056}{6.205} & \csCI{56.470}{55.192}{57.739} & \csCI{1.333}{1.307}{1.359} & \csCI{-97.731}{-98.061}{-97.401} \\
+\addlinespace[2pt]
+Switch fee $\times0.5$ & \csCI{58.076}{57.288}{58.865} & \csCI{0.793}{0.790}{0.796} & \csCI{1.924}{1.894}{1.954} & \csCI{5.310}{5.250}{5.370} & \csCI{44.043}{42.771}{45.322} & \csCI{1.965}{1.940}{1.989} & \csCI{-94.649}{-94.892}{-94.407} \\
+Switch fee $\times2$ & \csCI{82.461}{81.736}{83.186} & \csCI{0.693}{0.688}{0.697} & \csCI{0.659}{0.636}{0.683} & \csCI{5.087}{5.029}{5.145} & \csCI{38.330}{37.089}{39.587} & \csCI{2.513}{2.486}{2.540} & \csCI{-96.174}{-96.380}{-95.968} \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & \csCI{13.579}{13.168}{13.989} & \csCI{0.607}{0.601}{0.614} & \csCI{1.277}{1.258}{1.295} & \csCI{5.506}{5.437}{5.576} & \csCI{44.580}{43.307}{45.861} & \csCI{1.187}{1.162}{1.212} & \csCI{-86.750}{-86.983}{-86.518} \\
+A 0.5; cost 1.25 & \csCI{4.214}{4.109}{4.319} & \csCI{0.417}{0.411}{0.424} & \csCI{1.409}{1.384}{1.433} & \csCI{5.597}{5.525}{5.669} & \csCI{45.850}{44.572}{47.133} & \csCI{1.154}{1.129}{1.179} & \csCI{-87.649}{-87.895}{-87.404} \\
+A 1.5; cost 0.75 & \csCI{99.572}{99.499}{99.644} & \csCI{0.708}{0.704}{0.713} & \csCI{0.133}{0.118}{0.147} & \csCI{4.896}{4.839}{4.953} & \csCI{33.521}{32.318}{34.744} & \csCI{1.833}{1.809}{1.856} & \csCI{-90.453}{-90.617}{-90.289} \\
+A 1.5; cost 1.25 & \csCI{74.429}{73.792}{75.066} & \csCI{0.826}{0.823}{0.829} & \csCI{2.014}{1.978}{2.050} & \csCI{5.160}{5.102}{5.218} & \csCI{40.234}{38.981}{41.501} & \csCI{1.980}{1.955}{2.004} & \csCI{-101.517}{-101.763}{-101.271} \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}\fontsize{7}{8}\selectfont
+\textit{Notes:} One training seed per configuration; 4,096 held-out paths per initial regime, evaluated in one batch. Simulation/decision steps are 0.01/0.05; every training run completes 15,728,640 transitions, and the selected development checkpoint may occur earlier. The original baseline policy is reused. Intervals are conditional on fitted policies and do not measure training-seed variability. Effort is pooled Human effort divided by pooled Human time. A burst is at least three combined incidents in a closed one-unit window; the horizon is eight. Crossed rows vary excitation $A$ and Human fixed cost. Excitation, Human cost, and per-switch fee are baseline multipliers; timescale denotes $\tau$. Unlisted multipliers equal one. Cost changes alter the objective's valuation, so raw objective levels are not a universal ranking. An em dash denotes an undefined quantity.
+\end{minipage}
+\end{table}
+\endgroup
+
+\end{document}

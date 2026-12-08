@@ -1,0 +1,2 @@
+{"evaluation": "excitation_050", "start": "AI", "mean_objective": -85.96234893798828, "decomposition_max_error": 0.00014800200005993247, "validity": [{"status": "passed", "max_intensity": 1.1371933221817017, "dominating_rate": 32.0, "slots": 10}], "n": 4096}
+{"evaluation": "excitation_050", "start": "Human", "mean_objective": -87.32794189453125, "decomposition_max_error": 0.00015542807523161173, "validity": [{"status": "passed", "max_intensity": 1.1371933221817017, "dominating_rate": 32.0, "slots": 10}], "n": 4096}

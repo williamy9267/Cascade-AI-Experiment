@@ -1,0 +1,28 @@
+{
+  "comparison": "Four-method comparison under the common model. Points show means and bars show 90% Monte Carlo confidence intervals from 4,096 evaluation paths per reported row, conditional on each frozen fitted policy. AI and Human starts are reported separately; pure AI and pure Human appear only in their native regime. Path volatility is computed as sqrt([X]_T/T) on each path before averaging.",
+  "sample_path": "Selected Hawkes-PPO illustrative trajectory. Panels show project state, accrued net reward R_t plus g(X_t), risk intensities, realized quadratic variation, active regime, outgoing switching intensity, applied control, and Human mitigation. R_t is accrued running benefit minus operating costs, switching-intensity costs, switching costs, and the realized quadratic-variation penalty; the terminal path score equals the realized objective. Blue/orange shading indicates AI/Human mode, dashed lines mark regime switches, and dots mark state-risk event effects at simulation endpoints. In panel (g), Human mode implements a_t and AI mode implements hat a_t = clip(hat a_t^raw,0,1), where hat a_t^raw = a_star(t,X_t)+E_t. No smoothing is applied. This path was selected for illustration and does not estimate average behavior.",
+  "path_identity": {
+    "path_id": "814000000:3753",
+    "batch_seed": 814000000,
+    "batch_size": 4096,
+    "lane": 3753
+  },
+  "switch_times": [
+    1.46,
+    3.88,
+    4.94,
+    7.25
+  ],
+  "resolution_dpi": 550,
+  "source_sha256": {
+    "data/comparison.csv": "68379c4768be04a235e989f7dd88d93e3341b491b338f52580b091f859020457",
+    "data/sample_path/trace.csv": "376fb414b0cea092ab80135dfefb4358b7bee1bac157680f2066d02c51a0f1d2",
+    "data/sample_path/events.csv": "9da0fa83fe657bcfe953e4d8463319a63ce410f5d53dee759439571e4f1310aa",
+    "data/sample_path/switches.csv": "d2f0d0668dc02047fe7a81ccb25b0d5a004d235d456ff78b1bf59e546f7c49c6",
+    "data/sample_path/summary.json": "b26f2cd7d1918c7eb59ad017012c58eadf95a34f00962d3acfdcf1a0d1f78b99"
+  },
+  "figures": [
+    "figures/comparison.png",
+    "figures/sample_path.png"
+  ]
+}

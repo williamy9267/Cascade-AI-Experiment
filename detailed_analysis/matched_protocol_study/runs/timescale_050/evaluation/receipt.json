@@ -1,0 +1,80 @@
+{
+  "status": "complete",
+  "scenario": {
+    "id": "timescale_050",
+    "label": "Decay timescale \u03c4=0.5",
+    "excitation": 1.0,
+    "timescale": 0.5,
+    "human_cost": 1.0,
+    "switch_fee": 1.0
+  },
+  "paths_per_start": 4096,
+  "batch_size": 4096,
+  "common_evaluation_seed": 783000000,
+  "checkpoint_sha256": "548c4765635dd8cf87bf89630585073fbc08e3829683d6c035e53df8b03da812",
+  "simulation_dt": 0.01,
+  "decision_dt": 0.05,
+  "training_transitions": 15728640,
+  "proposal_slots": 10,
+  "burst": {
+    "window": 1.0,
+    "threshold": 3,
+    "channels": "state+action",
+    "denominator": "trajectories"
+  },
+  "starts": {
+    "AI": {
+      "mean_objective": -94.86912536621094,
+      "decomposition_max_error": 0.00020812451839447021,
+      "validity": [
+        {
+          "status": "passed",
+          "max_intensity": 3.6672511100769043,
+          "dominating_rate": 32.0,
+          "slots": 10
+        }
+      ],
+      "n": 4096
+    },
+    "Human": {
+      "mean_objective": -96.25689697265625,
+      "decomposition_max_error": 0.00017170645878650248,
+      "validity": [
+        {
+          "status": "passed",
+          "max_intensity": 2.7812538146972656,
+          "dominating_rate": 32.0,
+          "slots": 10
+        }
+      ],
+      "n": 4096
+    }
+  },
+  "actual_training_transitions": 15728640,
+  "best_checkpoint_transitions": 14942208,
+  "baseline_reused": false,
+  "evaluation_precision": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest"
+  },
+  "matched_evaluation_signature": "9cd53ca293dc50ce6b2c29084f313811954f29ba3a6cc0fc3d4c32ed84097ab1",
+  "matched_evaluation_identity": {
+    "training_signature": "6abfd40130015061f4fd26710a4aa257ac91b237e3e356bb8281d107a1703e4d",
+    "checkpoint_sha256": "548c4765635dd8cf87bf89630585073fbc08e3829683d6c035e53df8b03da812",
+    "paths": 4096,
+    "batch": 4096,
+    "seed": 783000000,
+    "dt": 0.01,
+    "decision_dt": 0.05,
+    "proposal_slots": 10,
+    "burst_window": 1.0,
+    "burst_threshold": 3,
+    "evaluation_precision": {
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": false,
+      "float32_matmul_precision": "highest"
+    },
+    "reporting_sha256": "b742e161d18787ce19c38aff55223ea5b48e448efbdd672f78703e432b08e63e"
+  }
+}

@@ -1,0 +1,2 @@
+{"evaluation": "switch_fee_200", "start": "AI", "mean_objective": -94.35951232910156, "decomposition_max_error": 0.000171661376953125, "validity": [{"status": "passed", "max_intensity": 2.0323421955108643, "dominating_rate": 32.0, "slots": 10}], "n": 4096}
+{"evaluation": "switch_fee_200", "start": "Human", "mean_objective": -96.17379760742188, "decomposition_max_error": 0.00019214488565921783, "validity": [{"status": "passed", "max_intensity": 2.0323421955108643, "dominating_rate": 32.0, "slots": 10}], "n": 4096}

@@ -1,0 +1,60 @@
+% Requires \usepackage{booktabs}. Point estimates; appendix_intervals_compact.tex contains 90% intervals.
+\begin{table*}[t]
+\centering
+\caption{Supervision and project outcomes across model configurations.}
+\label{tab:comparative-statics}
+\begingroup\fontsize{8}{10}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Configuration & \shortstack{Human\\time (\%)} & \shortstack{Effort\\(Human)} & Switches & Incidents & \shortstack{Burst\\(\%)} & \shortstack{Terminal\\quality} & Objective \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A. AI initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \textbf{46.4} & \textbf{0.896} & \textbf{1.46} & \textbf{5.40} & \textbf{45.9} & \textbf{1.81} & \textbf{-93.61} \\
+\addlinespace[2pt]
+Excitation 0.5 & 0.9 & 0.893 & 0.27 & 5.59 & 45.9 & 1.17 & -85.96 \\
+Excitation 1.5 & 73.6 & 0.842 & 1.22 & 5.13 & 38.6 & 1.88 & -95.85 \\
+\addlinespace[2pt]
+Timescale 0.5 & 62.1 & 0.788 & 1.10 & 5.32 & 43.2 & 2.00 & -94.87 \\
+Timescale 2 & 22.3 & 0.934 & 0.99 & 5.68 & 49.0 & 1.35 & -91.75 \\
+\addlinespace[2pt]
+Human cost 0.75 & 76.0 & 0.731 & 1.15 & 5.05 & 36.7 & 1.82 & -89.68 \\
+Human cost 1.25 & 13.7 & 0.973 & 1.01 & 6.20 & 57.4 & 1.30 & -96.33 \\
+\addlinespace[2pt]
+Switch fee 0.5 & 45.4 & 0.880 & 1.34 & 5.44 & 47.0 & 1.90 & -93.72 \\
+Switch fee 2 & 43.0 & 0.853 & 0.91 & 5.53 & 48.6 & 2.11 & -94.36 \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & 2.4 & 0.792 & 0.23 & 5.58 & 45.8 & 1.16 & -85.84 \\
+A 0.5; cost 1.25 & 0.5 & 0.753 & 0.23 & 5.61 & 46.0 & 1.15 & -86.00 \\
+A 1.5; cost 0.75 & 86.5 & 0.783 & 1.24 & 4.99 & 35.5 & 1.77 & -90.86 \\
+A 1.5; cost 1.25 & 64.0 & 0.914 & 1.68 & 5.26 & 42.6 & 1.91 & -100.14 \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B. Human initial regime}} \\
+\addlinespace[2pt]
+\textbf{Baseline} & \textbf{58.4} & \textbf{0.809} & \textbf{2.01} & \textbf{5.28} & \textbf{43.4} & \textbf{1.88} & \textbf{-94.68} \\
+\addlinespace[2pt]
+Excitation 0.5 & 5.3 & 0.516 & 1.42 & 5.58 & 45.7 & 1.19 & -87.33 \\
+Excitation 1.5 & 98.1 & 0.696 & 0.22 & 4.92 & 33.8 & 2.02 & -96.85 \\
+\addlinespace[2pt]
+Timescale 0.5 & 98.1 & 0.644 & 0.15 & 4.93 & 33.9 & 2.31 & -96.26 \\
+Timescale 2 & 31.0 & 0.849 & 1.94 & 5.59 & 47.4 & 1.38 & -92.96 \\
+\addlinespace[2pt]
+Human cost 0.75 & 99.6 & 0.623 & 0.07 & 4.93 & 33.5 & 1.93 & -89.75 \\
+Human cost 1.25 & 19.1 & 0.862 & 2.09 & 6.13 & 56.5 & 1.33 & -97.73 \\
+\addlinespace[2pt]
+Switch fee 0.5 & 58.1 & 0.793 & 1.92 & 5.31 & 44.0 & 1.96 & -94.65 \\
+Switch fee 2 & 82.5 & 0.693 & 0.66 & 5.09 & 38.3 & 2.51 & -96.17 \\
+\addlinespace[2pt]
+A 0.5; cost 0.75 & 13.6 & 0.607 & 1.28 & 5.51 & 44.6 & 1.19 & -86.75 \\
+A 0.5; cost 1.25 & 4.2 & 0.417 & 1.41 & 5.60 & 45.8 & 1.15 & -87.65 \\
+A 1.5; cost 0.75 & 99.6 & 0.708 & 0.13 & 4.90 & 33.5 & 1.83 & -90.45 \\
+A 1.5; cost 1.25 & 74.4 & 0.826 & 2.01 & 5.16 & 40.2 & 1.98 & -101.52 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\par\smallskip
+\begin{minipage}{0.98\textwidth}\footnotesize
+Notes: Simulation/decision steps 0.01/0.05; 15,728,640 completed training transitions per fit. The original baseline is reused; selected checkpoints can occur earlier. One fitted policy per configuration; 4,096 evaluation paths per initial regime. Entries are path means, except effort, which is total Human effort divided by total Human time. Burst denotes at least three combined state and action incidents in a sliding window of one time unit. The horizon is eight. Unlisted parameters retain baseline values; crossed rows vary excitation $A$ and Human fixed cost. Cost changes alter the objective's valuation; objective levels do not rank policies under a common objective. Conditional 90\% Monte Carlo intervals are reported in the appendix.
+\end{minipage}
+\end{table*}

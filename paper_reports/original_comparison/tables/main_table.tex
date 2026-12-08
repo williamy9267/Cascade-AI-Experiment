@@ -1,0 +1,21 @@
+% Requires \usepackage{booktabs}; other commands are standard LaTeX.
+\begin{table}[t]
+\centering
+\small
+\caption{Original focused comparison: policy returns, volatility and terminal project quality.}
+\label{tab:original-main}
+\begin{tabular}{llrrr}
+\toprule
+Method & Start & Objective & Path volatility & Terminal quality \\
+\midrule
+Oracle (HJB/DGM) & AI & \shortstack[r]{-93.262\\{\scriptsize [-93.508, -93.015]}} & \shortstack[r]{0.5927\\{\scriptsize [0.5921, 0.5932]}} & \shortstack[r]{1.833\\{\scriptsize [1.810, 1.856]}} \\
+Oracle (HJB/DGM) & Human & \shortstack[r]{-94.230\\{\scriptsize [-94.468, -93.991]}} & \shortstack[r]{0.5908\\{\scriptsize [0.5902, 0.5913]}} & \shortstack[r]{1.861\\{\scriptsize [1.839, 1.884]}} \\
+Hawkes-PPO & AI & \shortstack[r]{-93.608\\{\scriptsize [-93.861, -93.354]}} & \shortstack[r]{0.5995\\{\scriptsize [0.5988, 0.6002]}} & \shortstack[r]{1.811\\{\scriptsize [1.787, 1.835]}} \\
+Hawkes-PPO & Human & \shortstack[r]{-94.676\\{\scriptsize [-94.915, -94.437]}} & \shortstack[r]{0.5950\\{\scriptsize [0.5944, 0.5957]}} & \shortstack[r]{1.879\\{\scriptsize [1.854, 1.903]}} \\
+Pure AI & AI & \shortstack[r]{-98.127\\{\scriptsize [-98.537, -97.718]}} & \shortstack[r]{0.6550\\{\scriptsize [0.6536, 0.6564]}} & \shortstack[r]{0.974\\{\scriptsize [0.944, 1.003]}} \\
+Pure Human (DGM) & Human & \shortstack[r]{-96.027\\{\scriptsize [-96.191, -95.864]}} & \shortstack[r]{0.5774\\{\scriptsize [0.5770, 0.5779]}} & \shortstack[r]{1.942\\{\scriptsize [1.922, 1.962]}} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.98\linewidth}{\footnotesize Means and 90\% normal Monte Carlo confidence intervals use 4,096 held-out paths per compatible method/start, conditional on one selected fitted policy. Each RL variant has one training seed; intervals do not measure across-seed variation. Fixed AI/Human appear only in their compatible initial regime. DGM policies are approximate, not certified optima. Terminal quality is X\_T, not g(X\_T).}
+\end{table}

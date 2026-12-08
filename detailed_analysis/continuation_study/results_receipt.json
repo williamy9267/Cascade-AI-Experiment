@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "updated": "2026-09-24T03:59:09.020780+00:00",
+  "stabilized_configurations": 13,
+  "total_configurations": 13,
+  "artifacts": {
+    "metrics": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\metrics.csv",
+    "metrics_with_ci": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\metrics_with_ci.csv",
+    "parameter_response": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\parameter_response.png",
+    "parameter_response_outcomes": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\parameter_response_outcomes.png",
+    "decomposition_csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\decomposition.csv",
+    "decomposition": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\decomposition.png",
+    "event_aligned_csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\event_aligned.csv",
+    "event_aligned": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\event_aligned.png",
+    "robustness_csv": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\robustness.csv",
+    "robustness": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\robustness.png",
+    "interpretation": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\interpretation.md",
+    "metadata": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\report_metadata.json",
+    "extra_event_figures": [
+      "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\event_aligned_excitation.png",
+      "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\event_aligned_timescale.png",
+      "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\event_aligned_human_cost.png",
+      "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\continuation_study\\reports\\event_aligned_switch_fee.png"
+    ]
+  }
+}

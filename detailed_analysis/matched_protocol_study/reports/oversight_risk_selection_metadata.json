@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-09-24T10:07:04.197699+00:00",
+  "purpose": "Descriptive risk-state exposure associated with Human operation and accepted takeovers under three fixed Human-cost coefficients",
+  "formula": "H_S + H_A = (lambda_S + lambda_A - mu_S - mu_A)/(1 - e)",
+  "baseline_intensity_total": 0.6,
+  "baseline_intensity_effort_independent": true,
+  "effective_effort_cutoff": 0.999,
+  "inferred_H_negative_tolerance": -1e-06,
+  "Human_microstep_rule": "I < 0.5; exclude e >= cutoff only when inferring H",
+  "Human_weighting": "Pool all eligible Human microsteps across all paths; constant dt makes this exposure-time weighting, not equal weighting of paths or episodes",
+  "effort_weighting": "Mean effective effort across every Human microstep, including any excluded from H inference",
+  "all_period_weighting": "Pool eligible microsteps in both regimes across all paths",
+  "takeover_rule": "Accepted sparse event_kind == 2; event_time is effective microstep endpoint; inspect frozen coefficients at the preceding interval midpoint",
+  "takeover_weighting": "Each accepted takeover is one event-weighted observation; multiple takeover events on a path receive separate weight",
+  "takeover_exclusions": "Events outside trace, events whose microstep begins outside AI (possible with multiple within-step switches), and e >= cutoff; counts and excluded fractions are reported",
+  "numerical_precision": "Input traces are float32. Small negative inferred H near zero can arise from rounding; values are not clipped. n_inferred_H_below_negative_tolerance flags values below -0.000001",
+  "uncertainty": "No confidence intervals; microsteps and events on the same path are dependent",
+  "interpretation": "Associations are consistent with risk-state selection, but do not establish causality or an optimal takeover threshold; policy/time/state composition and incident history change together",
+  "sources": [
+    {
+      "scenario": "human_cost_075",
+      "initial_regime": "AI",
+      "trace": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\runs\\human_cost_075\\evaluation\\AI_trace.npz",
+      "checkpoint_sha256": "b96b90b85053d3d3fb95716824bbea6dd7b59fd8f40f178ee67f40d76cafdaf6",
+      "common_evaluation_seed": 783000000
+    },
+    {
+      "scenario": "human_cost_075",
+      "initial_regime": "Human",
+      "trace": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\runs\\human_cost_075\\evaluation\\Human_trace.npz",
+      "checkpoint_sha256": "b96b90b85053d3d3fb95716824bbea6dd7b59fd8f40f178ee67f40d76cafdaf6",
+      "common_evaluation_seed": 783000000
+    },
+    {
+      "scenario": "baseline",
+      "initial_regime": "AI",
+      "trace": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\runs\\baseline\\evaluation\\AI_trace.npz",
+      "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "common_evaluation_seed": 783000000
+    },
+    {
+      "scenario": "baseline",
+      "initial_regime": "Human",
+      "trace": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\runs\\baseline\\evaluation\\Human_trace.npz",
+      "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "common_evaluation_seed": 783000000
+    },
+    {
+      "scenario": "human_cost_125",
+      "initial_regime": "AI",
+      "trace": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\runs\\human_cost_125\\evaluation\\AI_trace.npz",
+      "checkpoint_sha256": "50cd8160fc00d364def228fc4b6655e2dd0882ec57b5c53356fb726a71c64c48",
+      "common_evaluation_seed": 783000000
+    },
+    {
+      "scenario": "human_cost_125",
+      "initial_regime": "Human",
+      "trace": "D:\\ChatGPT\\Cascade AI Experiment\\detailed_analysis\\matched_protocol_study\\runs\\human_cost_125\\evaluation\\Human_trace.npz",
+      "checkpoint_sha256": "50cd8160fc00d364def228fc4b6655e2dd0882ec57b5c53356fb726a71c64c48",
+      "common_evaluation_seed": 783000000
+    }
+  ]
+}

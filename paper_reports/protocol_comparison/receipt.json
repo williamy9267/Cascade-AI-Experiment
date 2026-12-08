@@ -1,0 +1,107 @@
+{
+  "status": "complete",
+  "paths_per_start": 4096,
+  "evaluation_seed": 867300000,
+  "training_performed": false,
+  "method": "ppo",
+  "filters": true,
+  "note": "Native baseline simulator; within-grid common random numbers, no paired inference across time grids. These are two different trained policies, not a controlled training-budget comparison.",
+  "runs": [
+    {
+      "key": "original_fine_AI",
+      "checkpoint": "checkpoints\\rl\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 2.4332284927368164,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 3.4167827000055695
+    },
+    {
+      "key": "original_fine_Human",
+      "checkpoint": "checkpoints\\rl\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 1.9214743375778198,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 3.5364188000094146
+    },
+    {
+      "key": "original_coarse_AI",
+      "checkpoint": "checkpoints\\rl\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 2.0175585746765137,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 1.5942050000012387
+    },
+    {
+      "key": "original_coarse_Human",
+      "checkpoint": "checkpoints\\rl\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 2.0175585746765137,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 1.594284199993126
+    },
+    {
+      "key": "comparative_fine_AI",
+      "checkpoint": "detailed_analysis\\continuation_study\\runs\\baseline\\stage2\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "5b8ea02e5d2c0b23228f24612546589dd74661ef2a9e653a2924c7c5b4920826",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 2.3732566833496094,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 3.0542100000020582
+    },
+    {
+      "key": "comparative_fine_Human",
+      "checkpoint": "detailed_analysis\\continuation_study\\runs\\baseline\\stage2\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "5b8ea02e5d2c0b23228f24612546589dd74661ef2a9e653a2924c7c5b4920826",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 2.0753021240234375,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 2.9812363000091864
+    },
+    {
+      "key": "comparative_coarse_AI",
+      "checkpoint": "detailed_analysis\\continuation_study\\runs\\baseline\\stage2\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "5b8ea02e5d2c0b23228f24612546589dd74661ef2a9e653a2924c7c5b4920826",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 2.155932903289795,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 1.603627199991024
+    },
+    {
+      "key": "comparative_coarse_Human",
+      "checkpoint": "detailed_analysis\\continuation_study\\runs\\baseline\\stage2\\ppo_on_seed1_best.pt",
+      "checkpoint_sha256": "5b8ea02e5d2c0b23228f24612546589dd74661ef2a9e653a2924c7c5b4920826",
+      "validity": {
+        "status": "passed",
+        "max_intensity": 1.9278472661972046,
+        "dominating_rate": 32.0,
+        "slots": 10
+      },
+      "seconds": 1.6536705000035
+    }
+  ]
+}

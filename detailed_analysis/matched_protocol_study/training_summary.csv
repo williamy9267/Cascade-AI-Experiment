@@ -1,0 +1,14 @@
+scenario,actual_transitions,best_checkpoint_transitions,reused_baseline,training_seconds,stop_reason,stabilized,best_development_objective
+baseline,15728640,15728640,True,793.256594000035,reused_original_fixed_budget,False,-94.00140681862831
+excitation_050,15728640,15728640,False,1140.1849937,maximum_transition_budget,True,-86.59732877463102
+excitation_150,15728640,15728640,False,1141.4612568000002,maximum_transition_budget,True,-96.13676435127854
+timescale_050,15728640,14942208,False,1190.1952073,maximum_transition_budget,False,-95.40828316286206
+timescale_200,15728640,15728640,False,1180.5760116,maximum_transition_budget,False,-92.10086300969124
+human_cost_075,15728640,15728640,False,1127.0617817999996,maximum_transition_budget,True,-89.54200105369091
+human_cost_125,15728640,15728640,False,1151.4453491000004,maximum_transition_budget,False,-96.68344227224588
+switch_fee_050,15728640,15728640,False,1131.0766371999998,maximum_transition_budget,False,-93.87822289764881
+switch_fee_200,15728640,15728640,False,1125.70912,maximum_transition_budget,False,-94.98681479692459
+cross_exc050_cost075,15728640,15728640,False,1115.7889765999998,maximum_transition_budget,False,-86.26170740276575
+cross_exc050_cost125,15728640,15728640,False,1008.1795149,maximum_transition_budget,True,-86.7487554140389
+cross_exc150_cost075,15728640,15728640,False,1112.9434518999997,maximum_transition_budget,True,-90.50695934519172
+cross_exc150_cost125,15728640,14942208,False,1102.9794595000003,maximum_transition_budget,True,-100.43864817544818

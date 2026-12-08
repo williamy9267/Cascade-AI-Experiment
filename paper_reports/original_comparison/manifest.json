@@ -1,0 +1,110 @@
+{
+  "status": "complete",
+  "source_cohort": "original frozen matched-budget study",
+  "rows": 20,
+  "focused_rows": 6,
+  "paths_per_row": 4096,
+  "training_seeds_per_RL_variant": 1,
+  "original_RL_completed_transitions": 15728640,
+  "simulation_dt": 0.01,
+  "decision_dt": 0.05,
+  "horizon": 8,
+  "interval": "Normal 90% path-level Monte Carlo interval, conditional on selected policy",
+  "terminal_quality": "X_T; distinct from g(X_T)",
+  "regime_fraction_roundoff_corrections": [
+    {
+      "key": "oracle_H",
+      "paths": 297,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "ppo_on_H",
+      "paths": 476,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "ppo_off_H",
+      "paths": 2846,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "sac_on_H",
+      "paths": 5,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "sac_off_H",
+      "paths": 77,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "ddpg_off_H",
+      "paths": 42,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "ct_on_H",
+      "paths": 3521,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "ct_off_H",
+      "paths": 2015,
+      "max_fraction_correction": 1.0967254638671875e-05
+    },
+    {
+      "key": "human_dgm",
+      "paths": 4096,
+      "max_fraction_correction": 1.0967254638671875e-05
+    }
+  ],
+  "caveats": [
+    "Finite-budget selected fits; no certified global or algorithmic convergence",
+    "DGM solutions approximate",
+    "Selected sample path illustrative",
+    "Original aggregate arrays do not identify per-regime incidents or burst timing"
+  ],
+  "original_sources_unchanged": true,
+  "source_sha256": {
+    "Cascade AI Experiment.ipynb": "d93ee4d75f70b2745860f66cd8ef1f69fa7bda148dd139d2c7e6a665557157ca",
+    "data/comparison.csv": "68379c4768be04a235e989f7dd88d93e3341b491b338f52580b091f859020457",
+    "data/evaluation/summary.json": "2cb071dbdf2986c3a668f33983f0eb0ba3ad7d126da2e7aba727bd72afdf7357",
+    "metadata/model.json": "ff99bfca2a3b080b1efda5fe9a1337fb408af66cb445b282c4c23c58d9bbb389",
+    "metadata/training_budgets.json": "4eabfe82bcb9acc0a45fbe2d77a82b29cab13a46cc618ef2265b22208e4619d4",
+    "metadata/rl_training_history.json": "bb544d7ba6fca0c291e812bcc249b01d607f4aa3b1a053f8309f20881dc9f5e4",
+    "metadata/evaluation_manifest.json": "1d153513929a0b87afdbd835180f3aa144d2bf656b1f69229fe6aed537e3b363",
+    "cascade_ai/plotting.py": "8cfb308e3e85dc94c4797d7e17434f2e6b171bfbab546c24eee0bab962a3990c",
+    "figures/comparison.png": "3e9c95df082de976055c6a376eb60ff55482045bf5c39e9df57fafd97305eaa0",
+    "figures/sample_path.png": "f468f3f47128dea70ef6034838605c2d42c73d76af52268bb5ebab71a742443f",
+    "data/evaluation/oracle_A.npz": "8dc8959c4959d0517c51b1a87e750efa5d2c68ec818b0c9fb8298316c8eadf1a",
+    "data/evaluation/oracle_H.npz": "938c02a4039d4b2b73e82fbc27a98aeb3287d27584156a669a9d3f3aab941ae7",
+    "data/evaluation/ppo_on_A.npz": "878a5cad969fe9e2985f0b8ec1e15f8a69042d736ff1f19062892e1a1e5f12d5",
+    "data/evaluation/ppo_on_H.npz": "58cade8f32708b08f2694b62ba6de9389562dca0962383331e5ecd7707018540",
+    "data/evaluation/ppo_off_A.npz": "816285c2d1e4ab50078b1c04968375bc55d29c9dce8e1a341b69d4c4ec5ef3ef",
+    "data/evaluation/ppo_off_H.npz": "52166501a3f42368554358bb15df51e6ead3d78984defd8e704b8697a179eaa7",
+    "data/evaluation/sac_on_A.npz": "833444e21db880c412c7b3fe6ec3eebdebae2d5e96ce96a1e29bfc4ec29f38e8",
+    "data/evaluation/sac_on_H.npz": "dfb590dabf4017772b83180ce57c444862821dfbd75d15fd7a062ff5095e3ba4",
+    "data/evaluation/sac_off_A.npz": "a66ce81e58ae30bc7db288a0f40441c7f89f410a1c64ca8789ef377dbc4bdff6",
+    "data/evaluation/sac_off_H.npz": "37cc17d2fe8f95554ebc58564d42767dd1c337b03383808d8a1b8ca3ee334dd8",
+    "data/evaluation/ddpg_on_A.npz": "ee8437f8be4d1ca34ca45defcbb23ef60dd54978399340a7565f881ce6de8ded",
+    "data/evaluation/ddpg_on_H.npz": "bf77a8adb85ef6fc7e83e33af45fa94d19133ae67151bb2b2605b98b7c104797",
+    "data/evaluation/ddpg_off_A.npz": "a0a499736808c14485c890f3098f53644af5e04e2821b12c84b9f07f79f220d2",
+    "data/evaluation/ddpg_off_H.npz": "9b0d2507f8838b579e2a8c33a5783027ae6d640001534583319920b054f1e1a1",
+    "data/evaluation/ct_on_A.npz": "96cf2d6aba1e43f6614e80bd0842a151edbe9719b1589f82f1b0edc2ed6ae504",
+    "data/evaluation/ct_on_H.npz": "679a518a27222de3a97332f3c80d94780b2e25dd94b2bc1c596ad42a34ac9b09",
+    "data/evaluation/ct_off_A.npz": "88052cbb63baef03b4bca175eaa508ea2f773a6556ecd4aa4992ba8cf5c02484",
+    "data/evaluation/ct_off_H.npz": "aabfc1396b0f0e877fe658e54eac4c015b5a61d84361082d25eb970912267de3",
+    "data/evaluation/autonomous_ai.npz": "0382d49fa5b5a86e13310d43b5ebbc6823574aff1a41db561a02b8bb10b0be28",
+    "data/evaluation/human_dgm.npz": "9a874a64dfd9f580024b26d6cb4f2dfd9f7aa22eaf4e4de81d5aef7742363d91",
+    "data/sample_path/trace.csv": "376fb414b0cea092ab80135dfefb4358b7bee1bac157680f2066d02c51a0f1d2",
+    "data/sample_path/events.csv": "9da0fa83fe657bcfe953e4d8463319a63ce410f5d53dee759439571e4f1310aa",
+    "data/sample_path/switches.csv": "d2f0d0668dc02047fe7a81ccb25b0d5a004d235d456ff78b1bf59e546f7c49c6",
+    "data/sample_path/summary.json": "b26f2cd7d1918c7eb59ad017012c58eadf95a34f00962d3acfdcf1a0d1f78b99"
+  },
+  "figure_captions": {
+    "comparison": "Original four-method comparison. Means and 90% normal Monte Carlo confidence intervals use 4,096 held-out paths per compatible method/start, conditional on one selected fitted policy. Each RL variant has one training seed; intervals do not measure across-seed variation. Fixed AI/Human appear only in their compatible initial regime. DGM policies are approximate, not certified optima. Terminal quality is X_T, not g(X_T). Volatility is computed as sqrt([X]_T/T) on each path before averaging.",
+    "sample_path": "Selected original Hawkes-PPO illustrative path (batch seed 814000000, batch size 4096, lane 3753). Eight panels show project state, accrued net reward plus g(X_t), incident intensities, realized quadratic variation, regime, switching intensity, applied action and Human mitigation. AI action is clip(a*(t,X)+E,0,1). Controls are unsmoothed; switches occur at 1.46, 3.88, 4.94 and 7.25. This intentionally selected path does not estimate average behavior.",
+    "regimes_incidents": "All 20 compatible method/start rows: Human time share and expected state/action incident counts. Symbols and intervals are computed from the same original held-out paths; AI share equals 100% minus Human share. Means and 90% normal Monte Carlo confidence intervals use 4,096 held-out paths per compatible method/start, conditional on one selected fitted policy. Each RL variant has one training seed; intervals do not measure across-seed variation. Fixed AI/Human appear only in their compatible initial regime. DGM policies are approximate, not certified optima. Terminal quality is X_T, not g(X_T)."
+  },
+  "audit_appendix": "extension/paired_improvements.csv and interpretation.md, if available; separate from main results"
+}

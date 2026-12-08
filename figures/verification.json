@@ -1,0 +1,36 @@
+{
+  "source_csv_byte_identity": {
+    "data\\comparison.csv": true,
+    "data\\sample_path\\trace.csv": true,
+    "data\\sample_path\\events.csv": true,
+    "data\\sample_path\\switches.csv": true,
+    "data\\sample_path\\spells.csv": true
+  },
+  "no_training_or_simulation": true,
+  "control_smoothing": false,
+  "applied_AI_control_label": "$\\widehat a_t$ (AI)",
+  "figures": {
+    "comparison.png": {
+      "pixels": [
+        3910,
+        1424
+      ],
+      "dpi": [
+        550.0115999999999,
+        550.0115999999999
+      ],
+      "sha256": "3e9c95df082de976055c6a376eb60ff55482045bf5c39e9df57fafd97305eaa0"
+    },
+    "sample_path.png": {
+      "pixels": [
+        3959,
+        2414
+      ],
+      "dpi": [
+        550.0115999999999,
+        550.0115999999999
+      ],
+      "sha256": "f468f3f47128dea70ef6034838605c2d42c73d76af52268bb5ebab71a742443f"
+    }
+  }
+}

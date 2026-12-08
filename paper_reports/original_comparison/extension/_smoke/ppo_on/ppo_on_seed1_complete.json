@@ -1,0 +1,97 @@
+{
+  "seed": 1,
+  "passed": true,
+  "actual_transitions": 15761408,
+  "additional_transitions": 32768,
+  "best_validation_mean": -94.00140681862831,
+  "best_checkpoint_transitions": 15728640,
+  "training_seconds": 807.8283324000222,
+  "continuation_training_seconds": 14.609456999998656,
+  "stop_reason": "maximum_transition_budget",
+  "stop_diagnostic": {
+    "eligible": false,
+    "stop": false,
+    "checks": 5,
+    "mean_range": 0.09452365711331367,
+    "AI_range": 0.06037021428346634,
+    "Human_range": 0.1470721811056137,
+    "objective_passed": true,
+    "window_passed": false,
+    "behavior_limits": {
+      "human_fraction": 0.02,
+      "human_effort": 0.02,
+      "switches": 0.1,
+      "incidents": 0.15,
+      "x": 0.03
+    },
+    "behavior_ranges": {},
+    "consecutive_passes": 0,
+    "required_consecutive_passes": 2
+  },
+  "episode_starts": {
+    "AI": 49664,
+    "Human": 49664
+  },
+  "completed_episodes": {
+    "AI": 49152,
+    "Human": 49152
+  },
+  "optimizer_updates": {
+    "actor": 15392,
+    "critic": 15392
+  },
+  "frozen_hashes": {
+    "environment": "a6b0226554dbdfa797be3cd94da0e604cb6dd8017d01b6acfcbf948600ddad59",
+    "networks": "36e849322603d2ff53ca26bcb5db822c9e9e3a7c36e83e546a1a9a32561f1713",
+    "nominal": "41ab63e89072fdc46354870db0e4403c8202568ae98bfd85ae6af908f9b150a4"
+  },
+  "source_sha256": "b493e2c72e590822317b38af4c8351bdfb6e02619071b8523f5a2fa54cc98441",
+  "continuation": {
+    "source_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+    "source_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+    "source_best_checkpoint": "D:\\ChatGPT\\Cascade AI Experiment\\checkpoints\\rl\\ppo_on_seed1_best.pt",
+    "source_best_sha256": "83feb7d7ded07cff20661d55a4f81666a3148c3b917928d3f2aeebb6a2ca99d9",
+    "source_transitions": 15728640,
+    "source_training_seconds": 793.2188754000235,
+    "cumulative_target": 15761408,
+    "scenario": null,
+    "continuation": "actor, critic, Adam, global RNG, simulator raw47 filters/state/statistics and environment RNG restored",
+    "exact_uninterrupted_resume": true,
+    "environment_reset": false,
+    "training_environment_seed": 760000001,
+    "reason": "Original tau=1 checkpoint contains all physical filter and simulator state; preserve fine grid and matched extra budget",
+    "restored_optimizer_learning_rates": {
+      "actor": 2.9999999999999997e-05,
+      "critic": 5e-05
+    },
+    "new_learning_rate_schedule": {
+      "actor_lr": 0.0003,
+      "critic_lr": 0.0005,
+      "decay_start": 3932160,
+      "decay_end": 11796480
+    },
+    "objective_selection": "maximum equal-weight AI/Human development mean; prior best retained",
+    "prior_lineage": null,
+    "interrupted_episodes_at_boundary": {
+      "AI": 0,
+      "Human": 0
+    },
+    "simulator_state_restored": true,
+    "restored_environment_steps": 15360,
+    "restored_filter_coordinates": 40,
+    "policy_filter_coordinates": 40,
+    "proposal_slots": 10,
+    "source_development_reproduction_max_abs_error": {
+      "AI": 0.0,
+      "Human": 0.0
+    }
+  },
+  "validity": {
+    "status": "passed",
+    "max_intensity": 2.788219928741455,
+    "dominating_rate": 32.0,
+    "slots": 10
+  },
+  "converged_by_prespecified_diagnostic": false,
+  "reserved_confirmation_or_final_accessed": false
+}

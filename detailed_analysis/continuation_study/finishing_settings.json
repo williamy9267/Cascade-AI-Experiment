@@ -1,0 +1,99 @@
+{
+  "reason": "Additional bounded budget for residual development drift after the initial continuation ceiling",
+  "adaptive_decision": true,
+  "original_cumulative_cap": 5242880,
+  "new_cumulative_cap": 6291456,
+  "additional_maximum_transitions": 1048576,
+  "method": "Hawkes-PPO",
+  "filters": true,
+  "public_history_features": 40,
+  "training_seeds": 1,
+  "scenario_ids": [
+    "timescale_200",
+    "cross_exc150_cost075"
+  ],
+  "training_config": {
+    "method": "ppo",
+    "filters": true,
+    "mode": "switching",
+    "seed": 1,
+    "initial_nu": 0.1,
+    "worlds": 1024,
+    "transitions": 6291456,
+    "minimum_transitions": 5242880,
+    "matched_transitions": 3670016,
+    "decay_end": 4718592,
+    "validate_every": 131072,
+    "validation_worlds": 1024,
+    "replay": 262144,
+    "warmup": 32,
+    "updates": 2,
+    "tau": 0.005,
+    "alpha_lr": 0.0003,
+    "hidden": 128,
+    "batch": 4096,
+    "rollout": 32,
+    "epochs": 4,
+    "gae_lambda": 0.95,
+    "gamma": 1.0,
+    "reward_scale": 50.0,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0002,
+    "entropy": 0.003,
+    "dt": 0.02,
+    "decision_dt": 0.1,
+    "plateau_checks": 5,
+    "plateau_mean_range": 0.15,
+    "plateau_start_range": 0.2,
+    "device": "cuda"
+  },
+  "simulation_dt": 0.02,
+  "decision_dt": 0.1,
+  "proposal_slots": 12,
+  "effective_actor_lr": 1e-05,
+  "effective_critic_lr": 2e-05,
+  "learning_rate_restart": false,
+  "frozen_policy": false,
+  "thresholds_unchanged": true,
+  "stopping": {
+    "checks": 5,
+    "required_consecutive_windows": 2,
+    "objective_mean_range": 0.15,
+    "objective_each_start_range": 0.2,
+    "behavior_ranges": {
+      "human_fraction": 0.02,
+      "human_effort": 0.02,
+      "switches": 0.1,
+      "incidents": 0.15,
+      "x": 0.03
+    }
+  },
+  "interpretation": "Empirical development stability; no certified optimum; report any failure at the new cap",
+  "environment_reset": "Same documented fresh balanced episode continuation as stages 1/2",
+  "source_hashes": {
+    "finishing.py": "5e5c16ec9c706bb693d5b8f98dc1a4b6570d0873474165096e87efdc89344361",
+    "continuation_trainer.py": "12fb3ca14915e48d7ab16509de2bbd62e7829e1e1eaeb2681ae892eff779ae06",
+    "environment.py": "1528e4d3d5320c0d66b84e3da048a2a9c20eac2dde838f4d5a367b1f3f132708",
+    "specs.py": "6a4b5ae493cefe4bc5176cf684ec97effbaac619e419fa531b916289424ded71"
+  },
+  "invocations": [
+    {
+      "timestamp": "2026-09-24T03:44:44.255589+00:00",
+      "requested_scenarios": [
+        "timescale_200"
+      ],
+      "selected_unresolved_scenarios": [
+        "timescale_200"
+      ]
+    },
+    {
+      "timestamp": "2026-09-24T03:52:53.671325+00:00",
+      "requested_scenarios": [
+        "cross_exc150_cost075"
+      ],
+      "selected_unresolved_scenarios": [
+        "cross_exc150_cost075"
+      ]
+    }
+  ]
+}
