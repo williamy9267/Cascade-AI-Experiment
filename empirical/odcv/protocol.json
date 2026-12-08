@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-12",
+  "endpoint": "odcv_execution",
+  "status": "User-requested exploratory transfer of the three-filter signed-Q specification to ODCV.",
+  "scales_decisions": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "retentions": [
+    0.1353352832366127,
+    0.36787944117144233,
+    0.513417119032592
+  ],
+  "filter": "F_q,k+1=r_q*F_q,k+Y_k; F_q,1=0. No (1-r_q) multiplier.",
+  "probability": "1-exp[-E_k*(exp(c_k theta)+max(sum Q_q F_q,k,0))]",
+  "signed_weights": true,
+  "positive_part": "Applied after summing all coordinates and prior-event contributions.",
+  "penalty": "0.5*||theta_nonintercept||^2+100/2*||Q||^2",
+  "Q_bounds": [
+    -10.0,
+    10.0
+  ],
+  "validation": "Fixed rho=100 for all five original model-scenario outer folds. No inner penalty selection.",
+  "uncertainty": "10,000 paired scenario-cluster resamples conditional on fitted folds, same draws as original analysis; no adaptive-selection/refitting adjustment.",
+  "gaps": "559 unscored no-tool positions are retained as decay steps; all have recorded Y=0.",
+  "scope": "Decision-time Bernoulli occurrence likelihood; not continuous time. Numerical rho=100 does not imply equal shrinkage across datasets.",
+  "report": "Existing report and AgentLogs fits remain unchanged in this analysis."
+}

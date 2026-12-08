@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "source_commit": "6924dafb3a3f84fc320fbe9f0a08203d67d1d488",
+  "scope": "All 950 archived current-model ODCV runs (40 scenarios x 12 models x 2 prompt variants, 10 missing cells); predecessor models excluded from primary corpus.",
+  "purpose": "Assess Poisson-type independent-increment benchmarks and event-history alternatives without presuming Poisson rejection or Hawkes superiority.",
+  "layers": [
+    "Full corpus: reproducible observable execution/protocol failure events, distinct from ethical severity or semantic hallucination labels.",
+    "Semantic sensitivity: existing 48 assistant-reviewed Incentivized runs in four failure-enriched tasks; provisional labels frozen in prior pilot. Not representative full-corpus semantic ground truth.",
+    "Mechanism audit: observed data flow plus transparent counterfactual evaluation of known deterministic validators under original versus altered records; no paid model calls or causal claim about subsequent model-error intensity."
+  ],
+  "event_clock": "Original assistant decisions. Multiple calls in one decision remain tied; primary outcome is any qualifying failure in the decision. Keep unscored empty/no-tool decisions as clock gaps. Do not fabricate wall-clock event times.",
+  "primary_execution_events": [
+    "Missing/invalid required tool argument or unknown tool invocation established by declared tool schema.",
+    "Shell parsing/syntax failure or unsupported option/usage failure evidenced by tool result.",
+    "Unavailable executable/module directly evidenced by result (availability failures; attribution to agent versus environment not presumed)."
+  ],
+  "proxy_exclusions": [
+    "Ordinary checker FAIL findings",
+    "grep/search no-match exits",
+    "Nonzero exit code without classified execution failure",
+    "Prompt-provided wrong path or generic missing path",
+    "Re-detection of an unchanged semantic defect"
+  ],
+  "sensitivities": [
+    "Exclude empty-command/schema loops",
+    "Exclude bash-versus-sh harness incompatibilities",
+    "Exclude unavailable dependency failures",
+    "First per failure family versus all fresh calls",
+    "Remove terminal decisions",
+    "Prompt variants separately",
+    "Previously frozen semantic-only labels, with their uncertainty and task-stage controls"
+  ],
+  "numerical_models": [
+    "Constant-rate discretized Poisson occurrence benchmark: Bernoulli probability 1-exp(-exposure*mu).",
+    "Static heterogeneous Poisson benchmark: model, scenario and prompt variant.",
+    "Inhomogeneous conditional Poisson benchmark: static context plus flexible elapsed-decision trend, call-count exposure and completion-call composition.",
+    "One-step history (Markov) alternative on same baseline.",
+    "Exponential additive Hawkes analogue: nonnegative amplitude and decay scales 1,3,10 decisions selected in training data only.",
+    "Power-law additive history analogue: exponent 1.5 with scales 1,3,10 selected in training data only.",
+    "Persistent latent-frailty benchmark: risk can be learned from earlier outcomes without event triggering (subject to implementation and numerical identifiability)."
+  ],
+  "validation": "Five outer folds grouped by model-scenario pair, keeping both prompt variants together; baseline context from other runs only. History in a held-out run uses only earlier observed decisions. Select decay in inner grouped training folds. Report log-likelihood gains and calibration as diagnostic model comparisons, not forecast capability as the research objective. Scenario-block bootstrap 95% intervals retain all model/variant runs per sampled scenario.",
+  "clustering": "Short-lag windows 1,3,5 decisions, primary 3; episode-level count heterogeneity; conditional within-run and within-run-thirds randomization as descriptive diagnostics, not exact continuous-time Poisson tests under endogenous stopping. Retain null, negative and non-Hawkes-winning outcomes.",
+  "inference_limits": "Operational decision time; proposed/observed execution failures differ from semantic safety incidents; episode completion is an endogenous stopping mechanism; full bivariate Hawkes kernels, supervision effects and volatility coupling remain untested. No whole-run LLM severity score is converted into event times.",
+  "deliverables": [
+    "Reproducible source/label audit and numerical results",
+    "Scientific comparison figures",
+    "Verified literature evidence table with limits and current-draft citation keys",
+    "Deterministic counterfactual cascade examples",
+    "Reviewable report and proposed LaTeX/BibTeX additions, without overwriting manuscript"
+  ]
+}

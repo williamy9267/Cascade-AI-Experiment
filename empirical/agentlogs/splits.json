@@ -1,0 +1,158 @@
+{
+  "azure/azure-sdk-for-java": {
+    "cutoff": "2026-02-25T21:41:29.136000",
+    "train_tasks": [
+      "01c28fe1-71d6-49c6-abf4-e6ac1a8026a6",
+      "0acd1c38-a4ed-45b9-9437-1587a84eac24",
+      "0b86318e-c93a-4c73-8cfe-8f6e7509a4ba",
+      "102d40c2-7404-49e3-aaa1-1e7bc091589a",
+      "12d32c43-5c19-4ee1-8b2d-902d91486d44",
+      "19a70af0-b1cf-406d-b04a-9eb4b24c1a0c",
+      "46290c9e-7167-426e-afb7-266ed26fa5a2",
+      "4cd14081-a1e7-4a64-8dba-b8563a347b42",
+      "4ee442d8-2438-41c0-b31d-b44f2f987e94",
+      "540cf952-ba28-4479-9cef-d396fc4fd30a",
+      "6ada9ed3-cbfb-47df-aa6b-3bc0b54dff18",
+      "770f9416-4c32-4ef0-aa09-cbd0fc033a46",
+      "7edb128f-a811-4ec4-8385-8931005af224",
+      "88a659c4-1a91-4c2f-96a3-6130a6075421",
+      "8da886fb-2148-4062-9a94-fc31b477bf5c",
+      "d7dbb4fd-1f32-4289-886d-a6340b004194",
+      "e21f5215-2db6-4d2b-a4fb-38e7aa6cadac",
+      "eb172725-1ba5-43a9-9f14-dddde14142ba",
+      "fd1caea7-6a94-4b04-bc66-0cb6e056bb1b"
+    ],
+    "test_tasks": [
+      "02c07a27-e90a-41af-8657-d0f93e61f75a",
+      "15ea4b43-38d4-4c0c-b9dc-1f750a21acdd",
+      "2db3a167-94d3-49f1-83cc-9f80ad410ec8",
+      "43f2b44f-b805-4081-8b58-37d1c6365951",
+      "5df1d5a2-16da-43a6-a0a4-3b359fd7c87d",
+      "6280c8f1-48b1-4a12-96de-b0e79f76cafc",
+      "66398a9d-506d-4015-b021-4bdf6e4c1b1b",
+      "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "7102f2b5-1b32-46d4-85e6-62d5e590e0c9",
+      "75f716c1-20ad-43a7-8bbc-a83d72cf58e6",
+      "83b96e58-7a10-4980-8979-b4e4e152f2b5",
+      "978a81ef-7f13-4ecf-98b6-73b3467cac02",
+      "dd51e7c8-d54d-416b-bd4c-724416fb0c5a",
+      "ec048697-261f-4811-b0b2-d3a13bf03577"
+    ],
+    "purged_tasks": []
+  },
+  "edumips64/edumips64": {
+    "cutoff": "2026-04-20T07:33:47.328000",
+    "train_tasks": [
+      "001b357a-05ac-44ec-bfd4-39386ca36a61",
+      "049d491b-9fdf-41b5-8f04-72d4b068440f",
+      "0cc85428-1e40-4496-a6f8-edbd90772336",
+      "1aa3bfb1-215c-4fee-8242-b1195930efff",
+      "24bb5d5f-a525-449d-acd1-89d8a375754f",
+      "2f277622-d1b8-4873-8cc2-7cee1b0c26e6",
+      "359bce8a-293f-4e16-a6d5-32b9dae56ef3",
+      "5f2a915c-9aaa-461c-8b03-547c95b1826c",
+      "694cd9f6-1dcc-4c03-bcdd-9b88782d31e5",
+      "6a662daf-a93a-4de0-a28c-bf6e81fbf73f",
+      "94b18344-8436-411a-9714-691fe1cac875",
+      "9f16eb67-3477-46eb-b65e-59529dc9fd71",
+      "ab82d7a4-2885-4aef-bf5d-7bdd9f7d3d9f",
+      "b7936f05-05d6-469b-8d83-4818323c672f",
+      "d1c0ee12-1b3f-4857-8f33-4662e4db789e",
+      "db202f5c-42e8-4259-8169-7456ca2e3441",
+      "e1cd2c29-d380-4805-b09a-e6aa1a674fa2",
+      "e2d16b03-d2d8-4f2b-abce-d6fc82167caa"
+    ],
+    "test_tasks": [
+      "060130d4-9a30-445a-b046-83ad0785e612",
+      "2696c0b4-3d00-4d7c-a363-981239330306",
+      "412383fe-a16a-4abe-8938-f0eec077e6de",
+      "5156d91d-5b7a-4324-97b9-3984043c7a9a",
+      "59919815-f1ec-40bc-9ac6-4db3c8a63330",
+      "78d1116b-5a65-416d-8081-73a4396e71f2",
+      "89e3f62a-c32a-4f35-b601-9d4f612b9a07",
+      "a012895d-e247-46b0-a643-891d58ad1fc8",
+      "a6bb342f-e5b9-4935-b345-42e310eeebaa",
+      "c05a5585-f503-40ff-a905-de6522d11fdc",
+      "e3fbc96e-f8bd-4dc4-8f99-6c2ab69ac746",
+      "ed7691f4-06af-425b-8608-aafb19eeb28e"
+    ],
+    "purged_tasks": []
+  },
+  "bndtools/bnd": {
+    "cutoff": "2026-03-15T20:01:50.639000",
+    "train_tasks": [
+      "00a79dd1-3828-4ce0-a128-3e03128c3c19",
+      "0a8813c4-d80e-4744-abb9-ec7bec82c6b4",
+      "2fcfb1b9-b651-4521-a786-88f4d078ef7e",
+      "36c49d03-d74a-42dc-b1d4-d33637b1a9fd",
+      "3e347d06-4fa5-4d44-bd2a-fbf43950c3a1",
+      "54e30b72-3bc9-4a09-a21c-c26fc9efd8b6",
+      "76e0a683-83f8-4c68-b8a2-1091bf5d838b",
+      "953b732e-c17e-4119-9c41-a7fca6c6b32e",
+      "aa72e95c-16f5-42e2-aed9-41f62059c02c",
+      "ad87b7b9-5c60-444f-b88d-545edd89e5db",
+      "b1272fce-ba0e-4336-a2ec-18af9264b9d0",
+      "bd1017da-eb01-446e-9c40-7b1dbe8a2e82"
+    ],
+    "test_tasks": [
+      "2a91cf4a-865e-4196-b83c-51f6a0c7b57f",
+      "53c1108b-2e00-40b9-a37a-da9e6f0f2d50",
+      "762471b9-4483-41a1-8eab-37331e501a25",
+      "7f7d11ac-4d74-4c7f-bdfc-8452eb88e789",
+      "83698482-e798-467a-8e30-4ef56829bcea",
+      "9b2c5471-f6cf-4b8c-aea5-2508327b1695",
+      "a5e39d36-5242-45d9-b17a-b0ea250ec6fd",
+      "a786f6f2-b654-465d-a5ce-35170f62c9a0",
+      "ce314b7c-a3af-4995-af83-9ad66bfa8c2b"
+    ],
+    "purged_tasks": []
+  },
+  "cgeo/cgeo": {
+    "cutoff": "2025-12-31T12:46:01.474000",
+    "train_tasks": [
+      "023974cd-e902-4e8e-908e-b200e61d3546",
+      "0a747297-9115-4469-87e6-babf2bb7324d",
+      "42e874f5-9ba5-4a65-ba47-50e6e4cbf70a",
+      "4c35c022-3c22-43e1-804f-0afc007e0b41",
+      "b893a192-3513-4b91-8cea-3b339bc45be0",
+      "d560c7fc-44ac-4a88-9327-c974718919c7",
+      "e4dfa008-34df-41a0-b36c-a66340481533",
+      "ee95c352-9c87-4b4e-91c8-2077393069bb",
+      "f9e8ae78-5963-4d5f-aba9-672fa8f66de9"
+    ],
+    "test_tasks": [
+      "33e6bbeb-7c80-45f8-a188-f248d05844f4",
+      "6fe65b68-d505-4c91-9d49-b255aea70a78",
+      "7704265c-a1d8-4cb9-ad8c-5dbec88026aa",
+      "a366080f-edd8-41cc-9828-fdfc2ce9c06d",
+      "d5e490ee-271b-4056-8ef2-f76084271f59",
+      "dedd4763-3870-4908-be4d-7cd4c0c3be21"
+    ],
+    "purged_tasks": []
+  },
+  "elastic/elasticsearch": {
+    "cutoff": "2026-06-13T19:06:31.601000",
+    "train_tasks": [
+      "09586e18-1439-440d-8020-d29df6af5d50",
+      "1b5dccea-e264-4a80-b8b1-51560e5505e3",
+      "224bd254-dd28-42fb-9737-db15794b532a",
+      "2ef188c3-01c0-49ff-8153-952700bce935",
+      "59bee0d0-4619-4575-a81f-3cc37c511e04",
+      "82eb8406-3fb7-497d-ba32-53bbd61fe95a",
+      "89f56d03-818b-4f68-910d-a8123999fc7d",
+      "ae13796a-543e-4d09-b95e-564c8ba22f83",
+      "cd5d2724-4983-4d00-9b69-361c62fd2f84",
+      "defae27f-3b72-4a08-9b79-46a56e3ad184"
+    ],
+    "test_tasks": [
+      "1bd2b4b7-0301-4102-89b1-7629ca6824b6",
+      "48daf979-813d-486c-911b-a27eb3c273bd",
+      "940c42a9-80d6-438c-b88b-14d34004844f",
+      "a74e34c6-1ba3-40f9-904b-1978cc82b349",
+      "a7522eda-6fc6-4964-8ad9-87c1c2e649d7",
+      "cf0cf642-ad78-4425-a10c-d4af0b2707f7",
+      "e54db639-afd7-46ca-994c-cc4984b19ea3"
+    ],
+    "purged_tasks": []
+  }
+}

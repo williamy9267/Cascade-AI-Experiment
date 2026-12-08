@@ -1,0 +1,184 @@
+[
+  {
+    "rho": 10.0,
+    "totals": {
+      "train": {
+        "poisson": {
+          "typed_loglik": -369.2341948160095,
+          "time_loglik_given_typed_history": -323.81902676157864,
+          "mark_loglik": -45.41516805443091
+        },
+        "full": {
+          "typed_loglik": -329.878245282848,
+          "time_loglik_given_typed_history": -289.4759548209165,
+          "mark_loglik": -40.402290461931514
+        }
+      },
+      "test": {
+        "poisson": {
+          "typed_loglik": -258.5729108882673,
+          "time_loglik_given_typed_history": -182.9950844334936,
+          "mark_loglik": -75.5778264547737
+        },
+        "full": {
+          "typed_loglik": -243.36708414729577,
+          "time_loglik_given_typed_history": -173.21029481427678,
+          "mark_loglik": -70.15678933301899
+        }
+      }
+    },
+    "comparisons": {
+      "joint": {
+        "gain": 15.205826740971508,
+        "pointwise_90": [
+          5.799197238881683,
+          25.374122316507464
+        ],
+        "pointwise_95": [
+          4.18667112581801,
+          27.856018616461416
+        ]
+      },
+      "timing": {
+        "gain": 9.784789619216802,
+        "pointwise_90": [
+          2.238516822614045,
+          17.82367097038431
+        ],
+        "pointwise_95": [
+          0.9771912853096112,
+          19.566186634770904
+        ]
+      }
+    },
+    "by_repository": {
+      "azure/azure-sdk-for-java": {
+        "sessions": 28,
+        "events": 11,
+        "poisson_loglik": -57.02932694895493,
+        "full_loglik": -50.998521073728675,
+        "gain": 6.030805875226255
+      },
+      "edumips64/edumips64": {
+        "sessions": 15,
+        "events": 12,
+        "poisson_loglik": -60.36554481441543,
+        "full_loglik": -56.06440596519027,
+        "gain": 4.30113884922516
+      },
+      "bndtools/bnd": {
+        "sessions": 10,
+        "events": 7,
+        "poisson_loglik": -27.272910984270528,
+        "full_loglik": -26.59288505409125,
+        "gain": 0.6800259301792753
+      },
+      "cgeo/cgeo": {
+        "sessions": 15,
+        "events": 11,
+        "poisson_loglik": -70.65697723585042,
+        "full_loglik": -71.25087888808562,
+        "gain": -0.5939016522351975
+      },
+      "elastic/elasticsearch": {
+        "sessions": 10,
+        "events": 11,
+        "poisson_loglik": -43.248150904775976,
+        "full_loglik": -38.460393166199964,
+        "gain": 4.787757738576016
+      }
+    },
+    "quadrature_error": 8.994479827606483e-09
+  },
+  {
+    "rho": 30.0,
+    "totals": {
+      "train": {
+        "poisson": {
+          "typed_loglik": -369.2341948160095,
+          "time_loglik_given_typed_history": -323.81902676157864,
+          "mark_loglik": -45.41516805443091
+        },
+        "full": {
+          "typed_loglik": -333.38204408539343,
+          "time_loglik_given_typed_history": -292.61761987268153,
+          "mark_loglik": -40.764424212711916
+        }
+      },
+      "test": {
+        "poisson": {
+          "typed_loglik": -258.5729108882673,
+          "time_loglik_given_typed_history": -182.9950844334936,
+          "mark_loglik": -75.5778264547737
+        },
+        "full": {
+          "typed_loglik": -243.3209860050283,
+          "time_loglik_given_typed_history": -172.95229933713472,
+          "mark_loglik": -70.36868666789357
+        }
+      }
+    },
+    "comparisons": {
+      "joint": {
+        "gain": 15.251924883239004,
+        "pointwise_90": [
+          6.08798826166503,
+          25.209904496017646
+        ],
+        "pointwise_95": [
+          4.563733767304221,
+          27.65338131856598
+        ]
+      },
+      "timing": {
+        "gain": 10.042785096358866,
+        "pointwise_90": [
+          3.016069161327083,
+          17.611295941765814
+        ],
+        "pointwise_95": [
+          1.908830725655226,
+          19.302015779900724
+        ]
+      }
+    },
+    "by_repository": {
+      "azure/azure-sdk-for-java": {
+        "sessions": 28,
+        "events": 11,
+        "poisson_loglik": -57.02932694895493,
+        "full_loglik": -50.96132938155742,
+        "gain": 6.067997567397509
+      },
+      "edumips64/edumips64": {
+        "sessions": 15,
+        "events": 12,
+        "poisson_loglik": -60.36554481441543,
+        "full_loglik": -56.08348425425111,
+        "gain": 4.28206056016432
+      },
+      "bndtools/bnd": {
+        "sessions": 10,
+        "events": 7,
+        "poisson_loglik": -27.272910984270528,
+        "full_loglik": -26.6217250131841,
+        "gain": 0.6511859710864273
+      },
+      "cgeo/cgeo": {
+        "sessions": 15,
+        "events": 11,
+        "poisson_loglik": -70.65697723585042,
+        "full_loglik": -70.87810153383363,
+        "gain": -0.22112429798321548
+      },
+      "elastic/elasticsearch": {
+        "sessions": 10,
+        "events": 11,
+        "poisson_loglik": -43.248150904775976,
+        "full_loglik": -38.77634582220202,
+        "gain": 4.4718050825739635
+      }
+    },
+    "quadrature_error": 2.5576341045052686e-10
+  }
+]

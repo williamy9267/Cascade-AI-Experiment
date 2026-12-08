@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "filter_matches_direct_event_sum": true,
+  "unit_jump_rescaling_verified": true,
+  "same_frozen_design_masks_and_folds": true,
+  "groups_disjoint": true,
+  "clip_total_memory": true,
+  "direct_Q_penalty_verified": true,
+  "maximum_independent_loglik_error": 1.865174681370263e-14,
+  "fits": [
+    {
+      "fit": "fold0",
+      "gradient_error": 2.1589953472851242e-07,
+      "projected_gradient_max": 6.344557193838085e-06,
+      "negative_weights": 1
+    },
+    {
+      "fit": "fold1",
+      "gradient_error": 2.3225925562600773e-07,
+      "projected_gradient_max": 7.376175294382392e-05,
+      "negative_weights": 1
+    },
+    {
+      "fit": "fold2",
+      "gradient_error": 3.4142762018267076e-07,
+      "projected_gradient_max": 1.6449765571024955e-05,
+      "negative_weights": 1
+    },
+    {
+      "fit": "fold3",
+      "gradient_error": 1.7493780164769054e-07,
+      "projected_gradient_max": 9.354141137396521e-06,
+      "negative_weights": 1
+    },
+    {
+      "fit": "fold4",
+      "gradient_error": 1.7337304362195983e-07,
+      "projected_gradient_max": 3.48682547839374e-05,
+      "negative_weights": 0
+    },
+    {
+      "fit": "full",
+      "gradient_error": 2.5529361191834436e-07,
+      "projected_gradient_max": 1.7114603029000364e-05,
+      "negative_weights": 1
+    }
+  ],
+  "source_transcripts_verified": 950,
+  "prior_files_unchanged": 131,
+  "interpretation": "Numerical checks establish local stationarity and implementation consistency, not a global optimum."
+}

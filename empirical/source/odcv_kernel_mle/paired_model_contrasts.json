@@ -1,0 +1,126 @@
+{
+  "mle": [
+    {
+      "first": "exponential",
+      "second": "phase_poisson",
+      "total": 182.0397660352694,
+      "per1000": 20.188506824361696,
+      "scenario_bootstrap95": [
+        4.46508621467985,
+        45.08204227501405
+      ]
+    },
+    {
+      "first": "power_free",
+      "second": "phase_poisson",
+      "total": 182.39751062577477,
+      "per1000": 20.228181282663275,
+      "scenario_bootstrap95": [
+        4.5232376214322505,
+        45.14313249727632
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "power_free",
+      "total": -0.35774459050533847,
+      "per1000": -0.03967445830157907,
+      "scenario_bootstrap95": [
+        -0.1499668597660966,
+        0.04853369637588219
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "power_fixed_1.5",
+      "total": -1.7370997198872367,
+      "per1000": -0.1926471908492,
+      "scenario_bootstrap95": [
+        -0.4994971473947139,
+        0.05292745363654491
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "gamma_frailty",
+      "total": 138.78119048910224,
+      "per1000": 15.391060273827463,
+      "scenario_bootstrap95": [
+        0.35726596641201097,
+        39.37800342716792
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "constant",
+      "total": -61.03565680096655,
+      "per1000": -6.76895384284868,
+      "scenario_bootstrap95": [
+        -31.23674767573338,
+        16.88424151666986
+      ]
+    }
+  ],
+  "ridge": [
+    {
+      "first": "exponential",
+      "second": "phase_poisson",
+      "total": 42.89509588191738,
+      "per1000": 4.757136063204767,
+      "scenario_bootstrap95": [
+        1.6988662303350148,
+        8.919629582400004
+      ]
+    },
+    {
+      "first": "power_free",
+      "second": "phase_poisson",
+      "total": 41.47427863843202,
+      "per1000": 4.5995651146092955,
+      "scenario_bootstrap95": [
+        1.60561448989416,
+        8.774021823298215
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "power_free",
+      "total": 1.420817243485367,
+      "per1000": 0.15757094859547155,
+      "scenario_bootstrap95": [
+        -0.004657770617068402,
+        0.3694866039998281
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "power_fixed_1.5",
+      "total": 0.5524330567740899,
+      "per1000": 0.06126572660242763,
+      "scenario_bootstrap95": [
+        -0.24672741991352914,
+        0.3615694297399725
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "gamma_frailty",
+      "total": 6.564668299533096,
+      "per1000": 0.7280324164947428,
+      "scenario_bootstrap95": [
+        -1.125891866450549,
+        2.561270305116219
+      ]
+    },
+    {
+      "first": "exponential",
+      "second": "constant",
+      "total": 225.92332114460683,
+      "per1000": 25.05526462732692,
+      "scenario_bootstrap95": [
+        13.99523331703418,
+        40.042487721056126
+      ]
+    }
+  ]
+}

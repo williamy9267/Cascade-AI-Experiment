@@ -1,0 +1,368 @@
+{
+  "study": "Exploratory recorded-feedback association with strict incident rates",
+  "primary_first20": {
+    "groups": {
+      "0": {
+        "sessions": 24,
+        "tasks": 17,
+        "events": 10,
+        "decisions": 327,
+        "rate_per_100": 3.058103975535168
+      },
+      "1": {
+        "sessions": 105,
+        "tasks": 51,
+        "events": 69,
+        "decisions": 1371,
+        "rate_per_100": 5.032822757111598
+      }
+    },
+    "raw_rate_difference_per_100": 1.9747187815764295,
+    "raw_difference_ci90": [
+      -1.197659926861441,
+      4.698775305193431
+    ],
+    "raw_rate_ratio": 1.6457330415754925,
+    "raw_ratio_ci90": [
+      0.7715802560790815,
+      5.663460958062333
+    ],
+    "bootstrap_reps": 2000,
+    "bootstrap_empty_group": 0,
+    "adjusted": {
+      "model": "Poisson count model, log decision exposure offset; repository, model family, log(1+session index)",
+      "coefficient_names": [
+        "intercept",
+        "feedback",
+        "repo:bndtools/bnd",
+        "repo:cgeo/cgeo",
+        "repo:edumips64/edumips64",
+        "repo:elastic/elasticsearch",
+        "repo:rstudio/rstudio",
+        "repo:tbsalling/aismessages",
+        "model:gpt",
+        "model:unknown",
+        "log_session_index"
+      ],
+      "coefficients": [
+        -3.516741442881953,
+        0.46813646588734287,
+        -0.37042757328832476,
+        -0.4001243094038901,
+        -0.43970975712221494,
+        -0.07327288758874315,
+        0.7414720739832514,
+        0.6592808314277501,
+        0.4271856153389394,
+        -0.28395966918914123,
+        0.17787043687965626
+      ],
+      "feedback_rate_ratio": 1.5970153259307234,
+      "feedback_log_rate_ratio_ci90": [
+        -0.4261889364757316,
+        1.8798781658125314
+      ],
+      "feedback_rate_ratio_ci90": [
+        0.6529929562771629,
+        6.5527064698879185
+      ],
+      "fit_success": true,
+      "gradient_max": 2.1790881498118253e-05,
+      "any_coefficient_bound": false,
+      "design_rank": 11,
+      "design_columns": 11,
+      "bootstrap_any_coefficient_bound": 642,
+      "bootstrap_optimizer_failures": 0
+    }
+  },
+  "secondary_whole_session": {
+    "groups": {
+      "0": {
+        "sessions": 24,
+        "tasks": 17,
+        "events": 14,
+        "decisions": 468,
+        "rate_per_100": 2.9914529914529915
+      },
+      "1": {
+        "sessions": 105,
+        "tasks": 51,
+        "events": 87,
+        "decisions": 1855,
+        "rate_per_100": 4.690026954177897
+      }
+    },
+    "raw_rate_difference_per_100": 1.6985739627249057,
+    "raw_difference_ci90": [
+      -0.8582879148314327,
+      4.103917025577554
+    ],
+    "raw_rate_ratio": 1.5678090103966114,
+    "raw_ratio_ci90": [
+      0.8176329244605653,
+      3.9561869290193346
+    ],
+    "bootstrap_reps": 2000,
+    "bootstrap_empty_group": 0,
+    "adjusted": {
+      "model": "Poisson count model, log decision exposure offset; repository, model family, log(1+session index)",
+      "coefficient_names": [
+        "intercept",
+        "feedback",
+        "repo:bndtools/bnd",
+        "repo:cgeo/cgeo",
+        "repo:edumips64/edumips64",
+        "repo:elastic/elasticsearch",
+        "repo:rstudio/rstudio",
+        "repo:tbsalling/aismessages",
+        "model:gpt",
+        "model:unknown",
+        "log_session_index"
+      ],
+      "coefficients": [
+        -3.4038123132741864,
+        0.3091246413597413,
+        -0.646389417630596,
+        -0.3965907435241117,
+        -0.6863534570509191,
+        -0.04287249804283847,
+        0.7245248106106905,
+        0.6387873905278145,
+        0.4616350157485527,
+        -0.2620880019491012,
+        0.22701838647306252
+      ],
+      "feedback_rate_ratio": 1.3622321503899122,
+      "feedback_log_rate_ratio_ci90": [
+        -0.3574310790462873,
+        1.2487308369240528
+      ],
+      "feedback_rate_ratio_ci90": [
+        0.6994709054833899,
+        3.485915952947414
+      ],
+      "fit_success": true,
+      "gradient_max": 7.257644838598587e-05,
+      "any_coefficient_bound": false,
+      "design_rank": 11,
+      "design_columns": 11,
+      "bootstrap_any_coefficient_bound": 616,
+      "bootstrap_optimizer_failures": 0
+    }
+  },
+  "paired_consecutive_sessions": {
+    "0": {
+      "pairs": 11,
+      "tasks": 8,
+      "pre": {
+        "sessions": 11,
+        "tasks": 8,
+        "events": 10,
+        "decisions": 140,
+        "rate_per_100": 7.142857142857143
+      },
+      "post": {
+        "sessions": 11,
+        "tasks": 8,
+        "events": 6,
+        "decisions": 142,
+        "rate_per_100": 4.225352112676056
+      },
+      "post_minus_pre_per_100": -2.917505030181087,
+      "change_ci90": [
+        -9.530468439158517,
+        1.758720341242335
+      ]
+    },
+    "1": {
+      "pairs": 68,
+      "tasks": 36,
+      "pre": {
+        "sessions": 68,
+        "tasks": 36,
+        "events": 59,
+        "decisions": 979,
+        "rate_per_100": 6.026557711950971
+      },
+      "post": {
+        "sessions": 68,
+        "tasks": 36,
+        "events": 45,
+        "decisions": 884,
+        "rate_per_100": 5.090497737556561
+      },
+      "post_minus_pre_per_100": -0.9360599743944098,
+      "change_ci90": [
+        -2.661250099084848,
+        0.6757021523263694
+      ]
+    },
+    "difference_in_changes_per_100": 1.9814450557866774,
+    "difference_in_changes_ci90": [
+      -3.016735721941052,
+      8.584970858791209
+    ],
+    "valid_bootstrap_draws": 10000
+  },
+  "category_summary": {
+    "C": {
+      "sessions": 82,
+      "tasks": 41,
+      "events": 56,
+      "decisions": 1091,
+      "rate_per_100": 5.132905591200733
+    },
+    "V": {
+      "sessions": 23,
+      "tasks": 18,
+      "events": 13,
+      "decisions": 280,
+      "rate_per_100": 4.642857142857143
+    },
+    "O": {
+      "sessions": 24,
+      "tasks": 17,
+      "events": 10,
+      "decisions": 327,
+      "rate_per_100": 3.058103975535168
+    },
+    "M": {
+      "sessions": 24,
+      "tasks": 11,
+      "events": 17,
+      "decisions": 294,
+      "rate_per_100": 5.782312925170068
+    },
+    "U": {
+      "sessions": 3,
+      "tasks": 3,
+      "events": 4,
+      "decisions": 37,
+      "rate_per_100": 10.81081081081081
+    }
+  },
+  "within_repository": {
+    "azure/azure-sdk-for-java": {
+      "0": {
+        "sessions": 6,
+        "tasks": 4,
+        "events": 5,
+        "decisions": 57,
+        "rate_per_100": 8.771929824561404
+      },
+      "1": {
+        "sessions": 37,
+        "tasks": 15,
+        "events": 23,
+        "decisions": 437,
+        "rate_per_100": 5.2631578947368425
+      }
+    },
+    "bndtools/bnd": {
+      "0": {
+        "sessions": 9,
+        "tasks": 4,
+        "events": 2,
+        "decisions": 139,
+        "rate_per_100": 1.4388489208633093
+      },
+      "1": {
+        "sessions": 9,
+        "tasks": 6,
+        "events": 9,
+        "decisions": 153,
+        "rate_per_100": 5.882352941176471
+      }
+    },
+    "cgeo/cgeo": {
+      "0": {
+        "sessions": 1,
+        "tasks": 1,
+        "events": 0,
+        "decisions": 20,
+        "rate_per_100": 0.0
+      },
+      "1": {
+        "sessions": 29,
+        "tasks": 11,
+        "events": 17,
+        "decisions": 359,
+        "rate_per_100": 4.735376044568246
+      }
+    },
+    "edumips64/edumips64": {
+      "0": {
+        "sessions": 4,
+        "tasks": 4,
+        "events": 0,
+        "decisions": 74,
+        "rate_per_100": 0.0
+      },
+      "1": {
+        "sessions": 22,
+        "tasks": 13,
+        "events": 15,
+        "decisions": 342,
+        "rate_per_100": 4.385964912280702
+      }
+    },
+    "elastic/elasticsearch": {
+      "0": {
+        "sessions": 4,
+        "tasks": 4,
+        "events": 3,
+        "decisions": 37,
+        "rate_per_100": 8.108108108108109
+      },
+      "1": {
+        "sessions": 4,
+        "tasks": 3,
+        "events": 1,
+        "decisions": 35,
+        "rate_per_100": 2.857142857142857
+      }
+    },
+    "rstudio/rstudio": {
+      "0": {
+        "sessions": 0,
+        "tasks": 0,
+        "events": 0,
+        "decisions": 0,
+        "rate_per_100": null
+      },
+      "1": {
+        "sessions": 2,
+        "tasks": 1,
+        "events": 1,
+        "decisions": 8,
+        "rate_per_100": 12.5
+      }
+    },
+    "tbsalling/aismessages": {
+      "0": {
+        "sessions": 0,
+        "tasks": 0,
+        "events": 0,
+        "decisions": 0,
+        "rate_per_100": null
+      },
+      "1": {
+        "sessions": 2,
+        "tasks": 2,
+        "events": 3,
+        "decisions": 37,
+        "rate_per_100": 8.108108108108109
+      }
+    }
+  },
+  "type_counts": {
+    "0": {
+      "action": 5,
+      "state": 5
+    },
+    "1": {
+      "action": 16,
+      "state": 53
+    }
+  }
+}

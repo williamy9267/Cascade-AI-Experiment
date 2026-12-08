@@ -1,0 +1,6 @@
+{
+  "purpose": "Resolve numerical-check failures only, no changed settings or coefficient optimization and no outcome-based selection",
+  "script_sha256": "1783c708cf240e94183d5e83d6dccbdefca7851de138dadcfe960db881c8fd6f",
+  "original_protocol_sha256": "e323b22a6ed67d6b01de390952bbc87f78e1c67a810a1651c2ba17fe726136b7",
+  "rule": "Use steps1e-7 and1e-8 for finite differences. For one-filter clipping kinks use coordinate, gradient, tangent and512 random one-sided perturbation directions at steps1e-4,1e-5,1e-6. Retain failure if checks fail."
+}

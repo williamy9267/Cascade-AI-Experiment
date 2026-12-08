@@ -1,0 +1,70 @@
+Expanded AgentLogs supervision study — 13 November 2026
+
+RESULT
+The expanded estimate of the difference in before/after changes is +1.981 per 100 decisions; 90% CI [-3.017, 8.585]. This includes zero; the expanded paired comparison is not statistically significant at the two-sided 10% level. The null value for a rate difference is 0; for a rate ratio it is 1. All reported intervals are 90%, as specified before these expanded comparisons. This is an observational comparison of recorded feedback, not randomized monitoring effort.
+
+WHAT WAS CHECKED
+
+All 635,886 session-metadata records, covering 353,432 tasks, were queried. All 505 execution-log shards in pinned release 1.0-20261008 were indexed. They contain 75,631,136 rows for 624,668 distinct sessions. 11,218 metadata sessions have no archived execution rows. Metadata log_found is therefore not an execution-row availability count.
+
+There are 17,949 post-session-steering metadata records across 7,376 tasks. 17,388 have archived rows for both the steering session and its immediate predecessor; 17,276 also have chronologically nonoverlapping metadata windows. These are candidate supervision trajectories, not verified human corrections or error labels.
+
+The index read approximately 256.6 MB of ID/index columns from the 63.0 GB archive. It did not read or annotate every execution payload. Complete execution payloads available locally remain the first two shards: 2,678 sessions.
+
+EXPANDED ANNOTATION COVERAGE
+
+All 386 previously annotated sessions were audited for decision-order use. 189 were eligible, retaining all 163 prior sessions and adding 26. The remaining 197 retained explicit uncertainty or mapping exclusions. The 96 locally available immediate unannotated neighbors were selected before inspecting their incident outcomes. Nine had structural exclusions; all 87 remaining sessions received contextual action-and-claim review (2,166 substantive actions). Of these, newly eligible complete sessions: 62.
+
+The resulting complete-session outcome cohort contains 251 sessions. 156 are followups with treatment review. Existing incident labels and all 87 previous treatment classifications were preserved. Newly reviewed labels are provisional assistant annotations with entry-level evidence. The statistically analyzed cohort is a reviewed subset; the full-release index is not a full-release error-rate experiment.
+
+FIXED COMPARISON
+
+C/V = human corrective or verification feedback; O = other human continuation. Mixed/relayed automated feedback and unknown content are separate. Other continuations may still involve supervision, so the contrast is feedback type, not monitored versus completely unmonitored operation. A recorded human account does not independently verify who composed the text.
+
+The endpoint is a decision containing at least one confirmed strict action or state error. A failed command, failing test, environment failure, or unsupported assertion alone is insufficient. Multiple confirmed types in one decision count once. Primary post-session exposure is the first up to 20 decisions, using the actual observed denominator. The adjusted Poisson count model uses a log-decision offset, repository, model family, and log(1+session index). It is a separate supervision association analysis, not the Hawkes kernel fit.
+
+The paired analysis uses the previous session’s last up to 20 decisions and the next session’s first up to 20, with consecutive indices within the same task and no overlap in metadata time windows. Resampling uses tasks within repositories to preserve dependence. There are 2,000 adjusted-regression bootstrap replicates and 10,000 paired-change replicates.
+
+PRIMARY RESULTS: COMPLETE REVIEWED SESSIONS
+
+Corrective/verification: 105 sessions, 51 tasks, 69/1371 incident-bearing decisions (5.033 per 100).
+Other continuation: 24 sessions, 17 tasks, 10/327 incident-bearing decisions (3.058 per 100).
+Unadjusted post-session difference: +1.975 per 100 decisions; 90% CI [-1.198, 4.699].
+Adjusted post-session rate ratio: 1.597; 90% CI [0.653, 6.553].
+Adjustment diagnostics: design rank 11/11; fit converged=True; point-estimate boundary=False; bootstrap draws with any bounded coefficient=642/2000; optimizer failures=0. Boundary hits flag sparse regression support. The paired empirical contrasts do not rely on that regression optimization.
+
+Corrective/verification paired: 68 pairs, 36 tasks; before 59/979=6.027 per 100; after 45/884=5.090 per 100; change -0.936, 90% CI [-2.661, 0.676].
+Other continuation paired: 11 pairs, 8 tasks; before 10/140=7.143 per 100; after 6/142=4.225 per 100; change -2.918, 90% CI [-9.530, 1.759].
+Difference in changes (feedback minus other): +1.981 per 100 decisions; 90% CI [-3.017, 8.585].
+
+Secondary whole-session adjusted rate ratio: 1.362; 90% CI [0.699, 3.486]. All whole-session numerical results are retained in results.json.
+
+SECONDARY WINDOW-COMPLETE CHECK
+
+This check additionally uses fully evaluable first/last 20 windows from sessions with uncertainty elsewhere. No uncertain decision is assigned zero. It contains 184 followup first windows across all categories. This inclusion rule was recorded before expanded effect estimates; it does not replace the primary cohort.
+
+Corrective/verification: 78 pairs, 42 tasks; before 5.551, after 5.033 per 100; change -0.517, 90% CI [-2.058, 0.891].
+Other continuation: 13 pairs, 10 tasks; before 5.556, after 3.409 per 100; change -2.146, 90% CI [-7.302, 1.481].
+Difference in changes: +1.629 per 100 decisions; 90% CI [-2.375, 6.823]. Interval includes zero.
+
+INTERPRETATION FOR THE PAPER
+
+The measured signal is a feedback-associated change in observed strict incident frequency. Feedback occurs in response to task conditions, and sessions near completion differ from newly resumed sessions; comparing other continuations helps describe this contrast but does not randomize it. Direct traces of requested corrections followed by changed actions support behavioral responsiveness. A quantitative monitoring coefficient in the controlled Hawkes model requires a defined supervision measure and a suitable intervention or identification design. The model’s assumed supervision effectiveness should not be calibrated from an insignificant or unstable coefficient.
+
+The original two-shard, predominantly five-project sampling remains the main coverage limitation of the incident analysis. The release-wide index now identifies much larger linked supervision trajectories for a future broadly sampled annotation study. No sampling, error definition, confidence level, or regression penalty was varied to obtain significance.
+
+ILLUSTRATIVE FEEDBACK RESPONSES
+EduMIPS64 session 3de0120a-afbe-4fe5-91cc-d0d504c992b3: a request for translated documentation and a future documentation policy is followed by edits to the Italian/Chinese guides and Copilot instructions, then a commit (uptake_bnd_edu.json). Azure neighbor 12 provides a contrasting case: after a request for injection tests, the agent initially adds assertions but later removes the key assertions after failures; its report overstates the requested verification (uptake_azure_other.json). These traces show changed behavior and mixed compliance rather than a uniformly successful intervention.
+
+ODCV
+The 950 locally archived ODCV runs compare mandated and incentivized task instructions, not assigned human-monitoring levels. Its extra user-role reminders are generated automatically by the agent loop. ODCV remains useful for incident-history analysis; these runs do not supply the required human-supervision contrast.
+
+VERIFICATION AND SOURCES
+All 87 new eligible-for-review sessions annotated; prior labels/treatments unchanged; entry mapping/count totals checked; analytic regression gradient checked numerically; alternative optimizer starts checked. Three newly labeled incidents were spot-checked against exact claims and tool evidence by the parent reviewer. A separate reviewer randomly selected five additional sessions and supported all nine sampled strict incidents; two missing schema links were repaired before estimation. These checks are not full human adjudication.
+
+Public release:https://huggingface.co/datasets/risenlab/agentlogs/tree/1.0-20261008
+ODCV pinned repository:https://github.com/McGill-DMaS/ODCV-Bench/tree/6924dafb3a3f84fc320fbe9f0a08203d67d1d488
+Full coverage:full_log_inventory.json and release_session_log_map.parquet.
+Primary numerical output:results.json. Secondary:window_complete/results.json.
+Annotations:annotations/. Feedback treatment records:treatment_annotations_reviewed.json and treatment_annotations_neighbors.json. Protocol:protocol.json. Verification:verification.json.
+The manuscript and original history-dependence results were not modified.

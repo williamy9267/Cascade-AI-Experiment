@@ -1,0 +1,76 @@
+AgentLogs: enlarged chronological test set
+
+The enlarged test set gives positive Hawkes likelihood gains whose conditional task-bootstrap intervals exclude zero at both 90% and 95%. This holds for both preselected penalties, rho=10 and rho=30, and for joint event-time/type prediction as well as event timing conditional on the typed past. The experiment is an exploratory repartition of previously reviewed data, not fresh external validation.
+
+SPLIT AND SAMPLE
+
+The split rule was fixed before the new fits: within each of the five repositories, order retained tasks chronologically by their earliest retained session and assign the latest ceil(40%) tasks to testing. All sessions of a task stay together. Every known session of a training task must finish before the earliest retained test session; otherwise the training task is purged. No task needed purging in this run. The rule was not changed after viewing the new scores or to target high-error sessions.
+
+The same 163 eligible sessions and their frozen action/state labels are used. All 26 earlier test sessions remain in testing, and 52 formerly training sessions move to testing. Every model, including Poisson, is refitted from scratch after removing these sessions and their entire tasks from training. No previous fitted model is scored on observations that it trained on.
+
+Quantity                                  Previous split    Enlarged-test split
+Training sessions                                     137                    85
+Training tasks                                         95                    68
+Training error events                                 141                   109
+Test sessions                                          26                    78
+Test tasks                                             21                    48
+Test error events                                      20                    52
+Test sessions with multiple errors                      2                     8
+Test events following an earlier error                  9                    23
+
+The test fraction is defined over tasks, not sessions; differing task sizes make 40% of tasks approximately 48% of sessions. The new test events comprise 26 action and 26 state events. Of 78 test sessions, 49 contain no error, 21 contain one, and eight contain multiple errors. Training retains 24 action and 85 state events, with 31 sessions containing multiple errors.
+
+FIXED MODELS
+
+Five independently fitted repository-specific two-type Hawkes models. Four memory filters per source type, with timescales tau=(0.8,1.6,2.4,3.2) minutes and beta=1/tau. The memory starts at zero in each session and jumps by one for its corresponding event type.
+lambda_i(t)=exp(X(t)theta_repo,i)+max(sum_jq Q_i,j,q Z_jq(t-),0).
+Signed Q is fitted directly, without an extra beta multiplier. Penalty=(rho/2)sum Q^2. Two fixed choices, rho=10 and rho=30, are reported; no new parameter search was performed. The baseline uses intercept, log(1+elapsed minutes), GPT/Codex and unknown-model indicators, with the existing ridge and coefficient bounds.
+
+The comparator has exactly the same baseline, covariates and regularization, with history weights zero. It is history-independent Poisson, not a constant-rate Poisson MLE. The total memory term is rectified, so negative coefficients offset other history contributions but cannot lower intensity below the baseline.
+
+HELD-OUT RESULTS
+
+All scores below use exactly the same 78 test sessions. Higher is better. Units are nats. Likelihood scores do not include training penalties.
+rho    Poisson joint LL    Hawkes joint LL     Joint gain         90% interval           95% interval
+ 10            -258.573           -243.367         15.206    [5.799, 25.374]    [4.187, 27.856]
+ 30            -258.573           -243.321         15.252    [6.088, 25.210]    [4.564, 27.653]
+
+rho    Poisson time LL     Hawkes time LL      Timing gain        90% interval           95% interval
+ 10            -182.995           -173.210          9.785    [2.239, 17.824]    [0.977, 19.566]
+ 30            -182.995           -172.952         10.043    [3.016, 17.611]    [1.909, 19.302]
+
+The joint score predicts event time and action/state type. The timing score uses summed intensity conditional on the observed typed past; it is not the marginal untyped likelihood obtained by integrating out marks. The rho=30 joint gain includes approximately 10.043 nats of timing gain and 5.209 nats of type-prediction gain.
+
+PER-REPOSITORY JOINT GAIN
+Repository                      Test sessions    Events      rho10 gain    rho30 gain
+azure                                      28        11           6.031         6.068
+edumips64                                  15        12           4.301         4.282
+bndtools                                   10         7           0.680         0.651
+cgeo                                       15        11          -0.594        -0.221
+elastic                                    10        11           4.788         4.472
+
+Four of the five repositories have positive gains under both settings. The evidence is therefore more distributed than in the previous 26-session evaluation, although it is not uniform across repositories. c:geo training contains zero action events: its action baseline hits the intercept lower bound (-20), and its action-history row uses the exact zero-memory optimum. This makes its absolute joint likelihood fragile; the same baseline limitation applies to both models. No new smoothing or borrowing across repositories was introduced.
+
+SUBSETS UNDER THE NEWLY REFITTED MODELS
+These are descriptive score decompositions, not additional model-selection criteria.
+rho    Subset                        Sessions    Events     Joint gain    Timing gain
+ 10    Original test sessions             26        20          6.706          2.341
+ 10    Newly moved to testing             52        32          8.500          7.444
+ 30    Original test sessions             26        20          6.555          2.280
+ 30    Newly moved to testing             52        32          8.697          7.763
+
+INTERPRETATION
+
+The earlier test set had little direct evidence on recurrence: only nine events followed an earlier event, concentrated in two sessions. The enlarged test set has 23 such events across eight sessions, providing broader information about history effects. Single-event sessions still constrain the model through the cost of predicting nonexistent follow-up events, and zero-event sessions still inform baseline and no-event prediction.
+
+On this fixed enlarged-test split, the history-dependent model outperforms the matched history-independent model in both joint and timing score, with pointwise 95% intervals above zero. This is stronger empirical support for a history-dependent intensity than the earlier test result. It does not independently establish the necessity of cross-excitation, the correctness of every modeling assumption, or a supervision effect.
+
+The experiment adds evaluation observations by reducing training, not by collecting fresh data. Training sample size, fitted coefficients and test composition all change, so the difference from the previous result cannot be attributed solely to increased statistical power. These data and hyperparameters have already been explored. Report this split, its rationale and the earlier results transparently; the intervals do not correct for the broader history of model/split exploration. A locked model evaluated on new tasks remains the appropriate confirmation.
+
+CHECKS AND UNCERTAINTY
+
+Confidence intervals use 10,000 paired whole-task bootstrap resamples, stratified by repository, seed 20261113. The paired score difference is resampled, preserving sessions within a task. Both 90% and 95% intervals are reported. These intervals condition on fitted coefficients and retrospective assistant labels; they do not include parameter-refitting or annotation uncertainty.
+
+Input hashes, temporal task separation, identical Poisson comparators and independent numerical likelihood calculations passed. Maximum discrepancy from direct raw-history numerical quadrature is 8.99e-09 nats. An EduMIPS action fit near a clipping boundary required smaller finite-difference steps to verify its existing analytic gradient. Coefficients, objective, split and gradient tolerances were not changed for this check. Finite-window multistart fitting is not a global-optimum or stationarity certificate.
+
+Files: protocol.json; split_audit.json; splits.json; eligible_sessions.json; rho10.json and rho30.json (all fitted coefficients and per-session scores); summary.json; verification.json. The previous reports and split are preserved.

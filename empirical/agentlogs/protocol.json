@@ -1,0 +1,14 @@
+{
+  "status": "Exploratory repartition of already reviewed data; split rule fixed before new fits, no split search",
+  "test_fraction_of_tasks": 0.4,
+  "source": "Same163eligible sessions from expanded cohort; no label changes, additions or selection based on event count",
+  "split": "Within repository, order tasks by earliest retained-session start then task ID. Last ceil(40%) tasks are test. Every known session of a training task must finish strictly before the earliest retained test start; otherwise purge the whole training task.",
+  "models": "Five independent repository fits, two error types, four filters with timescales0.8,1.6,2.4,3.2minutes; signed direct Q and rectified total memory; matched covariate Poisson baseline",
+  "rho_settings": [
+    10,
+    30
+  ],
+  "selection": "Report both fixed settings; no further configuration or split selection based on results",
+  "evaluation": "Refit all coefficients from scratch on new training data. Report90% and95% paired task-bootstrap intervals, conditional on fitted models and labels.",
+  "limitations": "More testing uses less training; not fresh independent validation of prior hyperparameter selection. Previously training sessions are evaluated only after removing them and their entire tasks from refitting."
+}

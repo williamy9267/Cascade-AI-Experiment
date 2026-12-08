@@ -1,0 +1,17 @@
+{
+  "status": "Expansion protocol fixed before new supervision-outcome comparisons",
+  "release": "1.0-20261008",
+  "scope": "Audit entire release metadata and execution-log coverage. Reuse all available complete contextual incident annotations, then recover missing paired sessions from available logs where feasible. Report each coverage level separately; never treat missing annotation as zero events.",
+  "original_outcomes": "Frozen strict action/state incident definitions in agentlogs_pilot/codebook.json. Combined incident-bearing decisions primary; types secondary. Existing annotations remain unchanged.",
+  "decision_time_eligibility": "Require complete substantive action and explicit claim review, unambiguous entry-to-decision mapping and contiguous log. Do not exclude solely for timestamp ties/reversals, train/test assignment, or simultaneous action/state incidents: these are not barriers to pooled decision-order rate estimation. Preserve uncertain/not-evaluable session exclusions of prior primary analysis.",
+  "feedback": "Reuse prior classifications. Classify all added followups from trigger and initial-packet evidence before outcome comparison: C corrective,V verification,O other human continuation,M mixed/relayed automation,B automated-only,U unknown. Primary C/V versus O; others separate.",
+  "primary": "First up to20 decisions per continuation; actual observed count offset. Same adjusted Poisson model as pilot: feedback + repository + model family + log(1+session index). Task-cluster bootstrap, stratified by repository,90% confidence intervals. Report optimizer and sparse-support failures.",
+  "paired": "Immediate consecutive index within same task; completed predecessor before continuation start. Previous last20 versus continuation first20 decisions. Compare changes for C/V versus O, task-cluster bootstrap90% intervals. Report model-change overlap. Existing full-session labels permit smaller windows without relabeling.",
+  "all_metadata": "Inventory only unless a separate explicitly labeled endpoint is defined; session failed/completed states are not strict incident labels, and log_found is not proof of archived rows.",
+  "selection": "No selecting repositories, treatment categories, windows, filters, or confidence level based on statistical significance. Newly reviewed paired sessions selected solely by missing predecessor coverage, before their outcomes are inspected.",
+  "interpretation": "Association with recorded supervision signals; feedback responds to task conditions. State measured endpoint and uncertainty directly. No numerical supervision efficacy claim from metadata statuses alone.",
+  "seed": 20261113,
+  "manuscript": "Leave unchanged while assessing results.",
+  "new_contextual_review": "All96 immediate locally available unannotated neighbors of189 eligible reviewed sessions, frozen before new incident outcomes.87 structurally eligible for contextual review; nine structural exclusions listed in neighbor_manifest.json. No replacement sampling.",
+  "secondary_evaluable_windows": "Report the same first/last20 comparisons additionally using fully reviewed windows from otherwise excluded sessions. Unknown decisions invalidate their window; uncertainty elsewhere does not become a zero. This secondary check is specified before expanded effect estimates; original whole-session-complete primary remains fixed."
+}

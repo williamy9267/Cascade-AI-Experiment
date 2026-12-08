@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "input_hashes": {
+    "output/agentlogs_larger_test/prepare_split.py": "cbd71aa4d24c2973d18cdb5a17c135827858fa6f3888b6c044fe0a38a2b0d570",
+    "output/agentlogs_larger_test/protocol.json": "acaf96fdadd269ddcee69077340b0f265b305df3cc4810c32f33b2df214a8d8b",
+    "output/agentlogs_larger_test/splits.json": "9a29cc7b1bb3bb5578727bfb8b9edbd60006cf9fd13acf439b1e9197e8647bf4",
+    "output/agentlogs_larger_test/eligible_sessions.json": "11d1c2f80464797c8d55ed5876dbfb6c05b41d54ffb2b65bdbb0471e2d1597fa",
+    "output/agentlogs_larger_test/split_audit.json": "bef4c24db4b6d3df2af5a6c2442c3fb097fe3cce8b5362f9e6bd4b0a61a27778",
+    "output/agentlogs_larger_test/purged_sessions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "output/agentlogs_expansion_v2/eligible_sessions.json": "3d8610128aff3c3299ea66639dfb88d59e65d5016d1fcfe34bdf92beb7086345",
+    "output/agentlogs_expansion_v2/labels_frozen.json": "d6e5d3216b45e8924e8b269a5f4971b6f9426163fe160ccd883387c012c3c03b",
+    "output/agentlogs_expansion_v2/verification.json": "989622f2462dd7a477b160436f5e7975e4b33bd9991d833213f96fdb843797c9",
+    "output/agentlogs_pilot/metadata/sessions_0.parquet": "15122865a7cece4d24ccba24eeb774a6d776d68e306345f02f20d8c4b426bad5",
+    "output/agentlogs_pilot/metadata/sessions_1.parquet": "83d15bb3a45aaaef40dc760e231a2ecd40afc168e141278e157614a4c6ce3986",
+    "output/agentlogs_pilot/metadata/sessions_2.parquet": "a6e796d42d1858da67bac9ff1a2c84f9b31e50515ce770f0ece976b3388da994",
+    "output/agentlogs_larger_test/fit_larger_test.py": "296c27168cfcb065aa554f7c150422d02babc8e2e4fb788e2d23d748a5d145a2",
+    "output/agentlogs_expansion_tuning/repair_numerical_checks.py": "1783c708cf240e94183d5e83d6dccbdefca7851de138dadcfe960db881c8fd6f",
+    "output/agentlogs_bivariate4_rho10/fit_bivariate.py": "df7e84aff51a34c630bc736fa6e59476f6daa5ed3392e7d1d44e4fedc641bfc9",
+    "output/agentlogs_expansion_v2/fit_expanded.py": "ef3ee7c26b18cf0a3dfaaddefaee22fe85ab4ead3baa2fc84e33e3c4ccfa22df",
+    "output/agentlogs_continuous3_Q/fit_Q.py": "f3b7e9260fe4c6478e25da4b5fa9e4a0a0e8a7462a580c3d12a2031aa9c9a63a",
+    "output/agentlogs_continuous5/fit_continuous5.py": "d18240dc697fc7c7afe271db50451fd517d309b98ee9d1d8e736799e915adccd"
+  },
+  "input_signature": "9c27c7e46c6fccfa4d3b02237b744f199dcafc1ceab4305492ce2cc1529a8ac9",
+  "task_separation_and_chronology": true,
+  "refit_from_scratch": true,
+  "all_previous_test_sessions_preserved": true,
+  "max_quadrature_error": 8.994479827606483e-09,
+  "max_comparator_difference": 0.0,
+  "numerical_checks": "Original gradient checks; if needed, previously documented small-step finite differences. No model or split changes based on outcomes.",
+  "bootstrap": "10000 paired whole-task resamples stratified by repository, seed20261113; conditional on fitted coefficients and labels; no selection adjustment."
+}

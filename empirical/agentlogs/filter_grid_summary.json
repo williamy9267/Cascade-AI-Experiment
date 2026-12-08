@@ -1,0 +1,752 @@
+[
+  {
+    "setting": "k1_rho10",
+    "filters_per_type": 1,
+    "scales_minutes": [
+      1.6
+    ],
+    "rho": 10.0,
+    "status": "passed",
+    "max_quadrature_error": 1.7763568394002505e-15,
+    "joint": {
+      "test_loglik": -79.86879662371624,
+      "gain": 5.123257132299813,
+      "pointwise_95": [
+        -1.201800282002235,
+        13.963127800042214
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.38820198326684,
+      "gain": 1.6672375813345468,
+      "pointwise_95": [
+        -2.453459592142782,
+        6.402417233954088
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -464.53799259685405,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": -0.10874728908333417,
+      "edumips64/edumips64": 1.051055709298215,
+      "bndtools/bnd": 0.10529523696553927,
+      "cgeo/cgeo": -0.44349120352044835,
+      "elastic/elasticsearch": 4.51914467863984
+    }
+  },
+  {
+    "setting": "k1_rho30",
+    "filters_per_type": 1,
+    "scales_minutes": [
+      1.6
+    ],
+    "rho": 30.0,
+    "status": "passed",
+    "max_quadrature_error": 1.7763568394002505e-15,
+    "joint": {
+      "test_loglik": -80.44716417940829,
+      "gain": 4.544889576607758,
+      "pointwise_95": [
+        -0.8777437727123385,
+        11.776273074619452
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.54931259352766,
+      "gain": 1.5061269710737264,
+      "pointwise_95": [
+        -2.037348958721699,
+        5.429766363751724
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -466.2158505955467,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": -0.02609001062532393,
+      "edumips64/edumips64": 1.0812835966753869,
+      "bndtools/bnd": 0.08802614461015809,
+      "cgeo/cgeo": -0.3718411652723672,
+      "elastic/elasticsearch": 3.7735110112198926
+    }
+  },
+  {
+    "setting": "k1_rho100",
+    "filters_per_type": 1,
+    "scales_minutes": [
+      1.6
+    ],
+    "rho": 100.0,
+    "status": "passed",
+    "max_quadrature_error": 3.552713678800501e-15,
+    "joint": {
+      "test_loglik": -81.54118784639687,
+      "gain": 3.450865909619182,
+      "pointwise_95": [
+        -0.5775630848281882,
+        8.341342965583348
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.91248041815632,
+      "gain": 1.1429591464450652,
+      "pointwise_95": [
+        -1.6124870697438929,
+        3.968846369954763
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -470.46728995047823,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.08188172703571284,
+      "edumips64/edumips64": 1.0929956000241607,
+      "bndtools/bnd": 0.05695163444452195,
+      "cgeo/cgeo": -0.2695065441939488,
+      "elastic/elasticsearch": 2.4885434923087235
+    }
+  },
+  {
+    "setting": "k1_rho300",
+    "filters_per_type": 1,
+    "scales_minutes": [
+      1.6
+    ],
+    "rho": 300.0,
+    "status": "passed",
+    "max_quadrature_error": 3.552713678800501e-15,
+    "joint": {
+      "test_loglik": -82.6399826645927,
+      "gain": 2.3520710914233547,
+      "pointwise_95": [
+        -0.4286651314847967,
+        5.3559493373717935
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.21669632897971,
+      "gain": 0.8387432356216777,
+      "pointwise_95": [
+        -1.3526190641684925,
+        3.0133491377056587
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -477.05223268098354,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.17179093486139357,
+      "edumips64/edumips64": 1.0355530104739592,
+      "bndtools/bnd": 0.030314193516052163,
+      "cgeo/cgeo": -0.17338509950042758,
+      "elastic/elasticsearch": 1.2877980520723757
+    }
+  },
+  {
+    "setting": "k1_rho1000",
+    "filters_per_type": 1,
+    "scales_minutes": [
+      1.6
+    ],
+    "rho": 1000.0,
+    "status": "passed",
+    "max_quadrature_error": 3.552713678800501e-15,
+    "joint": {
+      "test_loglik": -83.49732864763037,
+      "gain": 1.4947251083856798,
+      "pointwise_95": [
+        -0.32775793341329007,
+        3.3481571382936073
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.41726652660908,
+      "gain": 0.6381730379923027,
+      "pointwise_95": [
+        -1.0273379631166526,
+        2.2534131636037187
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -486.18752674064484,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.23291567752088727,
+      "edumips64/edumips64": 0.8449703501711598,
+      "bndtools/bnd": 0.011903064034029326,
+      "cgeo/cgeo": -0.08588271076630782,
+      "elastic/elasticsearch": 0.4908187274259062
+    }
+  },
+  {
+    "setting": "k2_rho10",
+    "filters_per_type": 2,
+    "scales_minutes": [
+      0.8,
+      3.2
+    ],
+    "rho": 10.0,
+    "status": "passed",
+    "max_quadrature_error": 8.15942868825914e-10,
+    "joint": {
+      "test_loglik": -80.17273271964189,
+      "gain": 4.819321036374163,
+      "pointwise_95": [
+        -1.1398810911176422,
+        12.6922863216181
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.59546539963533,
+      "gain": 1.4599741649660558,
+      "pointwise_95": [
+        -2.5631397716046935,
+        5.964238152201357
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -460.1557367285803,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": -0.10628984486321683,
+      "edumips64/edumips64": 1.1417480159591278,
+      "bndtools/bnd": 0.1315163267956393,
+      "cgeo/cgeo": -0.4377241956648028,
+      "elastic/elasticsearch": 4.090070734147403
+    }
+  },
+  {
+    "setting": "k2_rho30",
+    "filters_per_type": 2,
+    "scales_minutes": [
+      0.8,
+      3.2
+    ],
+    "rho": 30.0,
+    "status": "passed",
+    "max_quadrature_error": 8.782676808039014e-08,
+    "joint": {
+      "test_loglik": -79.73632256011273,
+      "gain": 5.255731195903323,
+      "pointwise_95": [
+        -0.3741655731464039,
+        12.654366869819146
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.37441786278993,
+      "gain": 1.68102170181146,
+      "pointwise_95": [
+        -1.9406966151159297,
+        5.726363010679977
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -463.2994841153513,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.5009468871160132,
+      "edumips64/edumips64": 1.1417911304452217,
+      "bndtools/bnd": 0.13056466397235458,
+      "cgeo/cgeo": -0.39671628677087334,
+      "elastic/elasticsearch": 3.8791448011405953
+    }
+  },
+  {
+    "setting": "k2_rho100",
+    "filters_per_type": 2,
+    "scales_minutes": [
+      0.8,
+      3.2
+    ],
+    "rho": 100.0,
+    "status": "passed",
+    "max_quadrature_error": 1.3179857205614098e-10,
+    "joint": {
+      "test_loglik": -80.94477903880863,
+      "gain": 4.047274717207415,
+      "pointwise_95": [
+        -0.3657371683559933,
+        9.405502951771867
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.84654451083543,
+      "gain": 1.208895053765957,
+      "pointwise_95": [
+        -1.7227721175209125,
+        4.286773945497857
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -466.79658230634794,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.3634002677239232,
+      "edumips64/edumips64": 1.105854043968168,
+      "bndtools/bnd": 0.1064437088250717,
+      "cgeo/cgeo": -0.3170963616796003,
+      "elastic/elasticsearch": 2.7886730583698474
+    }
+  },
+  {
+    "setting": "k2_rho300",
+    "filters_per_type": 2,
+    "scales_minutes": [
+      0.8,
+      3.2
+    ],
+    "rho": 300.0,
+    "status": "passed",
+    "max_quadrature_error": 2.0936319344855292e-10,
+    "joint": {
+      "test_loglik": -82.05263910115242,
+      "gain": 2.9394146548636257,
+      "pointwise_95": [
+        -0.33546361113016243,
+        6.604167001395138
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.15423750295027,
+      "gain": 0.9012020616511194,
+      "pointwise_95": [
+        -1.5621631833463467,
+        3.3956679054421444
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -472.00248304575973,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.2840043478775213,
+      "edumips64/edumips64": 1.1353413037487907,
+      "bndtools/bnd": 0.06890620347488005,
+      "cgeo/cgeo": -0.22522103402245985,
+      "elastic/elasticsearch": 1.6763838337848804
+    }
+  },
+  {
+    "setting": "k2_rho1000",
+    "filters_per_type": 2,
+    "scales_minutes": [
+      0.8,
+      3.2
+    ],
+    "rho": 1000.0,
+    "status": "passed",
+    "max_quadrature_error": 1.645350522494482e-11,
+    "joint": {
+      "test_loglik": -83.06773806640174,
+      "gain": 1.9243156896143034,
+      "pointwise_95": [
+        -0.36289178485334467,
+        4.282365054901438
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.34405399655026,
+      "gain": 0.7113855680511278,
+      "pointwise_95": [
+        -1.3298188666925743,
+        2.730413607908347
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -480.23578488148155,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.24854785232213156,
+      "edumips64/edumips64": 1.0279564978323967,
+      "bndtools/bnd": 0.03150056884380037,
+      "cgeo/cgeo": -0.12744670848108663,
+      "elastic/elasticsearch": 0.7437574790970563
+    }
+  },
+  {
+    "setting": "k3_rho10",
+    "filters_per_type": 3,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      3.2
+    ],
+    "rho": 10.0,
+    "status": "passed",
+    "max_quadrature_error": 2.9740272466938222e-09,
+    "joint": {
+      "test_loglik": -79.82692544996763,
+      "gain": 5.165128306048416,
+      "pointwise_95": [
+        -1.351847642081287,
+        14.067377394441873
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.46801026029591,
+      "gain": 1.5874293043054735,
+      "pointwise_95": [
+        -2.7165310043103474,
+        6.517299295972529
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -459.2258891160907,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": -0.1249041058006159,
+      "edumips64/edumips64": 1.09823797310061,
+      "bndtools/bnd": 0.1263166653355855,
+      "cgeo/cgeo": -0.46188856490960717,
+      "elastic/elasticsearch": 4.527366338322434
+    }
+  },
+  {
+    "setting": "k3_rho30",
+    "filters_per_type": 3,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      3.2
+    ],
+    "rho": 30.0,
+    "status": "passed",
+    "max_quadrature_error": 2.4797763842343556e-10,
+    "joint": {
+      "test_loglik": -79.48318083898074,
+      "gain": 5.508872917035305,
+      "pointwise_95": [
+        -0.7325294683584138,
+        14.012381558634043
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.34140762824919,
+      "gain": 1.7140319363521996,
+      "pointwise_95": [
+        -1.9930911237861921,
+        5.968118585449325
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -462.39417430653646,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.5020307725179587,
+      "edumips64/edumips64": 1.1267769778474026,
+      "bndtools/bnd": 0.1272280378784399,
+      "cgeo/cgeo": -0.42468945320659257,
+      "elastic/elasticsearch": 4.177526581998088
+    }
+  },
+  {
+    "setting": "k3_rho100",
+    "filters_per_type": 3,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      3.2
+    ],
+    "rho": 100.0,
+    "status": "passed",
+    "max_quadrature_error": 1.0661338478712423e-10,
+    "joint": {
+      "test_loglik": -80.40373682521881,
+      "gain": 4.588316930797234,
+      "pointwise_95": [
+        -0.4544881414572904,
+        10.98384098473068
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.61128752222496,
+      "gain": 1.4441520423764302,
+      "pointwise_95": [
+        -1.8082410446603383,
+        5.000185204462304
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -465.3980174841044,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.3399164489192315,
+      "edumips64/edumips64": 1.120634155158845,
+      "bndtools/bnd": 0.11079285077710788,
+      "cgeo/cgeo": -0.3531416684072064,
+      "elastic/elasticsearch": 3.3701151443492514
+    }
+  },
+  {
+    "setting": "k3_rho300",
+    "filters_per_type": 3,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      3.2
+    ],
+    "rho": 300.0,
+    "status": "passed",
+    "max_quadrature_error": 2.4155788480584306e-11,
+    "joint": {
+      "test_loglik": -81.73561562191354,
+      "gain": 3.2564381341025097,
+      "pointwise_95": [
+        -0.5512096902051454,
+        7.786040324125766
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.04856483561795,
+      "gain": 1.0068747289834334,
+      "pointwise_95": [
+        -1.681755510458589,
+        3.727681247713296
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -470.028314929338,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.08508229430468425,
+      "edumips64/edumips64": 1.1308735110196129,
+      "bndtools/bnd": 0.07638168127776049,
+      "cgeo/cgeo": -0.2632931612032485,
+      "elastic/elasticsearch": 2.2273938087037006
+    }
+  },
+  {
+    "setting": "k3_rho1000",
+    "filters_per_type": 3,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      3.2
+    ],
+    "rho": 1000.0,
+    "status": "passed",
+    "max_quadrature_error": 3.3099212259912747e-10,
+    "joint": {
+      "test_loglik": -82.74899688948159,
+      "gain": 2.2430568665344595,
+      "pointwise_95": [
+        -0.3700160223597863,
+        4.9843558002116515
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.27967919022423,
+      "gain": 0.7757603743771568,
+      "pointwise_95": [
+        -1.3988714384034218,
+        2.9122041806084384
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -477.3560509101125,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.22898460152205086,
+      "edumips64/edumips64": 1.0657556035588205,
+      "bndtools/bnd": 0.038042387591703836,
+      "cgeo/cgeo": -0.1606408620833384,
+      "elastic/elasticsearch": 1.0709151359452165
+    }
+  },
+  {
+    "setting": "k4_rho10",
+    "filters_per_type": 4,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      2.4,
+      3.2
+    ],
+    "rho": 10.0,
+    "status": "passed",
+    "max_quadrature_error": 5.488934640140997e-09,
+    "joint": {
+      "test_loglik": -79.71137225359304,
+      "gain": 5.280681502423008,
+      "pointwise_95": [
+        -1.3334183544046545,
+        14.3288052166133
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.40377791296082,
+      "gain": 1.6516616516405662,
+      "pointwise_95": [
+        -2.7201033887537305,
+        6.658125493206376
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -458.4592243853756,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": -0.1203821455175913,
+      "edumips64/edumips64": 1.1433962845074428,
+      "bndtools/bnd": 0.12745333743282936,
+      "cgeo/cgeo": -0.46559673770600574,
+      "elastic/elasticsearch": 4.595810763706321
+    }
+  },
+  {
+    "setting": "k4_rho30",
+    "filters_per_type": 4,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      2.4,
+      3.2
+    ],
+    "rho": 30.0,
+    "status": "passed",
+    "max_quadrature_error": 3.416644744902442e-10,
+    "joint": {
+      "test_loglik": -79.20179451976128,
+      "gain": 5.790259236254769,
+      "pointwise_95": [
+        -0.5116501101414604,
+        14.356844685637729
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.18522368901012,
+      "gain": 1.8702158755912706,
+      "pointwise_95": [
+        -2.1375908298474506,
+        6.465734119378004
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -462.1009234840021,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.49925423413528325,
+      "edumips64/edumips64": 1.1650308484771226,
+      "bndtools/bnd": 0.13185070118481623,
+      "cgeo/cgeo": -0.4374396212382039,
+      "elastic/elasticsearch": 4.431563073695746
+    }
+  },
+  {
+    "setting": "k4_rho100",
+    "filters_per_type": 4,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      2.4,
+      3.2
+    ],
+    "rho": 100.0,
+    "status": "passed",
+    "max_quadrature_error": 4.978151224577232e-10,
+    "joint": {
+      "test_loglik": -80.08431830975297,
+      "gain": 4.907735446263075,
+      "pointwise_95": [
+        -0.4479009071094786,
+        11.975005880493026
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.54946850173215,
+      "gain": 1.5059710628692358,
+      "pointwise_95": [
+        -1.91501232680676,
+        5.311410593758983
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -464.8123836189486,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.3348809669299536,
+      "edumips64/edumips64": 1.1281622496239305,
+      "bndtools/bnd": 0.12038826112411138,
+      "cgeo/cgeo": -0.3770646599517584,
+      "elastic/elasticsearch": 3.7013686285368266
+    }
+  },
+  {
+    "setting": "k4_rho300",
+    "filters_per_type": 4,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      2.4,
+      3.2
+    ],
+    "rho": 300.0,
+    "status": "passed",
+    "max_quadrature_error": 1.1792344878358563e-11,
+    "joint": {
+      "test_loglik": -81.2009028624047,
+      "gain": 3.791150893611345,
+      "pointwise_95": [
+        -0.3982098475619075,
+        8.891390342799225
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -64.87988168347502,
+      "gain": 1.175557881126366,
+      "pointwise_95": [
+        -1.6735102104104158,
+        4.142096108092735
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -468.3750306732983,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.2568575205022714,
+      "edumips64/edumips64": 1.1199754838339753,
+      "bndtools/bnd": 0.09048176627916465,
+      "cgeo/cgeo": -0.29255168082543603,
+      "elastic/elasticsearch": 2.6163878038213566
+    }
+  },
+  {
+    "setting": "k4_rho1000",
+    "filters_per_type": 4,
+    "scales_minutes": [
+      0.8,
+      1.6,
+      2.4,
+      3.2
+    ],
+    "rho": 1000.0,
+    "status": "passed",
+    "max_quadrature_error": 7.494325160450899e-10,
+    "joint": {
+      "test_loglik": -82.42554570126781,
+      "gain": 2.5665080547482404,
+      "pointwise_95": [
+        -0.358652216620521,
+        5.739586601705572
+      ],
+      "lower_above_zero": false
+    },
+    "timing": {
+      "test_loglik": -65.209730537404,
+      "gain": 0.8457090271973868,
+      "pointwise_95": [
+        -1.4575960838697777,
+        3.1492334346031248
+      ],
+      "lower_above_zero": false
+    },
+    "training_loglik": -474.9213146696691,
+    "repository_gains": {
+      "azure/azure-sdk-for-java": 0.22509755460391198,
+      "edumips64/edumips64": 1.1076881237703025,
+      "bndtools/bnd": 0.049468913233821715,
+      "cgeo/cgeo": -0.18858205188023724,
+      "elastic/elasticsearch": 1.3728355150204308
+    }
+  }
+]

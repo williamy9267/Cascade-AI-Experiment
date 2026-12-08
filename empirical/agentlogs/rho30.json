@@ -1,0 +1,6421 @@
+{
+  "input_signature": "9c27c7e46c6fccfa4d3b02237b744f199dcafc1ceab4305492ce2cc1529a8ac9",
+  "summary": {
+    "rho": 30.0,
+    "totals": {
+      "train": {
+        "poisson": {
+          "typed_loglik": -369.2341948160095,
+          "time_loglik_given_typed_history": -323.81902676157864,
+          "mark_loglik": -45.41516805443091
+        },
+        "full": {
+          "typed_loglik": -333.38204408539343,
+          "time_loglik_given_typed_history": -292.61761987268153,
+          "mark_loglik": -40.764424212711916
+        }
+      },
+      "test": {
+        "poisson": {
+          "typed_loglik": -258.5729108882673,
+          "time_loglik_given_typed_history": -182.9950844334936,
+          "mark_loglik": -75.5778264547737
+        },
+        "full": {
+          "typed_loglik": -243.3209860050283,
+          "time_loglik_given_typed_history": -172.95229933713472,
+          "mark_loglik": -70.36868666789357
+        }
+      }
+    },
+    "comparisons": {
+      "joint": {
+        "gain": 15.251924883239004,
+        "pointwise_90": [
+          6.08798826166503,
+          25.209904496017646
+        ],
+        "pointwise_95": [
+          4.563733767304221,
+          27.65338131856598
+        ]
+      },
+      "timing": {
+        "gain": 10.042785096358866,
+        "pointwise_90": [
+          3.016069161327083,
+          17.611295941765814
+        ],
+        "pointwise_95": [
+          1.908830725655226,
+          19.302015779900724
+        ]
+      }
+    },
+    "by_repository": {
+      "azure/azure-sdk-for-java": {
+        "sessions": 28,
+        "events": 11,
+        "poisson_loglik": -57.02932694895493,
+        "full_loglik": -50.96132938155742,
+        "gain": 6.067997567397509
+      },
+      "edumips64/edumips64": {
+        "sessions": 15,
+        "events": 12,
+        "poisson_loglik": -60.36554481441543,
+        "full_loglik": -56.08348425425111,
+        "gain": 4.28206056016432
+      },
+      "bndtools/bnd": {
+        "sessions": 10,
+        "events": 7,
+        "poisson_loglik": -27.272910984270528,
+        "full_loglik": -26.6217250131841,
+        "gain": 0.6511859710864273
+      },
+      "cgeo/cgeo": {
+        "sessions": 15,
+        "events": 11,
+        "poisson_loglik": -70.65697723585042,
+        "full_loglik": -70.87810153383363,
+        "gain": -0.22112429798321548
+      },
+      "elastic/elasticsearch": {
+        "sessions": 10,
+        "events": 11,
+        "poisson_loglik": -43.248150904775976,
+        "full_loglik": -38.77634582220202,
+        "gain": 4.4718050825739635
+      }
+    },
+    "quadrature_error": 2.5576341045052686e-10
+  },
+  "fits": {
+    "azure/azure-sdk-for-java": {
+      "poisson": [
+        {
+          "theta": [
+            [
+              -3.6551941324954003,
+              -0.18674390853085918,
+              0.0,
+              0.043443019114362755
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 24.921172672999695,
+          "target": "action",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 3.345224895839882e-07,
+          "finite_difference_error": 4.768485214372239e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 24.921172672999695,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 25.048442201942972,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.6245451201641656,
+              0.09897160902538946,
+              0.0,
+              -0.1107873958259263
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 79.90936048713739,
+          "target": "state",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 2.7587633991132954e-07,
+          "finite_difference_error": 1.3023975674269527e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 79.90936048713739,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 80.02756516988038,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "self_only": [
+        {
+          "theta": [
+            [
+              -3.6551941324954003,
+              -0.18674390853085918,
+              0.0,
+              0.043443019114362755
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 24.921172672999695,
+          "target": "action",
+          "sources": [
+            0
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 3.345224895839882e-07,
+          "finite_difference_error": 4.768485214372239e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 24.921172672999695,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 25.048442201942972,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ],
+          "zero_target_training_events": false,
+          "no_source_history_at_target_events": true,
+          "memory_check": "Exact minimizer Q=0: no eligible source history at target events, nonnegative memory integral, strictly positive ridge",
+          "finite_difference_scope": "Baseline only; central differences are invalid at the memory clipping kink"
+        },
+        {
+          "theta": [
+            [
+              -3.2784670659906947,
+              -0.06583054872492833,
+              0.0,
+              0.13054875941536664
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.07489881684842671,
+              0.10948362518848777,
+              0.12860862708933285,
+              0.13581020500805338
+            ]
+          ],
+          "objective": 62.3379284554654,
+          "target": "state",
+          "sources": [
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 5.440375585585855e-07,
+          "finite_difference_error": 3.9548815499887925e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 79.90936048713739,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 62.337928455465466,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 62.3379284554654,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 62.33792845546553,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 62.3379284554673,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 62.33792845546549,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 79.90936048713739,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "full": [
+        {
+          "theta": [
+            [
+              -3.9763849909127513,
+              -0.052586044104246416,
+              0.0,
+              -0.18796941058582203
+            ]
+          ],
+          "Q": [
+            [
+              -0.009621792442189655,
+              -0.015756428039148587,
+              -0.022352412791958265,
+              -0.028348321291980255
+            ],
+            [
+              0.048040306060470106,
+              0.03253088459058373,
+              0.003627032352146546,
+              -0.0223556034813044
+            ]
+          ],
+          "objective": 23.857221152767654,
+          "target": "action",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 3.5781531703416025e-06,
+          "finite_difference_error": 1.2012043787544142e-07,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 24.92117267299967,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 23.857221152768986,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 23.857221152775217,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 23.857221152768382,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 23.85722115276766,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 23.857221152767654,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 24.92117267299967,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 24.921172672999695,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 24.921172672999695,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -3.2784671562091363,
+              -0.06583054816303646,
+              0.0,
+              0.13054883667162667
+            ]
+          ],
+          "Q": [
+            [
+              -0.028451962425536072,
+              -0.06157574174413648,
+              -0.09780475695878685,
+              -0.1347857537719527
+            ],
+            [
+              0.07489883103826023,
+              0.10948362422945569,
+              0.12860862396700604,
+              0.13581020804628013
+            ]
+          ],
+          "objective": 61.85291760564109,
+          "target": "state",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 2.866799402312381e-07,
+          "finite_difference_error": 2.132158101339048e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 79.90936048713739,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 61.85291760564109,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 61.85291760564322,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 61.85291760564708,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 61.908708094431596,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 61.85291760564193,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 61.852917605641096,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 79.90936048713739,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 62.3379284554654,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        }
+      ]
+    },
+    "edumips64/edumips64": {
+      "poisson": [
+        {
+          "theta": [
+            [
+              -2.5325671063512982,
+              -0.6249843738000279,
+              -0.14761081040520754,
+              -0.2768741707617272
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 31.170804217948795,
+          "target": "action",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 2.8092491277664777e-07,
+          "finite_difference_error": 3.7760558275837816e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 31.170804217948795,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 32.493712602603736,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.1595121916770403,
+              0.09325083875157707,
+              0.32541302625605767,
+              -0.3055600567838705
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 103.60031777887733,
+          "target": "state",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 1.745097042135657e-06,
+          "finite_difference_error": 2.0850097877229473e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 103.60031777887733,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 104.01932564367954,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "self_only": [
+        {
+          "theta": [
+            [
+              -2.542209681653831,
+              -0.6255742561552142,
+              -0.14630960061066686,
+              -0.2708644951230343
+            ]
+          ],
+          "Q": [
+            [
+              -0.02125664738570491,
+              0.01059372334629503,
+              0.010865791710441929,
+              -0.006958942770406657
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 31.157961610801458,
+          "target": "action",
+          "sources": [
+            0
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 6.281663331914045e-06,
+          "finite_difference_error": 1.4339817872456381e-06,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 31.17080421794879,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 31.157961610879095,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 31.1708042213688,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 31.157961610801458,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 31.157961610908355,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 31.170804217950757,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 31.170804217948795,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.662185136855679,
+              0.13208250954567274,
+              0.49645983247139736,
+              -0.22469349721639312
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.09067169949990903,
+              0.1002732465240832,
+              0.0655288243952562,
+              0.015577915275832592
+            ]
+          ],
+          "objective": 94.55113325917091,
+          "target": "state",
+          "sources": [
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 4.1515577531292536e-07,
+          "finite_difference_error": 1.2372752020415295e-08,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 103.6003177788773,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 94.55113325917091,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 94.55113325917151,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 94.55113325917719,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 94.55113325917098,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 94.55113325917112,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 103.60031777887733,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "full": [
+        {
+          "theta": [
+            [
+              -2.5439902887352903,
+              -0.6256944651769971,
+              -0.14605239481536644,
+              -0.2697082753319251
+            ]
+          ],
+          "Q": [
+            [
+              -0.022580915588682023,
+              0.009503066383176847,
+              0.01127998465911177,
+              -0.005679495419851873
+            ],
+            [
+              -0.0002795507494796825,
+              -0.0003084529156074849,
+              -0.00033456199399122747,
+              -0.0003430296598373785
+            ]
+          ],
+          "objective": 31.156714322368938,
+          "target": "action",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 0.0006027711800895355,
+          "finite_difference_error": 9.413417346721146e-06,
+          "numerical_recheck": {
+            "initial_failure": "('Unresolved smooth multi-filter check', {'initial_assertion': \"('full', 0, 0.12281368596524236)\", 'adaptive_fd_errors': {'1e-07': 0.008263842957054748, '1e-08': 0.00115102592745124}, 'initial_projected_gradient': 0.0006027711800895355})",
+            "smaller_step_errors": {
+              "3e-09": 0.0003327767553301047,
+              "1e-09": 3.138821156636895e-05,
+              "3e-10": 9.413417346721146e-06
+            },
+            "coefficients_unchanged": true
+          },
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 31.17080421794879,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 31.156714345584092,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 31.170804223421207,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 31.170804220156096,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 31.170804218009714,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 31.156714322368938,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 31.156714356888493,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 31.170804217948795,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 31.157961610801458,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.6610412425839782,
+              0.13044352401288115,
+              0.49663350195993095,
+              -0.22417050371167804
+            ]
+          ],
+          "Q": [
+            [
+              -0.004315356939223277,
+              -0.011959024858796068,
+              -0.005616521833798923,
+              0.010259324837379192
+            ],
+            [
+              0.09060517632804799,
+              0.1002075402825427,
+              0.06554409367446165,
+              0.015698351389969015
+            ]
+          ],
+          "objective": 94.5465608491386,
+          "target": "state",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 2.7243098526641418e-05,
+          "finite_difference_error": 3.2683922966710016e-07,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 103.6003177788773,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 94.55002657080391,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 94.55002657081553,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 94.5465608491386,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 94.55002657080644,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 94.55002657081425,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 94.55002657081975,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 103.60031777887733,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 94.55113325917091,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        }
+      ]
+    },
+    "bndtools/bnd": {
+      "poisson": [
+        {
+          "theta": [
+            [
+              -2.812537758791999,
+              0.11996075851811579,
+              0.0,
+              0.016734369774174983
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 25.48850920209432,
+          "target": "action",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 4.806219422448521e-09,
+          "finite_difference_error": 3.213111549612208e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 25.48850920209432,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 25.526355309326533,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.601274989105573,
+              0.2768835412237874,
+              0.0,
+              -0.7324147196111848
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 32.24625557404245,
+          "target": "state",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 8.74409273321497e-08,
+          "finite_difference_error": 6.098515477825124e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 32.24625557404245,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 32.88936590911492,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "self_only": [
+        {
+          "theta": [
+            [
+              -2.8230400573682646,
+              0.12064498117746278,
+              0.0,
+              0.021420261859710788
+            ]
+          ],
+          "Q": [
+            [
+              0.006448752009847983,
+              0.009909948490731051,
+              0.0013522137633717435,
+              -0.006568496186291355
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 25.48403468437386,
+          "target": "action",
+          "sources": [
+            0
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 1.400514218416471e-07,
+          "finite_difference_error": 4.809568178361116e-07,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 25.48850920209432,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 25.48403468437386,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 25.484034684374276,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 25.484034684378347,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 25.484034684373878,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 25.48403468437391,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 25.48850920209432,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.688354646704515,
+              0.10951734209490696,
+              0.0,
+              -0.5945995589575093
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              -0.002789993848755785,
+              0.03156889410668912,
+              0.06893959612765835,
+              0.10097289470344825
+            ]
+          ],
+          "objective": 31.107269694989466,
+          "target": "state",
+          "sources": [
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 2.9438074378163037e-07,
+          "finite_difference_error": 1.6712799326974343e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 32.24625557404245,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 31.107269694989466,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 31.10726969498983,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 31.107269694996898,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 31.10726969498949,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 31.107269694994496,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 32.24625557404245,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "full": [
+        {
+          "theta": [
+            [
+              -2.8601520084944196,
+              0.13720202381998067,
+              0.0,
+              0.027298130087685592
+            ]
+          ],
+          "Q": [
+            [
+              -0.0011833533239488765,
+              -0.006715326269948118,
+              -0.013216495743517584,
+              -0.018941744768411962
+            ],
+            [
+              -0.031005992520537436,
+              0.002827929029397281,
+              0.012792451572535293,
+              0.014424837425043044
+            ]
+          ],
+          "objective": 25.44915122586604,
+          "target": "action",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 3.2538014609062582e-06,
+          "finite_difference_error": 1.0278247475063705e-07,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 25.48850920209432,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 25.44915122587101,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 25.449151225867272,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 25.474403331293054,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 25.474403331293267,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 25.44915122586604,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 25.47440333129264,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 25.48850920209432,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 25.48403468437386,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.6762336423996502,
+              0.03591433654346426,
+              0.0,
+              -0.5586794213202765
+            ]
+          ],
+          "Q": [
+            [
+              -0.06521443073368645,
+              -0.03419820697444093,
+              0.01653144777525866,
+              0.060462687759387554
+            ],
+            [
+              -0.0010009837166918333,
+              0.03032368157976183,
+              0.06705620993109104,
+              0.09961039690260176
+            ]
+          ],
+          "objective": 30.87964058148988,
+          "target": "state",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 5.119082484572601e-07,
+          "finite_difference_error": 1.3435637405628788e-08,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 32.24625557404245,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 30.87964058148988,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 30.879640581490584,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 30.87964058148991,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 30.879640581495185,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 30.879640581490197,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 30.87964058148988,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 32.24625557404245,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 31.107269694989466,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        }
+      ]
+    },
+    "cgeo/cgeo": {
+      "poisson": [
+        {
+          "theta": [
+            [
+              -20.0,
+              -3.173478342225177e-07,
+              0.0,
+              0.0
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 1.758223309846573e-07,
+          "target": "action",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 4.420974012866823e-15,
+          "finite_difference_error": 4.295878205046118e-16,
+          "baseline_bound_active": [
+            [
+              0,
+              0
+            ]
+          ],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 1.758223309846573e-07,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 0.4942064519268762,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -2.5854043979969594,
+              0.2356025529786093,
+              0.0,
+              0.0
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 31.247024597309533,
+          "target": "state",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 1.0306214492938892e-09,
+          "finite_difference_error": 1.3161643827052783e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 31.247024597309533,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 31.44321493115748,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "self_only": [
+        {
+          "theta": [
+            [
+              -20.0,
+              -3.173478342225177e-07,
+              0.0,
+              0.0
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 1.758223309846573e-07,
+          "target": "action",
+          "sources": [
+            0
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 4.420974012866823e-15,
+          "finite_difference_error": 4.295878205046118e-16,
+          "baseline_bound_active": [
+            [
+              0,
+              0
+            ]
+          ],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 1.758223309846573e-07,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 0.4942064519268762,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ],
+          "zero_target_training_events": true,
+          "no_source_history_at_target_events": true,
+          "memory_check": "Exact minimizer Q=0: no eligible source history at target events, nonnegative memory integral, strictly positive ridge",
+          "finite_difference_scope": "Baseline only; central differences are invalid at the memory clipping kink"
+        },
+        {
+          "theta": [
+            [
+              -3.301632197819027,
+              0.4133186504475794,
+              0.0,
+              0.0
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.1337698872933225,
+              0.09787162643569018,
+              0.042679233592481686,
+              -0.008629249296652444
+            ]
+          ],
+          "objective": 28.84410383393799,
+          "target": "state",
+          "sources": [
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 4.669115827304893e-08,
+          "finite_difference_error": 2.5885123476803607e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 31.247024597309533,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 28.844103833937996,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 28.84410383393801,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 28.844103833937993,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 28.844103833937993,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 28.84410383393799,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 31.247024597309533,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "full": [
+        {
+          "theta": [
+            [
+              -20.0,
+              -3.173478342225177e-07,
+              0.0,
+              0.0
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 1.758223309846573e-07,
+          "target": "action",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 4.420974012866823e-15,
+          "finite_difference_error": 4.295878205046118e-16,
+          "baseline_bound_active": [
+            [
+              0,
+              0
+            ]
+          ],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 1.758223309846573e-07,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 0.4942064519268762,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ],
+          "zero_target_training_events": true,
+          "no_source_history_at_target_events": true,
+          "memory_check": "Exact minimizer Q=0: no eligible source history at target events, nonnegative memory integral, strictly positive ridge",
+          "finite_difference_scope": "Baseline only; central differences are invalid at the memory clipping kink"
+        },
+        {
+          "theta": [
+            [
+              -3.30163217797368,
+              0.41331864222249737,
+              0.0,
+              0.0
+            ]
+          ],
+          "Q": [
+            [
+              5.209398373586021e-10,
+              6.318488889939865e-10,
+              6.007878379317706e-10,
+              2.7996978052540343e-10
+            ],
+            [
+              0.13376988828307612,
+              0.09787162482432953,
+              0.04267923347440427,
+              -0.008629247935375974
+            ]
+          ],
+          "objective": 28.84410383393799,
+          "target": "state",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 8.315689697946382e-08,
+          "finite_difference_error": 2.192785775446169e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 31.247024597309533,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 28.844103833938004,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 28.84410383393801,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 28.844103833937993,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 31.247024597309533,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 4
+            },
+            {
+              "loss": 28.84410383393799,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 28.84410383393799,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 31.247024597309533,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 28.84410383393799,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        }
+      ]
+    },
+    "elastic/elasticsearch": {
+      "poisson": [
+        {
+          "theta": [
+            [
+              -2.627516941397998,
+              -0.4964158790309917,
+              0.4887537780558211,
+              1.5027885515929307
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 16.553516156523344,
+          "target": "action",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 1.0455018295552065e-08,
+          "finite_difference_error": 3.988661774938328e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 16.553516156523344,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 20.489523783751093,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -1.3611046648058702,
+              -0.5682596071617113,
+              -0.004789020216939494,
+              -0.8054144288329605
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 26.674449739174218,
+          "target": "state",
+          "sources": [],
+          "optimizer_success": true,
+          "projected_gradient": 5.836966543437683e-08,
+          "finite_difference_error": 8.734125506607674e-10,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 26.674449739174218,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 29.003388083019317,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "self_only": [
+        {
+          "theta": [
+            [
+              -2.68258649948138,
+              -0.5065084192846244,
+              0.5116948424479345,
+              1.3375031551115026
+            ]
+          ],
+          "Q": [
+            [
+              0.05362831271787721,
+              0.04878548664806487,
+              0.01564273965412147,
+              -0.01815845505926548
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "objective": 16.36616205658522,
+          "target": "action",
+          "sources": [
+            0
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 6.477906253632426e-07,
+          "finite_difference_error": 1.5375210968158934e-08,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 16.553516156523344,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 16.36616205658522,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 16.366162056585303,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 16.366162056586926,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 16.36616205658522,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 16.366162056588834,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 16.553516156523344,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -1.7275755854593067,
+              -0.5496367685879723,
+              0.15888800088405178,
+              -0.6604569419291224
+            ]
+          ],
+          "Q": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.024763095541756347,
+              0.0395317731745727,
+              0.04896733074865267,
+              0.04997604262647672
+            ]
+          ],
+          "objective": 25.48520566733651,
+          "target": "state",
+          "sources": [
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 4.859801969736566e-07,
+          "finite_difference_error": 6.018218764167997e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 26.674449739174218,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 25.48520566733651,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 25.48520566733654,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 25.48520566733983,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 25.485205667336682,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 25.485205667336853,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 26.674449739174218,
+              "success": true,
+              "message": "nested_poisson"
+            }
+          ]
+        }
+      ],
+      "full": [
+        {
+          "theta": [
+            [
+              -2.6906672379687073,
+              -0.5074558712477357,
+              0.5147632983024132,
+              1.3162833379328356
+            ]
+          ],
+          "Q": [
+            [
+              0.05090316014523988,
+              0.05006782427462637,
+              0.019905191373381304,
+              -0.011945076810470358
+            ],
+            [
+              -0.01171554371477256,
+              -0.013398581693352053,
+              -0.014033347429911002,
+              -0.014366044085533564
+            ]
+          ],
+          "objective": 16.329391109075353,
+          "target": "action",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 1.930042151876421e-06,
+          "finite_difference_error": 2.766483938354335e-08,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 16.553516156523344,
+              "success": true,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "start": 0
+            },
+            {
+              "loss": 16.329391109075388,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 16.329391109076134,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 16.329391109075353,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 16.32939110908671,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 16.329391109075537,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 16.329391109075917,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 16.553516156523344,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 16.36616205658522,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        },
+        {
+          "theta": [
+            [
+              -1.7275755510249373,
+              -0.5496367794955053,
+              0.1588881014252128,
+              -0.6604569343131188
+            ]
+          ],
+          "Q": [
+            [
+              -0.009666985037707992,
+              -0.02139523345143713,
+              -0.028324214144015387,
+              -0.0326902897624943
+            ],
+            [
+              0.024763096249501845,
+              0.03953176257973418,
+              0.04896732447489359,
+              0.04997605080859291
+            ]
+          ],
+          "objective": 25.448873823986357,
+          "target": "state",
+          "sources": [
+            0,
+            1
+          ],
+          "optimizer_success": true,
+          "projected_gradient": 6.475466907129857e-08,
+          "finite_difference_error": 6.005561572329876e-09,
+          "baseline_bound_active": [],
+          "weight_bound_active": false,
+          "candidates": [
+            {
+              "loss": 26.674449739174218,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 0
+            },
+            {
+              "loss": 25.448873823986357,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 1
+            },
+            {
+              "loss": 25.44887382398649,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 2
+            },
+            {
+              "loss": 25.448873823986872,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 3
+            },
+            {
+              "loss": 25.4488738239864,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 4
+            },
+            {
+              "loss": 25.448873823986382,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 5
+            },
+            {
+              "loss": 25.44887382398636,
+              "success": true,
+              "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+              "start": 6
+            },
+            {
+              "loss": 26.674449739174218,
+              "success": true,
+              "message": "nested_poisson"
+            },
+            {
+              "loss": 25.48520566733651,
+              "success": true,
+              "message": "nested_self"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "session_scores": {
+    "eca0f656-438e-4f80-b717-0a0e07b972a0": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "19a70af0-b1cf-406d-b04a-9eb4b24c1a0c",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 3,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.8859153039823505,
+        "per_type_loglik": [
+          -0.16696282913011554,
+          -0.718952474852235
+        ],
+        "time_loglik_given_typed_history": -0.8859153039823505,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4384820032299022,
+        "per_type_loglik": [
+          -0.1476328087113744,
+          -0.2908491945185278
+        ],
+        "time_loglik_given_typed_history": -0.4384820032299022,
+        "mark_loglik": 0.0
+      }
+    },
+    "e4b6127a-116e-4090-a7fb-f63b156a59c4": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "e21f5215-2db6-4d2b-a4fb-38e7aa6cadac",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 13,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.655898483867777,
+        "per_type_loglik": [
+          -0.1446723586329857,
+          -0.5112261252347914
+        ],
+        "time_loglik_given_typed_history": -0.655898483867777,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3695603688318332,
+        "per_type_loglik": [
+          -0.09949172397466902,
+          -0.2700686448571642
+        ],
+        "time_loglik_given_typed_history": -0.3695603688318332,
+        "mark_loglik": 0.0
+      }
+    },
+    "bbefc3ec-0057-48f4-ab17-817d83c8527e": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "4cd14081-a1e7-4a64-8dba-b8563a347b42",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 19,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.8827247236498608,
+        "per_type_loglik": [
+          -0.1664591107453992,
+          -0.7162656129044616
+        ],
+        "time_loglik_given_typed_history": -0.8827247236498608,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.43702382654543326,
+        "per_type_loglik": [
+          -0.1471385966022359,
+          -0.2898852299431974
+        ],
+        "time_loglik_given_typed_history": -0.43702382654543326,
+        "mark_loglik": 0.0
+      }
+    },
+    "aad12107-bd96-4590-9b4e-74fe8ddb0ba9": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "2db3a167-94d3-49f1-83cc-9f80ad410ec8",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 20,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.42912755259172064,
+        "per_type_loglik": [
+          -0.09002410894164485,
+          -0.3391034436500758
+        ],
+        "time_loglik_given_typed_history": -0.42912755259172064,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.2232558720560886,
+        "per_type_loglik": [
+          -0.07486044332452085,
+          -0.14839542873156775
+        ],
+        "time_loglik_given_typed_history": -0.2232558720560886,
+        "mark_loglik": 0.0
+      }
+    },
+    "46b43f93-fa35-4286-b54c-da0313e8b4f4": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "2db3a167-94d3-49f1-83cc-9f80ad410ec8",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 22,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.46350224708336,
+        "per_type_loglik": [
+          -4.1737182128625605,
+          -3.2897840342208
+        ],
+        "time_loglik_given_typed_history": -5.584249482865231,
+        "mark_loglik": -1.879252764218129
+      },
+      "full": {
+        "typed_loglik": -8.155351757603365,
+        "per_type_loglik": [
+          -4.259334604305956,
+          -3.8960171532974077
+        ],
+        "time_loglik_given_typed_history": -6.653881152863535,
+        "mark_loglik": -1.5014706047398292
+      }
+    },
+    "e34c26dd-b98b-4860-80c6-737aa1c2bc0d": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "19a70af0-b1cf-406d-b04a-9eb4b24c1a0c",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 25,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.29448660396804804,
+        "per_type_loglik": [
+          -0.06472131346149891,
+          -0.22976529050654912
+        ],
+        "time_loglik_given_typed_history": -0.29448660396804804,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.1564790123970201,
+        "per_type_loglik": [
+          -0.0523739558142644,
+          -0.10410505658275572
+        ],
+        "time_loglik_given_typed_history": -0.1564790123970201,
+        "mark_loglik": 0.0
+      }
+    },
+    "1edafb03-a035-40d1-bc11-1aedacfbc1a0": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "d7dbb4fd-1f32-4289-886d-a6340b004194",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 36,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -10.389615187226727,
+        "per_type_loglik": [
+          -0.1027355173590173,
+          -10.28687966986771
+        ],
+        "time_loglik_given_typed_history": -9.560300273083156,
+        "mark_loglik": -0.8293149141435716
+      },
+      "full": {
+        "typed_loglik": -7.355030728374921,
+        "per_type_loglik": [
+          -0.20203767204986117,
+          -7.15299305632506
+        ],
+        "time_loglik_given_typed_history": -6.657576740546002,
+        "mark_loglik": -0.6974539878289185
+      }
+    },
+    "c903f27e-667e-4021-bda8-1a187b34fd8d": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "978a81ef-7f13-4ecf-98b6-73b3467cac02",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 40,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.7973535180173135,
+        "per_type_loglik": [
+          -0.15283531970527905,
+          -0.6445181983120344
+        ],
+        "time_loglik_given_typed_history": -0.7973535180173135,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3978061415827061,
+        "per_type_loglik": [
+          -0.1338519593848061,
+          -0.2639541821979
+        ],
+        "time_loglik_given_typed_history": -0.3978061415827061,
+        "mark_loglik": 0.0
+      }
+    },
+    "5a85d6e5-ab4d-4ea0-bc12-c3d0b2131b81": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "0acd1c38-a4ed-45b9-9437-1587a84eac24",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 43,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.2157463009032488,
+        "per_type_loglik": [
+          -0.049028438275879625,
+          -0.16671786262736918
+        ],
+        "time_loglik_given_typed_history": -0.2157463009032488,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.11636557400967475,
+        "per_type_loglik": [
+          -0.038896361249475084,
+          -0.07746921276019966
+        ],
+        "time_loglik_given_typed_history": -0.11636557400967475,
+        "mark_loglik": 0.0
+      }
+    },
+    "c6ae3bdd-7012-4627-8870-cda0a309a557": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "978a81ef-7f13-4ecf-98b6-73b3467cac02",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 45,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.8055812567816274,
+        "per_type_loglik": [
+          -0.15416097972473014,
+          -0.6514202770568973
+        ],
+        "time_loglik_given_typed_history": -0.8055812567816274,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4016031514796181,
+        "per_type_loglik": [
+          -0.13513790568206516,
+          -0.26646524579755293
+        ],
+        "time_loglik_given_typed_history": -0.4016031514796181,
+        "mark_loglik": 0.0
+      }
+    },
+    "0b26e131-d6f5-4fb7-b133-c791fda7e6c3": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "eb172725-1ba5-43a9-9f14-dddde14142ba",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 49,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.8265082946867026,
+        "per_type_loglik": [
+          -0.1759132492980624,
+          -0.6505950453886402
+        ],
+        "time_loglik_given_typed_history": -0.8265082946867026,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.45815302176621747,
+        "per_type_loglik": [
+          -0.1235320468878523,
+          -0.3346209748783652
+        ],
+        "time_loglik_given_typed_history": -0.45815302176621747,
+        "mark_loglik": 0.0
+      }
+    },
+    "5b58e210-1356-48b4-985d-71902dbda698": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "5df1d5a2-16da-43a6-a0a4-3b359fd7c87d",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 53,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3656477861543683,
+        "per_type_loglik": [
+          -0.07830248194057832,
+          -0.28734530421379
+        ],
+        "time_loglik_given_typed_history": -0.3656477861543683,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.1920246658723577,
+        "per_type_loglik": [
+          -0.06433662631821763,
+          -0.12768803955414007
+        ],
+        "time_loglik_given_typed_history": -0.1920246658723577,
+        "mark_loglik": 0.0
+      }
+    },
+    "5a3c1dce-4679-4943-9d98-57bba0e80256": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "4ee442d8-2438-41c0-b31d-b44f2f987e94",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 58,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -10.896072448402082,
+        "per_type_loglik": [
+          -0.24406666228362092,
+          -10.652005786118462
+        ],
+        "time_loglik_given_typed_history": -10.257588328762774,
+        "mark_loglik": -0.6384841196393083
+      },
+      "full": {
+        "typed_loglik": -7.829913227172898,
+        "per_type_loglik": [
+          -0.3700350645946907,
+          -7.459878162578207
+        ],
+        "time_loglik_given_typed_history": -7.1151996102499915,
+        "mark_loglik": -0.7147136169229062
+      }
+    },
+    "15b97c91-4331-4a4d-a074-b1cdcd931f36": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "8da886fb-2148-4062-9a94-fc31b477bf5c",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 82,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -18.943259594298837,
+        "per_type_loglik": [
+          -4.86908433327758,
+          -14.074175261021258
+        ],
+        "time_loglik_given_typed_history": -16.650193576733308,
+        "mark_loglik": -2.293066017565529
+      },
+      "full": {
+        "typed_loglik": -12.154520112023725,
+        "per_type_loglik": [
+          -3.1863399989053063,
+          -8.96818011311842
+        ],
+        "time_loglik_given_typed_history": -9.267799687695959,
+        "mark_loglik": -2.886720424327766
+      }
+    },
+    "0ffeb4d3-5f97-4cc7-ac80-38a81459957f": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "d7dbb4fd-1f32-4289-886d-a6340b004194",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 83,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.8685681061244033,
+        "per_type_loglik": [
+          -0.30886824374118904,
+          -1.5596998623832141
+        ],
+        "time_loglik_given_typed_history": -1.8685681061244033,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.868497674634412,
+        "per_type_loglik": [
+          -0.2938444529292032,
+          -0.5746532217052088
+        ],
+        "time_loglik_given_typed_history": -0.868497674634412,
+        "mark_loglik": 0.0
+      }
+    },
+    "207a56b6-853a-440b-9d8a-90a2ed27328d": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "12d32c43-5c19-4ee1-8b2d-902d91486d44",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 88,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -5.738562549414449,
+        "per_type_loglik": [
+          -4.39905795147109,
+          -1.3395045979433586
+        ],
+        "time_loglik_given_typed_history": -3.9520007032849462,
+        "mark_loglik": -1.7865618461295028
+      },
+      "full": {
+        "typed_loglik": -5.1644080810634865,
+        "per_type_loglik": [
+          -4.532866816037049,
+          -0.6315412650264376
+        ],
+        "time_loglik_given_typed_history": -3.8637308548780385,
+        "mark_loglik": -1.300677226185448
+      }
+    },
+    "f26f58ed-8fd2-4120-b24a-facfbbf75f79": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "978a81ef-7f13-4ecf-98b6-73b3467cac02",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 94,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -6.043899580047238,
+        "per_type_loglik": [
+          -4.397416767080744,
+          -1.6464828129664948
+        ],
+        "time_loglik_given_typed_history": -4.198705947325177,
+        "mark_loglik": -1.8451936327220615
+      },
+      "full": {
+        "typed_loglik": -5.005328915071044,
+        "per_type_loglik": [
+          -4.4028777877985465,
+          -0.6024511272724978
+        ],
+        "time_loglik_given_typed_history": -3.9233244335589696,
+        "mark_loglik": -1.0820044815120746
+      }
+    },
+    "ac93f49e-12cf-4665-9008-57b7a5fdd973": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "e21f5215-2db6-4d2b-a4fb-38e7aa6cadac",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 96,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5656419783830362,
+        "per_type_loglik": [
+          -0.12750400158147998,
+          -0.43813797680155625
+        ],
+        "time_loglik_given_typed_history": -0.5656419783830362,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3218563332157609,
+        "per_type_loglik": [
+          -0.08656730136334784,
+          -0.23528903185241304
+        ],
+        "time_loglik_given_typed_history": -0.3218563332157609,
+        "mark_loglik": 0.0
+      }
+    },
+    "804ffeb0-3997-4339-a8dc-bb9f56813d18": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "fd1caea7-6a94-4b04-bc66-0cb6e056bb1b",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 104,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.6486455144006555,
+        "per_type_loglik": [
+          -0.11611168175226924,
+          -5.532533832648387
+        ],
+        "time_loglik_given_typed_history": -5.188294035117637,
+        "mark_loglik": -0.4603514792830188
+      },
+      "full": {
+        "typed_loglik": -5.25550361516726,
+        "per_type_loglik": [
+          -0.15035815178558173,
+          -5.105145463381678
+        ],
+        "time_loglik_given_typed_history": -4.817131080075205,
+        "mark_loglik": -0.4383725350920553
+      }
+    },
+    "aad5c42e-d979-4d31-a1c2-b4a6fb6eac2c": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "102d40c2-7404-49e3-aaa1-1e7bc091589a",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 107,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.775760100799598,
+        "per_type_loglik": [
+          -4.314349524245465,
+          -3.4614105765541336
+        ],
+        "time_loglik_given_typed_history": -5.828748449278031,
+        "mark_loglik": -1.9470116515215672
+      },
+      "full": {
+        "typed_loglik": -8.386006147332907,
+        "per_type_loglik": [
+          -4.4778720306047015,
+          -3.9081341167282058
+        ],
+        "time_loglik_given_typed_history": -6.7664099001680045,
+        "mark_loglik": -1.6195962471649024
+      }
+    },
+    "12207d29-e188-4b4e-b9bf-f2360f7f01b4": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "66398a9d-506d-4015-b021-4bdf6e4c1b1b",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 108,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3170525504278599,
+        "per_type_loglik": [
+          -0.06908368932094248,
+          -0.2479688611069174
+        ],
+        "time_loglik_given_typed_history": -0.3170525504278599,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.16781743710966474,
+        "per_type_loglik": [
+          -0.056187969106073744,
+          -0.111629468003591
+        ],
+        "time_loglik_given_typed_history": -0.16781743710966474,
+        "mark_loglik": 0.0
+      }
+    },
+    "bb0579fb-4e40-4965-bd9c-834b08fe6388": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6ada9ed3-cbfb-47df-aa6b-3bc0b54dff18",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 109,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.998820667666143,
+        "per_type_loglik": [
+          -4.306456707921832,
+          -3.692363959744311
+        ],
+        "time_loglik_given_typed_history": -6.041597855779045,
+        "mark_loglik": -1.9572228118870978
+      },
+      "full": {
+        "typed_loglik": -8.957119213465731,
+        "per_type_loglik": [
+          -4.363700212758288,
+          -4.593419000707444
+        ],
+        "time_loglik_given_typed_history": -7.4583654737057286,
+        "mark_loglik": -1.4987537397600024
+      }
+    },
+    "2f82f4f9-ea2e-46a7-a2fc-062b403c19bd": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "66398a9d-506d-4015-b021-4bdf6e4c1b1b",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 110,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.38936648827907566,
+        "per_type_loglik": [
+          -0.08272215525042136,
+          -0.3066443330286543
+        ],
+        "time_loglik_given_typed_history": -0.38936648827907566,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.20374309882432218,
+        "per_type_loglik": [
+          -0.06828397229668831,
+          -0.13545912652763387
+        ],
+        "time_loglik_given_typed_history": -0.20374309882432218,
+        "mark_loglik": 0.0
+      }
+    },
+    "0ddd1026-6ec6-4803-8375-70c89f886f59": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "0b86318e-c93a-4c73-8cfe-8f6e7509a4ba",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 112,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.8163967829177003,
+        "per_type_loglik": [
+          -0.1558993619341676,
+          -0.6604974209835327
+        ],
+        "time_loglik_given_typed_history": -0.8163967829177003,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4065886220915872,
+        "per_type_loglik": [
+          -0.1368265017470963,
+          -0.26976212034449093
+        ],
+        "time_loglik_given_typed_history": -0.4065886220915872,
+        "mark_loglik": 0.0
+      }
+    },
+    "6b61452e-2411-48ba-9c19-941104d4d185": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "2db3a167-94d3-49f1-83cc-9f80ad410ec8",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 120,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.39664718425539,
+        "per_type_loglik": [
+          -0.09760130534066938,
+          -5.299045878914721
+        ],
+        "time_loglik_given_typed_history": -4.992943788625827,
+        "mark_loglik": -0.40370339562956303
+      },
+      "full": {
+        "typed_loglik": -5.026969662916314,
+        "per_type_loglik": [
+          -0.12399175048654949,
+          -4.9029779124297646
+        ],
+        "time_loglik_given_typed_history": -4.490276132702704,
+        "mark_loglik": -0.5366935302136104
+      }
+    },
+    "e647e581-c161-44af-88ff-f0dad75847da": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "ec048697-261f-4811-b0b2-d3a13bf03577",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 202,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.1100686294071136,
+        "per_type_loglik": [
+          -0.20148233695654724,
+          -0.9085862924505664
+        ],
+        "time_loglik_given_typed_history": -1.1100686294071136,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.5397070973979085,
+        "per_type_loglik": [
+          -0.1819714572361116,
+          -0.3577356401617969
+        ],
+        "time_loglik_given_typed_history": -0.5397070973979085,
+        "mark_loglik": 0.0
+      }
+    },
+    "31196ab0-3cda-4f8d-8770-e4bcf60224b3": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "46290c9e-7167-426e-afb7-266ed26fa5a2",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 205,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.0845452293606577,
+        "per_type_loglik": [
+          -0.22078112982584355,
+          -0.863764099534814
+        ],
+        "time_loglik_given_typed_history": -1.0845452293606577,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.5889267765573223,
+        "per_type_loglik": [
+          -0.15909406362022877,
+          -0.4298327129370935
+        ],
+        "time_loglik_given_typed_history": -0.5889267765573223,
+        "mark_loglik": 0.0
+      }
+    },
+    "6b82417c-ef61-454c-8a8a-4e065cc6033d": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "01c28fe1-71d6-49c6-abf4-e6ac1a8026a6",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 208,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.2363115310617187,
+        "per_type_loglik": [
+          -0.05320413058374875,
+          -0.18310740047796994
+        ],
+        "time_loglik_given_typed_history": -0.2363115310617187,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.12693103639579015,
+        "per_type_loglik": [
+          -0.04244367381652427,
+          -0.08448736257926588
+        ],
+        "time_loglik_given_typed_history": -0.12693103639579015,
+        "mark_loglik": 0.0
+      }
+    },
+    "b2852e55-614f-4785-8cf5-00def5419a38": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "01c28fe1-71d6-49c6-abf4-e6ac1a8026a6",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 209,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.4211259282516375,
+        "per_type_loglik": [
+          -0.08856495029349841,
+          -0.3325609779581391
+        ],
+        "time_loglik_given_typed_history": -0.4211259282516375,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.21934182307776814,
+        "per_type_loglik": [
+          -0.07354092577639268,
+          -0.14580089730137546
+        ],
+        "time_loglik_given_typed_history": -0.21934182307776814,
+        "mark_loglik": 0.0
+      }
+    },
+    "db31fce8-6410-42be-93b7-f5ce60a4ed8b": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "01c28fe1-71d6-49c6-abf4-e6ac1a8026a6",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 210,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -4.493336396292935,
+        "per_type_loglik": [
+          -3.9812724630125174,
+          -0.5120639332804174
+        ],
+        "time_loglik_given_typed_history": -2.9241610842402417,
+        "mark_loglik": -1.569175312052693
+      },
+      "full": {
+        "typed_loglik": -4.356349120280391,
+        "per_type_loglik": [
+          -4.141346234094917,
+          -0.21500288618547347
+        ],
+        "time_loglik_given_typed_history": -3.263974071655386,
+        "mark_loglik": -1.092375048625005
+      }
+    },
+    "0645147d-4f5c-4ab8-b0d3-4dd923567c84": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "02c07a27-e90a-41af-8657-d0f93e61f75a",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 211,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.286691315129961,
+        "per_type_loglik": [
+          -4.166072665478658,
+          -3.1206186496513024
+        ],
+        "time_loglik_given_typed_history": -5.365718342986516,
+        "mark_loglik": -1.9209729721434448
+      },
+      "full": {
+        "typed_loglik": -7.99030393899179,
+        "per_type_loglik": [
+          -4.225947039829646,
+          -3.764356899162144
+        ],
+        "time_loglik_given_typed_history": -6.490922180509862,
+        "mark_loglik": -1.4993817584819285
+      }
+    },
+    "26888e5b-a2b0-45ad-82b9-92e53a1f3027": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "770f9416-4c32-4ef0-aa09-cbd0fc033a46",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 213,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.681946226306358,
+        "per_type_loglik": [
+          -0.12273567023974594,
+          -5.559210556066612
+        ],
+        "time_loglik_given_typed_history": -5.2213677002898935,
+        "mark_loglik": -0.4605785260164641
+      },
+      "full": {
+        "typed_loglik": -5.963413454345159,
+        "per_type_loglik": [
+          -0.13942261015499174,
+          -5.823990844190167
+        ],
+        "time_loglik_given_typed_history": -5.5704446855194565,
+        "mark_loglik": -0.3929687688257024
+      }
+    },
+    "2b5ab530-5fa4-43bd-aff6-8d0fa2d7a4fc": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6280c8f1-48b1-4a12-96de-b0e79f76cafc",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 216,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3781730587930375,
+        "per_type_loglik": [
+          -0.08064259657473616,
+          -0.2975304622183013
+        ],
+        "time_loglik_given_typed_history": -0.3781730587930375,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.19822045104057504,
+        "per_type_loglik": [
+          -0.06642346329874693,
+          -0.1317969877418281
+        ],
+        "time_loglik_given_typed_history": -0.19822045104057504,
+        "mark_loglik": 0.0
+      }
+    },
+    "92d84c90-f2d5-4a53-b5b9-d330cb1eb093": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "88a659c4-1a91-4c2f-96a3-6130a6075421",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 219,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.2554682022616413,
+        "per_type_loglik": [
+          -0.0570426532157735,
+          -0.1984255490458678
+        ],
+        "time_loglik_given_typed_history": -0.2554682022616413,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.13671433415597758,
+        "per_type_loglik": [
+          -0.04573005563944902,
+          -0.09098427851652856
+        ],
+        "time_loglik_given_typed_history": -0.13671433415597758,
+        "mark_loglik": 0.0
+      }
+    },
+    "fa8489c4-f713-4dac-a3bf-2f781bd6133c": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "88a659c4-1a91-4c2f-96a3-6130a6075421",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 222,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.2277725518775787,
+        "per_type_loglik": [
+          -0.05147745708170922,
+          -0.17629509479586947
+        ],
+        "time_loglik_given_typed_history": -0.2277725518775787,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.12255222014683191,
+        "per_type_loglik": [
+          -0.04097326928691075,
+          -0.08157895085992116
+        ],
+        "time_loglik_given_typed_history": -0.12255222014683191,
+        "mark_loglik": 0.0
+      }
+    },
+    "644ded6a-cb44-4623-8585-580e2c07cd4d": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "7edb128f-a811-4ec4-8385-8931005af224",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 224,
+      "event_count": 6,
+      "poisson": {
+        "typed_loglik": -17.292799745957026,
+        "per_type_loglik": [
+          -0.4780365201535949,
+          -16.814763225803432
+        ],
+        "time_loglik_given_typed_history": -16.371504323610246,
+        "mark_loglik": -0.9212954223467804
+      },
+      "full": {
+        "typed_loglik": -13.779088028185978,
+        "per_type_loglik": [
+          -0.5838977117242267,
+          -13.195190316461751
+        ],
+        "time_loglik_given_typed_history": -12.936315085243727,
+        "mark_loglik": -0.8427729429422506
+      }
+    },
+    "1685f78f-7f80-4654-98d7-1168d3cc00df": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 235,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5596604615984718,
+        "per_type_loglik": [
+          -0.11317850843812735,
+          -0.4464819531603445
+        ],
+        "time_loglik_given_typed_history": -0.5596604615984718,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.28628878674217184,
+        "per_type_loglik": [
+          -0.09613232817554508,
+          -0.19015645856662677
+        ],
+        "time_loglik_given_typed_history": -0.28628878674217184,
+        "mark_loglik": 0.0
+      }
+    },
+    "1a7ab1c0-58fb-40ee-9082-6dfda73906f7": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 236,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5962680105601661,
+        "per_type_loglik": [
+          -0.11947649188047003,
+          -0.47679151867969605
+        ],
+        "time_loglik_given_typed_history": -0.5962680105601661,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.30371543812238094,
+        "per_type_loglik": [
+          -0.1020200445279394,
+          -0.20169539359444155
+        ],
+        "time_loglik_given_typed_history": -0.30371543812238094,
+        "mark_loglik": 0.0
+      }
+    },
+    "54fd77ee-e698-4806-bdc8-58e882b2490c": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 237,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -4.513509683684093,
+        "per_type_loglik": [
+          -4.001435469673414,
+          -0.5120742140106792
+        ],
+        "time_loglik_given_typed_history": -2.9198331298152684,
+        "mark_loglik": -1.593676553868825
+      },
+      "full": {
+        "typed_loglik": -4.362032155820628,
+        "per_type_loglik": [
+          -4.147025409042651,
+          -0.21500674677797704
+        ],
+        "time_loglik_given_typed_history": -3.270607150543211,
+        "mark_loglik": -1.0914250052774168
+      }
+    },
+    "84e84557-8a0c-4ae9-ba0a-730a41329ab8": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 238,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.2653834502770141,
+        "per_type_loglik": [
+          -0.05901112474831186,
+          -0.20637232552870222
+        ],
+        "time_loglik_given_typed_history": -0.2653834502770141,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.141756923444383,
+        "per_type_loglik": [
+          -0.04742455288655366,
+          -0.09433237055782936
+        ],
+        "time_loglik_given_typed_history": -0.141756923444383,
+        "mark_loglik": 0.0
+      }
+    },
+    "9867c20d-d8f9-44b3-bea9-dfce3536c8c0": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 239,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.30765530662907,
+        "per_type_loglik": [
+          -0.0672736724336626,
+          -0.2403816341954074
+        ],
+        "time_loglik_given_typed_history": -0.30765530662907,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.16310358196448038,
+        "per_type_loglik": [
+          -0.054602104040745336,
+          -0.10850147792373505
+        ],
+        "time_loglik_given_typed_history": -0.16310358196448038,
+        "mark_loglik": 0.0
+      }
+    },
+    "e618ce39-2412-454d-81cc-95f764c71cef": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 240,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -3.4877267959555556,
+        "per_type_loglik": [
+          -0.5100542816875965,
+          -2.977672514267959
+        ],
+        "time_loglik_given_typed_history": -3.4877267959555556,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.5264961586973862,
+        "per_type_loglik": [
+          -0.518763805689198,
+          -1.0077323530081883
+        ],
+        "time_loglik_given_typed_history": -1.5264961586973862,
+        "mark_loglik": 0.0
+      }
+    },
+    "f11ba89d-45ce-4d77-a001-62ff7f8a2e88": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "6bbe1e21-2c59-4af2-92ea-6dc709f03b9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 241,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.2235802705496404,
+        "per_type_loglik": [
+          -0.21838393417312066,
+          -1.0051963363765197
+        ],
+        "time_loglik_given_typed_history": -1.2235802705496404,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.5901420160799467,
+        "per_type_loglik": [
+          -0.19910134392137208,
+          -0.39104067215857463
+        ],
+        "time_loglik_given_typed_history": -0.5901420160799467,
+        "mark_loglik": 0.0
+      }
+    },
+    "b9fe1db6-7f96-435e-b021-661d206f97b8": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "75f716c1-20ad-43a7-8bbc-a83d72cf58e6",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 242,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -5.0766507753578445,
+        "per_type_loglik": [
+          -4.245684509587768,
+          -0.830966265770076
+        ],
+        "time_loglik_given_typed_history": -3.2534187565416595,
+        "mark_loglik": -1.823232018816185
+      },
+      "full": {
+        "typed_loglik": -4.588497619407659,
+        "per_type_loglik": [
+          -4.257879650676985,
+          -0.3306179687306738
+        ],
+        "time_loglik_given_typed_history": -3.505692012622207,
+        "mark_loglik": -1.0828056067854517
+      }
+    },
+    "620d37d0-406e-45cb-a936-156bf38482e7": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "83b96e58-7a10-4980-8979-b4e4e152f2b5",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 247,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.825179684691395,
+        "per_type_loglik": [
+          -0.3030278684044026,
+          -1.5221518162869925
+        ],
+        "time_loglik_given_typed_history": -1.825179684691395,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.8501467878666069,
+        "per_type_loglik": [
+          -0.2875892475732717,
+          -0.5625575402933353
+        ],
+        "time_loglik_given_typed_history": -0.8501467878666069,
+        "mark_loglik": 0.0
+      }
+    },
+    "fdd77e12-d5cb-408e-bca5-72bee739ae59": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "43f2b44f-b805-4081-8b58-37d1c6365951",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 253,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.803881510760027,
+        "per_type_loglik": [
+          -0.06351736558450188,
+          -2.740364145175525
+        ],
+        "time_loglik_given_typed_history": -2.5723902273282837,
+        "mark_loglik": -0.23149128343174308
+      },
+      "full": {
+        "typed_loglik": -3.841668722844037,
+        "per_type_loglik": [
+          -0.08383646651972348,
+          -3.7578322563243134
+        ],
+        "time_loglik_given_typed_history": -3.4329221776680283,
+        "mark_loglik": -0.4087465451760086
+      }
+    },
+    "a4fa8338-7101-4f04-8487-61c8377b3e9b": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "dd51e7c8-d54d-416b-bd4c-724416fb0c5a",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 254,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.6295735502767208,
+        "per_type_loglik": [
+          -0.12514069759454222,
+          -0.5044328526821785
+        ],
+        "time_loglik_given_typed_history": -0.6295735502767208,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.31948440329337174,
+        "per_type_loglik": [
+          -0.10734997519506805,
+          -0.2121344280983037
+        ],
+        "time_loglik_given_typed_history": -0.31948440329337174,
+        "mark_loglik": 0.0
+      }
+    },
+    "8cb9f8c9-a481-438f-88fc-c0a240ca2694": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "15ea4b43-38d4-4c0c-b9dc-1f750a21acdd",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 256,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.41636723511872215,
+        "per_type_loglik": [
+          -0.08769475423422514,
+          -0.328672480884497
+        ],
+        "time_loglik_given_typed_history": -0.41636723511872215,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.2170110823717829,
+        "per_type_loglik": [
+          -0.0727552604745789,
+          -0.144255821897204
+        ],
+        "time_loglik_given_typed_history": -0.2170110823717829,
+        "mark_loglik": 0.0
+      }
+    },
+    "ebfed7d3-ce23-4276-a73a-23bae59571e6": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "540cf952-ba28-4479-9cef-d396fc4fd30a",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 259,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.7051898032008438,
+        "per_type_loglik": [
+          -0.1377861218400308,
+          -0.567403681360813
+        ],
+        "time_loglik_given_typed_history": -0.7051898032008438,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3550026019146765,
+        "per_type_loglik": [
+          -0.1193626256431316,
+          -0.23563997627154484
+        ],
+        "time_loglik_given_typed_history": -0.3550026019146765,
+        "mark_loglik": 0.0
+      }
+    },
+    "291cd3d1-93de-4307-8df6-0be72f30607c": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "7102f2b5-1b32-46d4-85e6-62d5e590e0c9",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 260,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.2684650820754397,
+        "per_type_loglik": [
+          -0.15192008529646123,
+          -3.1165449967789787
+        ],
+        "time_loglik_given_typed_history": -3.0591096249331495,
+        "mark_loglik": -0.2093554571422902
+      },
+      "full": {
+        "typed_loglik": -4.610994622980775,
+        "per_type_loglik": [
+          -0.17769576578856902,
+          -4.433298857192206
+        ],
+        "time_loglik_given_typed_history": -4.200503392136915,
+        "mark_loglik": -0.41049123084385997
+      }
+    },
+    "3f702bd3-9da1-4560-9234-5b5c1b03e932": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "7102f2b5-1b32-46d4-85e6-62d5e590e0c9",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 261,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.6780848803603352,
+        "per_type_loglik": [
+          -0.1332860944967374,
+          -0.5447987858635979
+        ],
+        "time_loglik_given_typed_history": -0.6780848803603352,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.34231454503524494,
+        "per_type_loglik": [
+          -0.11507023678661507,
+          -0.22724430824862987
+        ],
+        "time_loglik_given_typed_history": -0.34231454503524494,
+        "mark_loglik": 0.0
+      }
+    },
+    "b0e8d4b1-2b47-4631-a758-3120eb68bfc4": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "7102f2b5-1b32-46d4-85e6-62d5e590e0c9",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 262,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.27541267003584297,
+        "per_type_loglik": [
+          -0.06099006478539115,
+          -0.21442260525045181
+        ],
+        "time_loglik_given_typed_history": -0.27541267003584297,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.14684334423271803,
+        "per_type_loglik": [
+          -0.0491341809023031,
+          -0.09770916333041492
+        ],
+        "time_loglik_given_typed_history": -0.14684334423271803,
+        "mark_loglik": 0.0
+      }
+    },
+    "fbf980de-30f0-417c-9ec5-3b12e7baa2d8": {
+      "repo": "azure/azure-sdk-for-java",
+      "task_id": "7102f2b5-1b32-46d4-85e6-62d5e590e0c9",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 263,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3188164140565256,
+        "per_type_loglik": [
+          -0.06942239993239732,
+          -0.2493940141241283
+        ],
+        "time_loglik_given_typed_history": -0.3188164140565256,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.16870100270809485,
+        "per_type_loglik": [
+          -0.05648525822040721,
+          -0.11221574448768765
+        ],
+        "time_loglik_given_typed_history": -0.16870100270809485,
+        "mark_loglik": 0.0
+      }
+    },
+    "861886dc-eaf5-4f80-bc3a-12fcc82a2b7b": {
+      "repo": "edumips64/edumips64",
+      "task_id": "5156d91d-5b7a-4324-97b9-3984043c7a9a",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 6,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.9825966972128828,
+        "per_type_loglik": [
+          -0.34280291471714586,
+          -1.639793782495737
+        ],
+        "time_loglik_given_typed_history": -1.9825966972128828,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.4013199064316855,
+        "per_type_loglik": [
+          -0.33855194661813565,
+          -1.0627679598135498
+        ],
+        "time_loglik_given_typed_history": -1.4013199064316855,
+        "mark_loglik": 0.0
+      }
+    },
+    "8acc90c1-3740-490d-a4c6-bab6628a2c1b": {
+      "repo": "edumips64/edumips64",
+      "task_id": "060130d4-9a30-445a-b046-83ad0785e612",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 11,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.744004519979333,
+        "per_type_loglik": [
+          -0.18616787231171777,
+          -0.5578366476676153
+        ],
+        "time_loglik_given_typed_history": -0.744004519979333,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.5357186869019669,
+        "per_type_loglik": [
+          -0.1839320430226814,
+          -0.3517866438792855
+        ],
+        "time_loglik_given_typed_history": -0.5357186869019669,
+        "mark_loglik": 0.0
+      }
+    },
+    "f9285bdd-665c-4454-bd6f-50e2d57384ec": {
+      "repo": "edumips64/edumips64",
+      "task_id": "e1cd2c29-d380-4805-b09a-e6aa1a674fa2",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 18,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -5.700127855089788,
+        "per_type_loglik": [
+          -0.40886459784469986,
+          -5.291263257245088
+        ],
+        "time_loglik_given_typed_history": -5.567130372826426,
+        "mark_loglik": -0.13299748226336128
+      },
+      "full": {
+        "typed_loglik": -5.632844440290228,
+        "per_type_loglik": [
+          -0.4065400585131959,
+          -5.226304381777032
+        ],
+        "time_loglik_given_typed_history": -5.452118451126182,
+        "mark_loglik": -0.1807259891640456
+      }
+    },
+    "d254dab8-bdcf-47f3-b416-83762c0bf223": {
+      "repo": "edumips64/edumips64",
+      "task_id": "59919815-f1ec-40bc-9ac6-4db3c8a63330",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 24,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.1529026417878416,
+        "per_type_loglik": [
+          -0.24798012617255605,
+          -0.9049225156152857
+        ],
+        "time_loglik_given_typed_history": -1.1529026417878416,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.8222312088758383,
+        "per_type_loglik": [
+          -0.24496075894391922,
+          -0.5772704499319191
+        ],
+        "time_loglik_given_typed_history": -0.8222312088758383,
+        "mark_loglik": 0.0
+      }
+    },
+    "227c7d3b-c6cb-46d0-bc13-f9b54b0fc7bc": {
+      "repo": "edumips64/edumips64",
+      "task_id": "9f16eb67-3477-46eb-b65e-59529dc9fd71",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 42,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.3091041228524618,
+        "per_type_loglik": [
+          -0.2683168855079565,
+          -1.0407872373445053
+        ],
+        "time_loglik_given_typed_history": -1.3091041228524618,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.9313547819031546,
+        "per_type_loglik": [
+          -0.26503622116089687,
+          -0.6663185607422577
+        ],
+        "time_loglik_given_typed_history": -0.9313547819031546,
+        "mark_loglik": 0.0
+      }
+    },
+    "ae4ee9b9-9826-47a0-9aaa-5dfe7ad767a6": {
+      "repo": "edumips64/edumips64",
+      "task_id": "e2d16b03-d2d8-4f2b-abce-d6fc82167caa",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 79,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.4756869481146533,
+        "per_type_loglik": [
+          -0.2885249169700581,
+          -1.1871620311445952
+        ],
+        "time_loglik_given_typed_history": -1.4756869481146533,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.047640583542449,
+        "per_type_loglik": [
+          -0.28498301425727757,
+          -0.7626575692851714
+        ],
+        "time_loglik_given_typed_history": -1.047640583542449,
+        "mark_loglik": 0.0
+      }
+    },
+    "c4763749-17b9-4fbe-9705-8eeb611f4ee7": {
+      "repo": "edumips64/edumips64",
+      "task_id": "060130d4-9a30-445a-b046-83ad0785e612",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 85,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.802738495297492,
+        "per_type_loglik": [
+          -0.32461303989240753,
+          -1.4781254554050847
+        ],
+        "time_loglik_given_typed_history": -1.802738495297492,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.2758313447037954,
+        "per_type_loglik": [
+          -0.32060085349483,
+          -0.9552304912089654
+        ],
+        "time_loglik_given_typed_history": -1.2758313447037954,
+        "mark_loglik": 0.0
+      }
+    },
+    "eabaf4a2-4e0a-4cde-8a9f-49373a2c438b": {
+      "repo": "edumips64/edumips64",
+      "task_id": "0cc85428-1e40-4496-a6f8-edbd90772336",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 121,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.5020935865415035,
+        "per_type_loglik": [
+          -0.29160422515462897,
+          -1.2104893613868746
+        ],
+        "time_loglik_given_typed_history": -1.5020935865415035,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.0660686904149803,
+        "per_type_loglik": [
+          -0.28802237935405073,
+          -0.7780463110609297
+        ],
+        "time_loglik_given_typed_history": -1.0660686904149803,
+        "mark_loglik": 0.0
+      }
+    },
+    "013b5b41-15fa-41b6-ba9b-f8612be7a606": {
+      "repo": "edumips64/edumips64",
+      "task_id": "78d1116b-5a65-416d-8081-73a4396e71f2",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 123,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.7088373552239394,
+        "per_type_loglik": [
+          -0.18009183482574673,
+          -0.5287455203981927
+        ],
+        "time_loglik_given_typed_history": -0.7088373552239394,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.5109782778533819,
+        "per_type_loglik": [
+          -0.17793209918133288,
+          -0.333046178672049
+        ],
+        "time_loglik_given_typed_history": -0.5109782778533819,
+        "mark_loglik": 0.0
+      }
+    },
+    "e3587a26-1eea-4db7-83ed-13383ac9dc06": {
+      "repo": "edumips64/edumips64",
+      "task_id": "a012895d-e247-46b0-a643-891d58ad1fc8",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 127,
+      "event_count": 5,
+      "poisson": {
+        "typed_loglik": -16.009784036915384,
+        "per_type_loglik": [
+          -10.798600143897998,
+          -5.211183893017386
+        ],
+        "time_loglik_given_typed_history": -10.360645527180704,
+        "mark_loglik": -5.64913850973468
+      },
+      "full": {
+        "typed_loglik": -16.127180436468002,
+        "per_type_loglik": [
+          -10.840361786917509,
+          -5.286818649550494
+        ],
+        "time_loglik_given_typed_history": -10.85669526157169,
+        "mark_loglik": -5.2704851748963115
+      }
+    },
+    "6a70c012-102f-4d74-b9c1-e3e022cee8e5": {
+      "repo": "edumips64/edumips64",
+      "task_id": "e3fbc96e-f8bd-4dc4-8f99-6c2ab69ac746",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 133,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.076695048937133,
+        "per_type_loglik": [
+          -0.23749315860723047,
+          -0.8392018903299026
+        ],
+        "time_loglik_given_typed_history": -1.076695048937133,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.76894677184652,
+        "per_type_loglik": [
+          -0.23460788087648332,
+          -0.5343388909700367
+        ],
+        "time_loglik_given_typed_history": -0.76894677184652,
+        "mark_loglik": 0.0
+      }
+    },
+    "d9d34c99-de41-4dd4-83f2-0cef80b5f659": {
+      "repo": "edumips64/edumips64",
+      "task_id": "e1cd2c29-d380-4805-b09a-e6aa1a674fa2",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 135,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.734035158189658,
+        "per_type_loglik": [
+          -0.39815692749239134,
+          -7.335878230697267
+        ],
+        "time_loglik_given_typed_history": -7.500164866441057,
+        "mark_loglik": -0.23387029174860086
+      },
+      "full": {
+        "typed_loglik": -8.435876640360542,
+        "per_type_loglik": [
+          -0.39590320767663634,
+          -8.039973432683906
+        ],
+        "time_loglik_given_typed_history": -8.122344920730425,
+        "mark_loglik": -0.3135317196301166
+      }
+    },
+    "082519ac-c1f9-498b-9c78-851328070241": {
+      "repo": "edumips64/edumips64",
+      "task_id": "ab82d7a4-2885-4aef-bf5d-7bdd9f7d3d9f",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 136,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -5.559377810189666,
+        "per_type_loglik": [
+          -0.472685843527064,
+          -5.0866919666626025
+        ],
+        "time_loglik_given_typed_history": -5.411684649691633,
+        "mark_loglik": -0.14769316049803294
+      },
+      "full": {
+        "typed_loglik": -5.3599210212421555,
+        "per_type_loglik": [
+          -0.46669943377168505,
+          -4.89322158747047
+        ],
+        "time_loglik_given_typed_history": -5.144410962726447,
+        "mark_loglik": -0.2155100585157088
+      }
+    },
+    "e14c090a-3e70-453e-8948-0359120c0ec6": {
+      "repo": "edumips64/edumips64",
+      "task_id": "6a662daf-a93a-4de0-a28c-bf6e81fbf73f",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 138,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.5092563897213016,
+        "per_type_loglik": [
+          -0.2924340131112188,
+          -1.2168223766100827
+        ],
+        "time_loglik_given_typed_history": -1.5092563897213016,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.071067126894624,
+        "per_type_loglik": [
+          -0.28884139772937645,
+          -0.7822257291652474
+        ],
+        "time_loglik_given_typed_history": -1.071067126894624,
+        "mark_loglik": 0.0
+      }
+    },
+    "cdc9949b-fb8f-480a-8e0d-ea7400648294": {
+      "repo": "edumips64/edumips64",
+      "task_id": "e2d16b03-d2d8-4f2b-abce-d6fc82167caa",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 139,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.890193696570599,
+        "per_type_loglik": [
+          -3.7822322936270014,
+          -4.107961402943598
+        ],
+        "time_loglik_given_typed_history": -6.1839326452130985,
+        "mark_loglik": -1.706261051357501
+      },
+      "full": {
+        "typed_loglik": -7.986311033134838,
+        "per_type_loglik": [
+          -3.7979052717441157,
+          -4.1884057613907215
+        ],
+        "time_loglik_given_typed_history": -6.555897017752151,
+        "mark_loglik": -1.430414015382687
+      }
+    },
+    "bcc192af-3d6e-4ca2-9419-74f02ee75241": {
+      "repo": "edumips64/edumips64",
+      "task_id": "5f2a915c-9aaa-461c-8b03-547c95b1826c",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 264,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.826263977926259,
+        "per_type_loglik": [
+          -6.722982186217886,
+          -1.1032817917083735
+        ],
+        "time_loglik_given_typed_history": -4.940081380998693,
+        "mark_loglik": -2.886182596927566
+      },
+      "full": {
+        "typed_loglik": -7.389835721154583,
+        "per_type_loglik": [
+          -6.678229301815615,
+          -0.711606419338968
+        ],
+        "time_loglik_given_typed_history": -5.202234881711467,
+        "mark_loglik": -2.1876008394431157
+      }
+    },
+    "2f0a9fbf-699c-42b1-9ae4-9230296495d6": {
+      "repo": "edumips64/edumips64",
+      "task_id": "a6bb342f-e5b9-4935-b345-42e310eeebaa",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 265,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -2.294387051964468,
+        "per_type_loglik": [
+          -0.37209455650863943,
+          -1.9222924954558283
+        ],
+        "time_loglik_given_typed_history": -2.294387051964468,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.618934321718475,
+        "per_type_loglik": [
+          -0.3674567440110925,
+          -1.2514775777073825
+        ],
+        "time_loglik_given_typed_history": -1.618934321718475,
+        "mark_loglik": 0.0
+      }
+    },
+    "105efae0-99c8-4a1f-8ccd-82cd1aced616": {
+      "repo": "edumips64/edumips64",
+      "task_id": "694cd9f6-1dcc-4c03-bcdd-9b88782d31e5",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 266,
+      "event_count": 8,
+      "poisson": {
+        "typed_loglik": -17.13399287104047,
+        "per_type_loglik": [
+          -0.22272490936210973,
+          -16.91126796167836
+        ],
+        "time_loglik_given_typed_history": -15.428151925426954,
+        "mark_loglik": -1.7058409456135148
+      },
+      "full": {
+        "typed_loglik": -9.337102976745479,
+        "per_type_loglik": [
+          -0.22002768451569782,
+          -9.117075292229782
+        ],
+        "time_loglik_given_typed_history": -8.562313043610484,
+        "mark_loglik": -0.7747899331349952
+      }
+    },
+    "83f692cc-ef51-45f5-b9e8-8abe1926a5ab": {
+      "repo": "edumips64/edumips64",
+      "task_id": "694cd9f6-1dcc-4c03-bcdd-9b88782d31e5",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 267,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.6839799994459004,
+        "per_type_loglik": [
+          -0.17570558226317562,
+          -0.5082744171827248
+        ],
+        "time_loglik_given_typed_history": -0.6839799994459004,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.49347683278622373,
+        "per_type_loglik": [
+          -0.17360066883067166,
+          -0.3198761639555521
+        ],
+        "time_loglik_given_typed_history": -0.49347683278622373,
+        "mark_loglik": 0.0
+      }
+    },
+    "a19e552e-495e-4858-8afe-04eefea9054c": {
+      "repo": "edumips64/edumips64",
+      "task_id": "694cd9f6-1dcc-4c03-bcdd-9b88782d31e5",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 268,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -6.851250043537188,
+        "per_type_loglik": [
+          -3.4784664592981223,
+          -3.372783584239066
+        ],
+        "time_loglik_given_typed_history": -5.332823814454535,
+        "mark_loglik": -1.5184262290826531
+      },
+      "full": {
+        "typed_loglik": -7.114751725298734,
+        "per_type_loglik": [
+          -3.4948632024874082,
+          -3.619888522811326
+        ],
+        "time_loglik_given_typed_history": -5.852486514677354,
+        "mark_loglik": -1.26226521062138
+      }
+    },
+    "dafcbfc7-efeb-4d0c-a70d-8edae01f333a": {
+      "repo": "edumips64/edumips64",
+      "task_id": "694cd9f6-1dcc-4c03-bcdd-9b88782d31e5",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 269,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -7.832501293714644,
+        "per_type_loglik": [
+          -0.3315605433995648,
+          -7.500940750315079
+        ],
+        "time_loglik_given_typed_history": -7.327851863946988,
+        "mark_loglik": -0.5046494297676567
+      },
+      "full": {
+        "typed_loglik": -7.215745651750107,
+        "per_type_loglik": [
+          -0.3274572898377929,
+          -6.8882883619123145
+        ],
+        "time_loglik_given_typed_history": -6.814614486628174,
+        "mark_loglik": -0.40113116512193336
+      }
+    },
+    "ddfa6054-219f-4613-8669-50fdb13ddd24": {
+      "repo": "edumips64/edumips64",
+      "task_id": "694cd9f6-1dcc-4c03-bcdd-9b88782d31e5",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 270,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.545532825713094,
+        "per_type_loglik": [
+          -0.14761067332732725,
+          -2.397922152385767
+        ],
+        "time_loglik_given_typed_history": -2.3776238279283497,
+        "mark_loglik": -0.16790899778474433
+      },
+      "full": {
+        "typed_loglik": -2.916228699518303,
+        "per_type_loglik": [
+          -0.14607177362482282,
+          -2.77015692589348
+        ],
+        "time_loglik_given_typed_history": -2.700471011771727,
+        "mark_loglik": -0.2157576877465761
+      }
+    },
+    "914a16b7-0742-4327-ba42-2283a8d424f5": {
+      "repo": "edumips64/edumips64",
+      "task_id": "94b18344-8436-411a-9714-691fe1cac875",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 271,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.691951724239944,
+        "per_type_loglik": [
+          -0.1688271599737196,
+          -2.5231245642662246
+        ],
+        "time_loglik_given_typed_history": -2.4393102499663453,
+        "mark_loglik": -0.25264147427359873
+      },
+      "full": {
+        "typed_loglik": -3.2092897019928883,
+        "per_type_loglik": [
+          -0.16680803017995013,
+          -3.042481671812938
+        ],
+        "time_loglik_given_typed_history": -2.839059004253757,
+        "mark_loglik": -0.3702306977391312
+      }
+    },
+    "aed91dad-7e83-4211-b916-c95e32602068": {
+      "repo": "edumips64/edumips64",
+      "task_id": "1aa3bfb1-215c-4fee-8242-b1195930efff",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 278,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -11.141818124046615,
+        "per_type_loglik": [
+          -4.695637751465541,
+          -6.446180372581075
+        ],
+        "time_loglik_given_typed_history": -8.722225760612176,
+        "mark_loglik": -2.4195923634344396
+      },
+      "full": {
+        "typed_loglik": -10.982267283792188,
+        "per_type_loglik": [
+          -4.706472723758691,
+          -6.275794560033497
+        ],
+        "time_loglik_given_typed_history": -8.843675165189973,
+        "mark_loglik": -2.138592118602215
+      }
+    },
+    "537c627c-b0bb-4dec-8cd3-cf3a31aec06f": {
+      "repo": "edumips64/edumips64",
+      "task_id": "359bce8a-293f-4e16-a6d5-32b9dae56ef3",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 280,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -7.494008196349023,
+        "per_type_loglik": [
+          -0.1318137876524488,
+          -7.362194408696574
+        ],
+        "time_loglik_given_typed_history": -6.816848591801658,
+        "mark_loglik": -0.6771596045473656
+      },
+      "full": {
+        "typed_loglik": -5.659016768825979,
+        "per_type_loglik": [
+          -0.13117199717161243,
+          -5.527844771654367
+        ],
+        "time_loglik_given_typed_history": -5.1910760323597485,
+        "mark_loglik": -0.4679407364662307
+      }
+    },
+    "adf5618b-380c-4065-a77a-ab12803931f7": {
+      "repo": "edumips64/edumips64",
+      "task_id": "2696c0b4-3d00-4d7c-a363-981239330306",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 284,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -15.689187601697341,
+        "per_type_loglik": [
+          -8.90171198808089,
+          -6.78747561361645
+        ],
+        "time_loglik_given_typed_history": -10.697446459348592,
+        "mark_loglik": -4.991741142348749
+      },
+      "full": {
+        "typed_loglik": -16.06419770212071,
+        "per_type_loglik": [
+          -8.93528711966688,
+          -7.128910582453829
+        ],
+        "time_loglik_given_typed_history": -9.89788015885374,
+        "mark_loglik": -6.166317543266969
+      }
+    },
+    "04f588ee-e7ef-4e7d-aeb8-baed7d7d14ba": {
+      "repo": "edumips64/edumips64",
+      "task_id": "049d491b-9fdf-41b5-8f04-72d4b068440f",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 285,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.4858650893749943,
+        "per_type_loglik": [
+          -0.1375695814677295,
+          -0.3482955079072648
+        ],
+        "time_loglik_given_typed_history": -0.4858650893749943,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3534494255134242,
+        "per_type_loglik": [
+          -0.1359372847979788,
+          -0.21751214071544536
+        ],
+        "time_loglik_given_typed_history": -0.3534494255134242,
+        "mark_loglik": 0.0
+      }
+    },
+    "b4a8cefd-65d0-48aa-a137-987789c7831d": {
+      "repo": "edumips64/edumips64",
+      "task_id": "412383fe-a16a-4abe-8938-f0eec077e6de",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 289,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -5.895012253319191,
+        "per_type_loglik": [
+          -4.350103155010143,
+          -1.5449090983090477
+        ],
+        "time_loglik_given_typed_history": -3.6973518055427843,
+        "mark_loglik": -2.1976604477764066
+      },
+      "full": {
+        "typed_loglik": -5.360625278145992,
+        "per_type_loglik": [
+          -4.3610152943192135,
+          -0.9996099838267783
+        ],
+        "time_loglik_given_typed_history": -3.5098067381889573,
+        "mark_loglik": -1.850818539957035
+      }
+    },
+    "68c00e85-9542-4896-b1b0-1bdc3f2ebc99": {
+      "repo": "edumips64/edumips64",
+      "task_id": "2f277622-d1b8-4873-8cc2-7cee1b0c26e6",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 290,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.7075000985577216,
+        "per_type_loglik": [
+          -0.15994871665963337,
+          -2.547551381898088
+        ],
+        "time_loglik_given_typed_history": -2.3239394445832495,
+        "mark_loglik": -0.38356065397447203
+      },
+      "full": {
+        "typed_loglik": -3.362489552165945,
+        "per_type_loglik": [
+          -0.1580399693897958,
+          -3.204449582776149
+        ],
+        "time_loglik_given_typed_history": -2.804160693458237,
+        "mark_loglik": -0.558328858707708
+      }
+    },
+    "5e5646eb-ed59-46f0-8a99-a08082f4050c": {
+      "repo": "edumips64/edumips64",
+      "task_id": "001b357a-05ac-44ec-bfd4-39386ca36a61",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 291,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.023697259030029,
+        "per_type_loglik": [
+          -0.22534365369505618,
+          -4.798353605334973
+        ],
+        "time_loglik_given_typed_history": -4.602478372775802,
+        "mark_loglik": -0.421218886254227
+      },
+      "full": {
+        "typed_loglik": -5.7319383785139655,
+        "per_type_loglik": [
+          -0.22261315035432852,
+          -5.5093252281596365
+        ],
+        "time_loglik_given_typed_history": -5.171709768262014,
+        "mark_loglik": -0.5602286102519516
+      }
+    },
+    "96b6ccf8-58ef-4ee5-85b6-57d6f9735ec2": {
+      "repo": "edumips64/edumips64",
+      "task_id": "ed7691f4-06af-425b-8608-aafb19eeb28e",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 292,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5324002289775622,
+        "per_type_loglik": [
+          -0.1470941959973459,
+          -0.38530603298021626
+        ],
+        "time_loglik_given_typed_history": -0.5324002289775622,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.38644257640638435,
+        "per_type_loglik": [
+          -0.1453445592717622,
+          -0.24109801713462212
+        ],
+        "time_loglik_given_typed_history": -0.38644257640638435,
+        "mark_loglik": 0.0
+      }
+    },
+    "430f7a6d-c648-480b-a3b5-a10013c59038": {
+      "repo": "edumips64/edumips64",
+      "task_id": "89e3f62a-c32a-4f35-b601-9d4f612b9a07",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 296,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -2.1846676053998615,
+        "per_type_loglik": [
+          -0.3620816475001933,
+          -1.8225859578996684
+        ],
+        "time_loglik_given_typed_history": -2.1846676053998615,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.542340728501347,
+        "per_type_loglik": [
+          -0.3575763879133476,
+          -1.1847643405879995
+        ],
+        "time_loglik_given_typed_history": -1.542340728501347,
+        "mark_loglik": 0.0
+      }
+    },
+    "8f0ea6ff-81b3-4381-a576-a26a94b22e61": {
+      "repo": "edumips64/edumips64",
+      "task_id": "89e3f62a-c32a-4f35-b601-9d4f612b9a07",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 297,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.844180882671485,
+        "per_type_loglik": [
+          -3.1397916379965825,
+          -0.7043892446749026
+        ],
+        "time_loglik_given_typed_history": -2.6560991543783734,
+        "mark_loglik": -1.1880817282931115
+      },
+      "full": {
+        "typed_loglik": -3.6044816194632467,
+        "per_type_loglik": [
+          -3.156518250656384,
+          -0.4479633688068629
+        ],
+        "time_loglik_given_typed_history": -2.716259243936949,
+        "mark_loglik": -0.8882223755262979
+      }
+    },
+    "9870978b-7d02-4eb8-8da3-70fcf3f9d935": {
+      "repo": "edumips64/edumips64",
+      "task_id": "89e3f62a-c32a-4f35-b601-9d4f612b9a07",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 299,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -6.1184212915789455,
+        "per_type_loglik": [
+          -0.5027116587937569,
+          -5.6157096327851885
+        ],
+        "time_loglik_given_typed_history": -5.824132682348767,
+        "mark_loglik": -0.2942886092301782
+      },
+      "full": {
+        "typed_loglik": -5.8221694062427805,
+        "per_type_loglik": [
+          -0.49631715051077907,
+          -5.325852255732001
+        ],
+        "time_loglik_given_typed_history": -5.391459006552001,
+        "mark_loglik": -0.4307103996907795
+      }
+    },
+    "fcdcbee5-3578-4ad3-abcb-578cfe0a1054": {
+      "repo": "edumips64/edumips64",
+      "task_id": "24bb5d5f-a525-449d-acd1-89d8a375754f",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 305,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.372992881544111,
+        "per_type_loglik": [
+          -0.2786520547965378,
+          -3.0943408267475734
+        ],
+        "time_loglik_given_typed_history": -3.2134554662040227,
+        "mark_loglik": -0.15953741534008836
+      },
+      "full": {
+        "typed_loglik": -3.726887380033762,
+        "per_type_loglik": [
+          -0.2752379775100105,
+          -3.4516494025237514
+        ],
+        "time_loglik_given_typed_history": -3.4937825403313236,
+        "mark_loglik": -0.23310483970243823
+      }
+    },
+    "e23561ce-75aa-4560-8bcd-19f6a1c7f92e": {
+      "repo": "edumips64/edumips64",
+      "task_id": "c05a5585-f503-40ff-a905-de6522d11fdc",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 309,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.32972910345256756,
+        "per_type_loglik": [
+          -0.10233928380237438,
+          -0.2273898196501932
+        ],
+        "time_loglik_given_typed_history": -0.32972910345256756,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.24208598857098373,
+        "per_type_loglik": [
+          -0.10113668344469891,
+          -0.1409493051262848
+        ],
+        "time_loglik_given_typed_history": -0.24208598857098373,
+        "mark_loglik": 0.0
+      }
+    },
+    "34197294-d606-4324-86f3-b5243355635c": {
+      "repo": "edumips64/edumips64",
+      "task_id": "b7936f05-05d6-469b-8d83-4818323c672f",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 310,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.37109639706632125,
+        "per_type_loglik": [
+          -0.11222893453166075,
+          -0.25886746253466053
+        ],
+        "time_loglik_given_typed_history": -0.37109639706632125,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.27170947539482654,
+        "per_type_loglik": [
+          -0.11090642444841776,
+          -0.16080305094640876
+        ],
+        "time_loglik_given_typed_history": -0.27170947539482654,
+        "mark_loglik": 0.0
+      }
+    },
+    "3ea24052-f29b-4e72-845e-10cd7c0772a5": {
+      "repo": "edumips64/edumips64",
+      "task_id": "d1c0ee12-1b3f-4857-8f33-4662e4db789e",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 313,
+      "event_count": 5,
+      "poisson": {
+        "typed_loglik": -14.273549677373039,
+        "per_type_loglik": [
+          -3.953667773899759,
+          -10.319881903473279
+        ],
+        "time_loglik_given_typed_history": -12.229496779707874,
+        "mark_loglik": -2.044052897665164
+      },
+      "full": {
+        "typed_loglik": -14.094785530202511,
+        "per_type_loglik": [
+          -3.9689610114617326,
+          -10.125824518740778
+        ],
+        "time_loglik_given_typed_history": -12.404153801002222,
+        "mark_loglik": -1.6906317292002893
+      }
+    },
+    "d83d8bc4-930a-41bc-9672-3171b3ac69cf": {
+      "repo": "edumips64/edumips64",
+      "task_id": "d1c0ee12-1b3f-4857-8f33-4662e4db789e",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 314,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.7160545178859747,
+        "per_type_loglik": [
+          -0.3154001311794436,
+          -3.400654386706531
+        ],
+        "time_loglik_given_typed_history": -3.531765225764101,
+        "mark_loglik": -0.18428929212187395
+      },
+      "full": {
+        "typed_loglik": -4.068198082502413,
+        "per_type_loglik": [
+          -0.3115084469692407,
+          -3.756689635533172
+        ],
+        "time_loglik_given_typed_history": -3.798413840159437,
+        "mark_loglik": -0.2697842423429755
+      }
+    },
+    "dc03b373-870e-4d37-b334-2dcbca86f74c": {
+      "repo": "edumips64/edumips64",
+      "task_id": "db202f5c-42e8-4259-8169-7456ca2e3441",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 320,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.590686437628926,
+        "per_type_loglik": [
+          -3.4653177528852135,
+          -4.125368684743712
+        ],
+        "time_loglik_given_typed_history": -6.196496210927844,
+        "mark_loglik": -1.394190226701082
+      },
+      "full": {
+        "typed_loglik": -7.487499693697599,
+        "per_type_loglik": [
+          -3.480691136706388,
+          -4.00680855699121
+        ],
+        "time_loglik_given_typed_history": -6.364142536654272,
+        "mark_loglik": -1.1233571570433263
+      }
+    },
+    "46ad9681-fe17-47e1-8d7c-7f4cc8f65fe5": {
+      "repo": "bndtools/bnd",
+      "task_id": "76e0a683-83f8-4c68-b8a2-1091bf5d838b",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 2,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.874943085384255,
+        "per_type_loglik": [
+          -0.3510608836462142,
+          -0.5238822017380408
+        ],
+        "time_loglik_given_typed_history": -0.874943085384255,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.7060755270752492,
+        "per_type_loglik": [
+          -0.34167211723172647,
+          -0.36440340984352276
+        ],
+        "time_loglik_given_typed_history": -0.7060755270752492,
+        "mark_loglik": 0.0
+      }
+    },
+    "c7904b7f-f331-41b1-8787-513a01acb9c3": {
+      "repo": "bndtools/bnd",
+      "task_id": "a786f6f2-b654-465d-a5ce-35170f62c9a0",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 4,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -2.712005227787307,
+        "per_type_loglik": [
+          -1.0130287282646324,
+          -1.6989764995226744
+        ],
+        "time_loglik_given_typed_history": -2.712005227787307,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.9879672493774594,
+        "per_type_loglik": [
+          -0.9984679396774048,
+          -0.9894993097000545
+        ],
+        "time_loglik_given_typed_history": -1.9879672493774594,
+        "mark_loglik": 0.0
+      }
+    },
+    "9401cf59-b9a7-4d03-9ced-d612ef49ea7c": {
+      "repo": "bndtools/bnd",
+      "task_id": "76e0a683-83f8-4c68-b8a2-1091bf5d838b",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 17,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -2.058729743824205,
+        "per_type_loglik": [
+          -0.7836361424369341,
+          -1.2750936013872707
+        ],
+        "time_loglik_given_typed_history": -2.058729743824205,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.5474565085965946,
+        "per_type_loglik": [
+          -0.7698464934448505,
+          -0.7776100151517442
+        ],
+        "time_loglik_given_typed_history": -1.5474565085965946,
+        "mark_loglik": 0.0
+      }
+    },
+    "17e3b607-6a23-4eba-b06e-c7bf004bf23e": {
+      "repo": "bndtools/bnd",
+      "task_id": "9b2c5471-f6cf-4b8c-aea5-2508327b1695",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 90,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.40701505543619515,
+        "per_type_loglik": [
+          -0.1696671449522862,
+          -0.23734791048390896
+        ],
+        "time_loglik_given_typed_history": -0.40701505543619515,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.34611359392908636,
+        "per_type_loglik": [
+          -0.16398075867071493,
+          -0.18213283525837146
+        ],
+        "time_loglik_given_typed_history": -0.34611359392908636,
+        "mark_loglik": 0.0
+      }
+    },
+    "eab45b8c-0464-433e-9684-3c6805e4c5e6": {
+      "repo": "bndtools/bnd",
+      "task_id": "b1272fce-ba0e-4336-a2ec-18af9264b9d0",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 99,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.146370309036103,
+        "per_type_loglik": [
+          -0.3029816510068909,
+          -4.843388658029212
+        ],
+        "time_loglik_given_typed_history": -4.151549661290098,
+        "mark_loglik": -0.9948206477460042
+      },
+      "full": {
+        "typed_loglik": -4.955882297614572,
+        "per_type_loglik": [
+          -0.3125232959518187,
+          -4.643359001662753
+        ],
+        "time_loglik_given_typed_history": -4.041355043101305,
+        "mark_loglik": -0.914527254513267
+      }
+    },
+    "5cb1d0f6-1cd5-4b71-a33b-5ac667e621d4": {
+      "repo": "bndtools/bnd",
+      "task_id": "ad87b7b9-5c60-444f-b88d-545edd89e5db",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 141,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3721279151963819,
+        "per_type_loglik": [
+          -0.22213529381385363,
+          -0.14999262138252822
+        ],
+        "time_loglik_given_typed_history": -0.3721279151963819,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3501418180321614,
+        "per_type_loglik": [
+          -0.21745771008157552,
+          -0.13268410795058583
+        ],
+        "time_loglik_given_typed_history": -0.3501418180321614,
+        "mark_loglik": 0.0
+      }
+    },
+    "2db18c5b-88bf-405a-b549-bcb30d73d3c1": {
+      "repo": "bndtools/bnd",
+      "task_id": "ce314b7c-a3af-4995-af83-9ad66bfa8c2b",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 147,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -6.064167485164253,
+        "per_type_loglik": [
+          -1.5526596937696584,
+          -4.511507791394594
+        ],
+        "time_loglik_given_typed_history": -5.655598792455006,
+        "mark_loglik": -0.4085686927092471
+      },
+      "full": {
+        "typed_loglik": -5.672519600622696,
+        "per_type_loglik": [
+          -1.5411527631808992,
+          -4.131366837441797
+        ],
+        "time_loglik_given_typed_history": -4.9169752707872,
+        "mark_loglik": -0.7555443298354962
+      }
+    },
+    "f90cb534-8ec7-410e-8408-3f3ffedef668": {
+      "repo": "bndtools/bnd",
+      "task_id": "0a8813c4-d80e-4744-abb9-ec7bec82c6b4",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 150,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.074859767797826,
+        "per_type_loglik": [
+          -0.2682899037064218,
+          -4.806569864091404
+        ],
+        "time_loglik_given_typed_history": -4.075776466806845,
+        "mark_loglik": -0.9990833009909812
+      },
+      "full": {
+        "typed_loglik": -5.043732167685301,
+        "per_type_loglik": [
+          -0.272175797162976,
+          -4.771556370522324
+        ],
+        "time_loglik_given_typed_history": -4.029353355444839,
+        "mark_loglik": -1.0143788122404613
+      }
+    },
+    "cbeaed8a-9c0c-447b-94e9-6377385757ca": {
+      "repo": "bndtools/bnd",
+      "task_id": "76e0a683-83f8-4c68-b8a2-1091bf5d838b",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 154,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -10.795904224609874,
+        "per_type_loglik": [
+          -5.845914660305228,
+          -4.949989564304646
+        ],
+        "time_loglik_given_typed_history": -8.022097639739666,
+        "mark_loglik": -2.773806584870208
+      },
+      "full": {
+        "typed_loglik": -10.59077364517023,
+        "per_type_loglik": [
+          -5.890544742642259,
+          -4.700228902527971
+        ],
+        "time_loglik_given_typed_history": -8.300271641259421,
+        "mark_loglik": -2.2905020039108095
+      }
+    },
+    "70d1ea51-aebe-49b0-8659-3afa651aff06": {
+      "repo": "bndtools/bnd",
+      "task_id": "76e0a683-83f8-4c68-b8a2-1091bf5d838b",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 155,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.5940703445696673,
+        "per_type_loglik": [
+          -3.055761535402888,
+          -0.5383088091667789
+        ],
+        "time_loglik_given_typed_history": -2.70255865299932,
+        "mark_loglik": -0.8915116915703472
+      },
+      "full": {
+        "typed_loglik": -3.513983895030308,
+        "per_type_loglik": [
+          -3.077083192514716,
+          -0.436900702515592
+        ],
+        "time_loglik_given_typed_history": -2.7771996981480784,
+        "mark_loglik": -0.7367841968822297
+      }
+    },
+    "501c2d41-917a-4e0f-ae70-07214a2d7893": {
+      "repo": "bndtools/bnd",
+      "task_id": "aa72e95c-16f5-42e2-aed9-41f62059c02c",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 156,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.362466352185122,
+        "per_type_loglik": [
+          -2.946777251841538,
+          -0.4156891003435841
+        ],
+        "time_loglik_given_typed_history": -2.4449485121958356,
+        "mark_loglik": -0.9175178399892863
+      },
+      "full": {
+        "typed_loglik": -3.2843128429946034,
+        "per_type_loglik": [
+          -2.9646224225252142,
+          -0.31969042046938906
+        ],
+        "time_loglik_given_typed_history": -2.562131744606618,
+        "mark_loglik": -0.7221810983879853
+      }
+    },
+    "8f0cabbc-94d0-49fe-9ed7-bbf6714e740b": {
+      "repo": "bndtools/bnd",
+      "task_id": "76e0a683-83f8-4c68-b8a2-1091bf5d838b",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 159,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.096716328025693,
+        "per_type_loglik": [
+          -0.43437219431647456,
+          -0.6623441337092186
+        ],
+        "time_loglik_given_typed_history": -1.096716328025693,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.8695943605819965,
+        "per_type_loglik": [
+          -0.42374201657959093,
+          -0.4458523440024056
+        ],
+        "time_loglik_given_typed_history": -0.8695943605819965,
+        "mark_loglik": 0.0
+      }
+    },
+    "916fc9dd-f318-49bb-b632-12dee28c6c2f": {
+      "repo": "bndtools/bnd",
+      "task_id": "a5e39d36-5242-45d9-b17a-b0ea250ec6fd",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 324,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.8716252166538148,
+        "per_type_loglik": [
+          -0.23274289123411693,
+          -2.638882325419698
+        ],
+        "time_loglik_given_typed_history": -2.350284904039315,
+        "mark_loglik": -0.5213403126145
+      },
+      "full": {
+        "typed_loglik": -3.3513494132817314,
+        "per_type_loglik": [
+          -0.23943007135502492,
+          -3.1119193419267064
+        ],
+        "time_loglik_given_typed_history": -2.6951933282117566,
+        "mark_loglik": -0.6561560850699748
+      }
+    },
+    "3a95698b-31f7-4eda-a0dc-316041477444": {
+      "repo": "bndtools/bnd",
+      "task_id": "762471b9-4483-41a1-8eab-37331e501a25",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 326,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3029571887560416,
+        "per_type_loglik": [
+          -0.12783604783897373,
+          -0.1751211409170679
+        ],
+        "time_loglik_given_typed_history": -0.3029571887560416,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.262006631429647,
+        "per_type_loglik": [
+          -0.12327191215255193,
+          -0.13873471927709508
+        ],
+        "time_loglik_given_typed_history": -0.262006631429647,
+        "mark_loglik": 0.0
+      }
+    },
+    "768b14b8-839f-4ffd-a545-3aa0118367ae": {
+      "repo": "bndtools/bnd",
+      "task_id": "762471b9-4483-41a1-8eab-37331e501a25",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 327,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.449727551802228,
+        "per_type_loglik": [
+          -3.0074641926567676,
+          -0.4422633591454606
+        ],
+        "time_loglik_given_typed_history": -2.5664658500187714,
+        "mark_loglik": -0.8832617017834568
+      },
+      "full": {
+        "typed_loglik": -3.3982178753640016,
+        "per_type_loglik": [
+          -3.0313402992967076,
+          -0.3668775760672941
+        ],
+        "time_loglik_given_typed_history": -2.656704146262334,
+        "mark_loglik": -0.7415137291016674
+      }
+    },
+    "9ff67171-28e6-438e-8072-b779c5df694c": {
+      "repo": "bndtools/bnd",
+      "task_id": "53c1108b-2e00-40b9-a37a-da9e6f0f2d50",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 338,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3403246046898356,
+        "per_type_loglik": [
+          -0.1429421010738269,
+          -0.1973825036160087
+        ],
+        "time_loglik_given_typed_history": -0.3403246046898356,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.2924428534433929,
+        "per_type_loglik": [
+          -0.13795758498618485,
+          -0.15448526845720803
+        ],
+        "time_loglik_given_typed_history": -0.2924428534433929,
+        "mark_loglik": 0.0
+      }
+    },
+    "93c0c159-bc91-4fc2-a666-942c55c6f08c": {
+      "repo": "bndtools/bnd",
+      "task_id": "7f7d11ac-4d74-4c7f-bdfc-8452eb88e789",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 340,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.321905693563282,
+        "per_type_loglik": [
+          -2.9775522227850577,
+          -0.34435347077822437
+        ],
+        "time_loglik_given_typed_history": -2.462769007737303,
+        "mark_loglik": -0.859136685825979
+      },
+      "full": {
+        "typed_loglik": -3.306013036946249,
+        "per_type_loglik": [
+          -3.0072044239912143,
+          -0.2988086129550347
+        ],
+        "time_loglik_given_typed_history": -2.550389036518047,
+        "mark_loglik": -0.755624000428202
+      }
+    },
+    "e04579e8-bdeb-4084-8aac-3f84bdec81cc": {
+      "repo": "bndtools/bnd",
+      "task_id": "953b732e-c17e-4119-9c41-a7fca6c6b32e",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 347,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -8.051004154979761,
+        "per_type_loglik": [
+          -2.972607012804656,
+          -5.078397142175104
+        ],
+        "time_loglik_given_typed_history": -6.098825608566906,
+        "mark_loglik": -1.9521785464128554
+      },
+      "full": {
+        "typed_loglik": -8.122062561174669,
+        "per_type_loglik": [
+          -2.8389080138011287,
+          -5.283154547373541
+        ],
+        "time_loglik_given_typed_history": -5.872830979406736,
+        "mark_loglik": -2.2492315817679334
+      }
+    },
+    "1f26e428-57c4-4619-9962-629f0ef06311": {
+      "repo": "bndtools/bnd",
+      "task_id": "2fcfb1b9-b651-4521-a786-88f4d078ef7e",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 350,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.5085897706339106,
+        "per_type_loglik": [
+          -0.5859658652491595,
+          -0.922623905384751
+        ],
+        "time_loglik_given_typed_history": -1.5085897706339106,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.1651114581668607,
+        "per_type_loglik": [
+          -0.5736112498819754,
+          -0.5915002082848853
+        ],
+        "time_loglik_given_typed_history": -1.1651114581668607,
+        "mark_loglik": 0.0
+      }
+    },
+    "92d2b70e-cceb-4b7f-b689-4a520dfd3ac8": {
+      "repo": "bndtools/bnd",
+      "task_id": "2a91cf4a-865e-4196-b83c-51f6a0c7b57f",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 352,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.1246631335645895,
+        "per_type_loglik": [
+          -0.05408546445957949,
+          -0.07057766910501001
+        ],
+        "time_loglik_given_typed_history": -0.1246631335645895,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.11208776810636724,
+        "per_type_loglik": [
+          -0.05188053441371807,
+          -0.060207233692649166
+        ],
+        "time_loglik_given_typed_history": -0.11208776810636724,
+        "mark_loglik": 0.0
+      }
+    },
+    "bb88c861-1743-4e2f-b59d-4c8454e54b59": {
+      "repo": "bndtools/bnd",
+      "task_id": "00a79dd1-3828-4ce0-a128-3e03128c3c19",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 354,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.9394125131833322,
+        "per_type_loglik": [
+          -0.37542197824815515,
+          -0.563990534935177
+        ],
+        "time_loglik_given_typed_history": -0.9394125131833322,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.7539852706734937,
+        "per_type_loglik": [
+          -0.3656454608072669,
+          -0.3883398098662268
+        ],
+        "time_loglik_given_typed_history": -0.7539852706734937,
+        "mark_loglik": 0.0
+      }
+    },
+    "cab0298f-5b88-45e0-aa76-435a5ad6a90e": {
+      "repo": "bndtools/bnd",
+      "task_id": "83698482-e798-467a-8e30-4ef56829bcea",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 355,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -7.6785198268529795,
+        "per_type_loglik": [
+          -0.45660484542775925,
+          -7.22191498142522
+        ],
+        "time_loglik_given_typed_history": -6.200589558157239,
+        "mark_loglik": -1.477930268695741
+      },
+      "full": {
+        "typed_loglik": -7.893006990683468,
+        "per_type_loglik": [
+          -0.5020321559959627,
+          -7.390974834687506
+        ],
+        "time_loglik_given_typed_history": -6.4030685605420015,
+        "mark_loglik": -1.4899384301414669
+      }
+    },
+    "acc93001-8975-4ecd-851c-2f50b6e8ef85": {
+      "repo": "bndtools/bnd",
+      "task_id": "3e347d06-4fa5-4d44-bd2a-fbf43950c3a1",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 356,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -4.503789385002312,
+        "per_type_loglik": [
+          -3.316540481238061,
+          -1.1872489037642513
+        ],
+        "time_loglik_given_typed_history": -3.5212899073399364,
+        "mark_loglik": -0.9824994776623757
+      },
+      "full": {
+        "typed_loglik": -4.124442872852824,
+        "per_type_loglik": [
+          -3.317437524622459,
+          -0.8070053482303647
+        ],
+        "time_loglik_given_typed_history": -3.4368611706536387,
+        "mark_loglik": -0.6875817021991852
+      }
+    },
+    "11545d27-29af-4a68-ad8a-b3c16069c586": {
+      "repo": "bndtools/bnd",
+      "task_id": "36c49d03-d74a-42dc-b1d4-d33637b1a9fd",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 363,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.768037237839681,
+        "per_type_loglik": [
+          -0.5653125618316391,
+          -5.2027246760080414
+        ],
+        "time_loglik_given_typed_history": -4.789799798940672,
+        "mark_loglik": -0.9782374388990087
+      },
+      "full": {
+        "typed_loglik": -6.6686859549368585,
+        "per_type_loglik": [
+          -0.6044934488199286,
+          -6.06419250611693
+        ],
+        "time_loglik_given_typed_history": -5.436155598557169,
+        "mark_loglik": -1.2325303563796899
+      }
+    },
+    "26bfae13-9a7e-48cd-b857-497f2e258c31": {
+      "repo": "bndtools/bnd",
+      "task_id": "54e30b72-3bc9-4a09-a21c-c26fc9efd8b6",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 372,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.867354313587335,
+        "per_type_loglik": [
+          -3.2849322227844673,
+          -0.5824220908028677
+        ],
+        "time_loglik_given_typed_history": -3.2611070484622777,
+        "mark_loglik": -0.6062472651250572
+      },
+      "full": {
+        "typed_loglik": -3.7211754732523263,
+        "per_type_loglik": [
+          -3.2770041488686164,
+          -0.4441713243837101
+        ],
+        "time_loglik_given_typed_history": -3.2948129069516643,
+        "mark_loglik": -0.42636256630066205
+      }
+    },
+    "2749d87c-1e3d-44f7-8014-f5d4a896627c": {
+      "repo": "bndtools/bnd",
+      "task_id": "bd1017da-eb01-446e-9c40-7b1dbe8a2e82",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 373,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.4065061104714448,
+        "per_type_loglik": [
+          -0.1694642521037458,
+          -0.23704185836769903
+        ],
+        "time_loglik_given_typed_history": -0.4065061104714448,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.34570691869821996,
+        "per_type_loglik": [
+          -0.16378300590617498,
+          -0.18192391279204498
+        ],
+        "time_loglik_given_typed_history": -0.34570691869821996,
+        "mark_loglik": 0.0
+      }
+    },
+    "eae2c819-7ec4-47a1-a9b5-97621fae56ae": {
+      "repo": "cgeo/cgeo",
+      "task_id": "dedd4763-3870-4908-be4d-7cd4c0c3be21",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 8,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.49938681607596647,
+        "per_type_loglik": [
+          -1.0345098009982024e-08,
+          -0.49938680573086847
+        ],
+        "time_loglik_given_typed_history": -0.49938681607596647,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.30325506764216403,
+        "per_type_loglik": [
+          -1.0345098009982024e-08,
+          -0.30325505729706603
+        ],
+        "time_loglik_given_typed_history": -0.30325506764216403,
+        "mark_loglik": 0.0
+      }
+    },
+    "de66777f-83b4-418d-af5f-e738cc624d87": {
+      "repo": "cgeo/cgeo",
+      "task_id": "7704265c-a1d8-4cb9-ad8c-5dbec88026aa",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 12,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -22.982250671344158,
+        "per_type_loglik": [
+          -20.000000563277567,
+          -2.98225010806659
+        ],
+        "time_loglik_given_typed_history": -5.184166539508917,
+        "mark_loglik": -17.79808413183524
+      },
+      "full": {
+        "typed_loglik": -22.25507859451766,
+        "per_type_loglik": [
+          -20.000000563277567,
+          -2.255078031240091
+        ],
+        "time_loglik_given_typed_history": -4.8839554747131935,
+        "mark_loglik": -17.371123119804466
+      }
+    },
+    "6e91e071-9ea2-46cd-ad16-d94339919a4d": {
+      "repo": "cgeo/cgeo",
+      "task_id": "e4dfa008-34df-41a0-b36c-a66340481533",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 30,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.044514697166836,
+        "per_type_loglik": [
+          -1.6387262949253033e-08,
+          -5.044514680779573
+        ],
+        "time_loglik_given_typed_history": -5.044514663661766,
+        "mark_loglik": -3.350506982968682e-08
+      },
+      "full": {
+        "typed_loglik": -4.5638015018927165,
+        "per_type_loglik": [
+          -1.6387262949253033e-08,
+          -4.563801485505453
+        ],
+        "time_loglik_given_typed_history": -4.563801471006771,
+        "mark_loglik": -3.088594535682887e-08
+      }
+    },
+    "4fa89224-8780-4300-8d9e-047d00b3aff2": {
+      "repo": "cgeo/cgeo",
+      "task_id": "dedd4763-3870-4908-be4d-7cd4c0c3be21",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 66,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.5762822754313417,
+        "per_type_loglik": [
+          -6.43217162901959e-09,
+          -2.57628226899917
+        ],
+        "time_loglik_given_typed_history": -2.576282255150638,
+        "mark_loglik": -2.0280703783015497e-08
+      },
+      "full": {
+        "typed_loglik": -3.061301443652096,
+        "per_type_loglik": [
+          -6.43217162901959e-09,
+          -3.0613014372199245
+        ],
+        "time_loglik_given_typed_history": -3.0613014105246994,
+        "mark_loglik": -3.312739682570509e-08
+      }
+    },
+    "033cd6ab-3fcd-4439-9f1b-3d162de9ec61": {
+      "repo": "cgeo/cgeo",
+      "task_id": "33e6bbeb-7c80-45f8-a188-f248d05844f4",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 84,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.802695579802545,
+        "per_type_loglik": [
+          -1.2861284137870909e-08,
+          -2.802695566941261
+        ],
+        "time_loglik_given_typed_history": -2.8026955619357037,
+        "mark_loglik": -1.7866841339753137e-08
+      },
+      "full": {
+        "typed_loglik": -3.14857599534071,
+        "per_type_loglik": [
+          -1.2861284137870909e-08,
+          -3.148575982479426
+        ],
+        "time_loglik_given_typed_history": -3.148575968816725,
+        "mark_loglik": -2.6523984786308574e-08
+      }
+    },
+    "cce513b4-7098-4e4a-87dc-4a070abb7168": {
+      "repo": "cgeo/cgeo",
+      "task_id": "023974cd-e902-4e8e-908e-b200e61d3546",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 163,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.12502607880757788,
+        "per_type_loglik": [
+          -3.020894957392622e-09,
+          -0.12502607578668293
+        ],
+        "time_loglik_given_typed_history": -0.12502607880757788,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.06722798434130141,
+        "per_type_loglik": [
+          -3.020894957392622e-09,
+          -0.06722798132040646
+        ],
+        "time_loglik_given_typed_history": -0.06722798434130141,
+        "mark_loglik": 0.0
+      }
+    },
+    "dae8e24c-a54c-451e-9e0c-242e556a70e4": {
+      "repo": "cgeo/cgeo",
+      "task_id": "dedd4763-3870-4908-be4d-7cd4c0c3be21",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 164,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5176993016464003,
+        "per_type_loglik": [
+          -1.067220290218129e-08,
+          -0.5176992909741974
+        ],
+        "time_loglik_given_typed_history": -0.5176993016464003,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.3155928948620398,
+        "per_type_loglik": [
+          -1.067220290218129e-08,
+          -0.3155928841898369
+        ],
+        "time_loglik_given_typed_history": -0.3155928948620398,
+        "mark_loglik": 0.0
+      }
+    },
+    "8c059321-3d73-4587-9dc6-706ad88f4fb2": {
+      "repo": "cgeo/cgeo",
+      "task_id": "0a747297-9115-4469-87e6-babf2bb7324d",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 165,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -6.823741699568741,
+        "per_type_loglik": [
+          -4.590711377217494e-08,
+          -6.823741653661627
+        ],
+        "time_loglik_given_typed_history": -6.823741670486173,
+        "mark_loglik": -2.9082567465366083e-08
+      },
+      "full": {
+        "typed_loglik": -7.21372703147892,
+        "per_type_loglik": [
+          -4.590711377217494e-08,
+          -7.213726985571807
+        ],
+        "time_loglik_given_typed_history": -7.213726995020509,
+        "mark_loglik": -3.6458411400985824e-08
+      }
+    },
+    "7a6153ac-553d-4a6f-8a07-04c47178f040": {
+      "repo": "cgeo/cgeo",
+      "task_id": "33e6bbeb-7c80-45f8-a188-f248d05844f4",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 166,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.7108880571752666,
+        "per_type_loglik": [
+          -1.401532331227145e-08,
+          -0.7108880431599433
+        ],
+        "time_loglik_given_typed_history": -0.7108880571752666,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4489237670467349,
+        "per_type_loglik": [
+          -1.401532331227145e-08,
+          -0.44892375303141163
+        ],
+        "time_loglik_given_typed_history": -0.4489237670467349,
+        "mark_loglik": 0.0
+      }
+    },
+    "a6ad719b-e41e-4be1-9516-ccc965253562": {
+      "repo": "cgeo/cgeo",
+      "task_id": "f9e8ae78-5963-4d5f-aba9-672fa8f66de9",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 167,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.0300462224301707,
+        "per_type_loglik": [
+          -1.9211591023186106e-08,
+          -1.0300462032185798
+        ],
+        "time_loglik_given_typed_history": -1.0300462224301707,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.6795793543423158,
+        "per_type_loglik": [
+          -1.9211591023186106e-08,
+          -0.6795793351307248
+        ],
+        "time_loglik_given_typed_history": -0.6795793543423158,
+        "mark_loglik": 0.0
+      }
+    },
+    "30a2e57c-11f5-48a2-ab51-df6b82dd1bce": {
+      "repo": "cgeo/cgeo",
+      "task_id": "33e6bbeb-7c80-45f8-a188-f248d05844f4",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 169,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.41996786481526294,
+        "per_type_loglik": [
+          -8.901707275187206e-09,
+          -0.4199678559135557
+        ],
+        "time_loglik_given_typed_history": -0.41996786481526294,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.2504394249685143,
+        "per_type_loglik": [
+          -8.901707275187206e-09,
+          -0.25043941606680703
+        ],
+        "time_loglik_given_typed_history": -0.2504394249685143,
+        "mark_loglik": 0.0
+      }
+    },
+    "6077cc78-186e-4c7d-bcf9-85144cbc6796": {
+      "repo": "cgeo/cgeo",
+      "task_id": "a366080f-edd8-41cc-9828-fdfc2ce9c06d",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 170,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -27.665770279282597,
+        "per_type_loglik": [
+          -20.000000622268082,
+          -7.665769657014517
+        ],
+        "time_loglik_given_typed_history": -9.810051252787282,
+        "mark_loglik": -17.855719026495315
+      },
+      "full": {
+        "typed_loglik": -28.12768055613418,
+        "per_type_loglik": [
+          -20.000000622268082,
+          -8.127679933866096
+        ],
+        "time_loglik_given_typed_history": -10.655448362529413,
+        "mark_loglik": -17.472232193604768
+      }
+    },
+    "5ccc87f6-61be-4da0-b22a-70df6a5db34f": {
+      "repo": "cgeo/cgeo",
+      "task_id": "b893a192-3513-4b91-8cea-3b339bc45be0",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 172,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.7592684046242524,
+        "per_type_loglik": [
+          -1.4826077554776616e-08,
+          -0.7592683897981748
+        ],
+        "time_loglik_given_typed_history": -0.7592684046242524,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4831273501181166,
+        "per_type_loglik": [
+          -1.4826077554776616e-08,
+          -0.48312733529203905
+        ],
+        "time_loglik_given_typed_history": -0.4831273501181166,
+        "mark_loglik": 0.0
+      }
+    },
+    "3fa87b5c-c29f-45b6-8366-3433d0ce6b81": {
+      "repo": "cgeo/cgeo",
+      "task_id": "33e6bbeb-7c80-45f8-a188-f248d05844f4",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 175,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.757344629841589,
+        "per_type_loglik": [
+          -1.2636000187924333e-08,
+          -2.7573446172055887
+        ],
+        "time_loglik_given_typed_history": -2.757344612541621,
+        "mark_loglik": -1.729996768062847e-08
+      },
+      "full": {
+        "typed_loglik": -2.9267449057041377,
+        "per_type_loglik": [
+          -1.2636000187924333e-08,
+          -2.9267448930681375
+        ],
+        "time_loglik_given_typed_history": -2.9267448806387657,
+        "mark_loglik": -2.5065372000199204e-08
+      }
+    },
+    "d46878d5-5709-4d57-9f63-8addc57ec00f": {
+      "repo": "cgeo/cgeo",
+      "task_id": "d560c7fc-44ac-4a88-9327-c974718919c7",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 176,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -5.919405553289923,
+        "per_type_loglik": [
+          -2.2291501827089998e-08,
+          -5.919405530998421
+        ],
+        "time_loglik_given_typed_history": -5.919405510259467,
+        "mark_loglik": -4.303045564313379e-08
+      },
+      "full": {
+        "typed_loglik": -5.610916488742745,
+        "per_type_loglik": [
+          -2.2291501827089998e-08,
+          -5.610916466451243
+        ],
+        "time_loglik_given_typed_history": -5.610916444701798,
+        "mark_loglik": -4.404094777754608e-08
+      }
+    },
+    "d1369df7-49a0-4f51-8b29-5ada4866d9e4": {
+      "repo": "cgeo/cgeo",
+      "task_id": "dedd4763-3870-4908-be4d-7cd4c0c3be21",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 177,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3415042558824373,
+        "per_type_loglik": [
+          -7.430147394066317e-09,
+          -0.34150424845228994
+        ],
+        "time_loglik_given_typed_history": -0.3415042558824373,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.19948078868201097,
+        "per_type_loglik": [
+          -7.430147394066317e-09,
+          -0.19948078125186358
+        ],
+        "time_loglik_given_typed_history": -0.19948078868201097,
+        "mark_loglik": 0.0
+      }
+    },
+    "f8240334-1806-4461-b067-cf004f6bc007": {
+      "repo": "cgeo/cgeo",
+      "task_id": "33e6bbeb-7c80-45f8-a188-f248d05844f4",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 178,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.6917705909095954,
+        "per_type_loglik": [
+          -1.369230639660053e-08,
+          -0.691770577217289
+        ],
+        "time_loglik_given_typed_history": -0.6917705909095954,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4354919772919182,
+        "per_type_loglik": [
+          -1.369230639660053e-08,
+          -0.4354919635996118
+        ],
+        "time_loglik_given_typed_history": -0.4354919772919182,
+        "mark_loglik": 0.0
+      }
+    },
+    "36ecb7a1-7958-4b7f-92e6-2a94c480611e": {
+      "repo": "cgeo/cgeo",
+      "task_id": "a366080f-edd8-41cc-9828-fdfc2ce9c06d",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 179,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.8204338066855326,
+        "per_type_loglik": [
+          -1.406204276390391e-08,
+          -2.82043379262349
+        ],
+        "time_loglik_given_typed_history": -2.820433789739422,
+        "mark_loglik": -1.6946110736881792e-08
+      },
+      "full": {
+        "typed_loglik": -2.9607103823422394,
+        "per_type_loglik": [
+          -1.406204276390391e-08,
+          -2.9607103682801967
+        ],
+        "time_loglik_given_typed_history": -2.9607103581693344,
+        "mark_loglik": -2.4172905010999557e-08
+      }
+    },
+    "2a0b2445-4ebb-4ba2-9708-59724e63fbfe": {
+      "repo": "cgeo/cgeo",
+      "task_id": "4c35c022-3c22-43e1-804f-0afc007e0b41",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 180,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -4.213859535835639,
+        "per_type_loglik": [
+          -3.7943923188049114e-08,
+          -4.213859497891716
+        ],
+        "time_loglik_given_typed_history": -4.213859522139218,
+        "mark_loglik": -1.3696420886333271e-08
+      },
+      "full": {
+        "typed_loglik": -3.9061324169647738,
+        "per_type_loglik": [
+          -3.7943923188049114e-08,
+          -3.9061323790208506
+        ],
+        "time_loglik_given_typed_history": -3.906132400326021,
+        "mark_loglik": -1.6638752597941675e-08
+      }
+    },
+    "a708ae8a-17da-4520-8749-21b52ec32f20": {
+      "repo": "cgeo/cgeo",
+      "task_id": "42e874f5-9ba5-4a65-ba47-50e6e4cbf70a",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 381,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.23932843495579703,
+        "per_type_loglik": [
+          -5.427428375051469e-09,
+          -0.23932842952836866
+        ],
+        "time_loglik_given_typed_history": -0.23932843495579703,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.13528740160596503,
+        "per_type_loglik": [
+          -5.427428375051469e-09,
+          -0.13528739617853666
+        ],
+        "time_loglik_given_typed_history": -0.13528740160596503,
+        "mark_loglik": 0.0
+      }
+    },
+    "d5cd8e91-a6eb-4d45-b9b1-44a56b66d8ea": {
+      "repo": "cgeo/cgeo",
+      "task_id": "d5e490ee-271b-4056-8ef2-f76084271f59",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 398,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.6588487848428906,
+        "per_type_loglik": [
+          -7.237532680770902e-09,
+          -2.6588487776053578
+        ],
+        "time_loglik_given_typed_history": -2.658848763713215,
+        "mark_loglik": -2.11296753427348e-08
+      },
+      "full": {
+        "typed_loglik": -3.2668960091180677,
+        "per_type_loglik": [
+          -7.237532680770902e-09,
+          -3.266896001880535
+        ],
+        "time_loglik_given_typed_history": -3.266895973519617,
+        "mark_loglik": -3.559845085376878e-08
+      }
+    },
+    "697c192c-b52d-4f99-b134-c00ae3128a86": {
+      "repo": "cgeo/cgeo",
+      "task_id": "6fe65b68-d505-4c91-9d49-b255aea70a78",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 407,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.8896142627702113,
+        "per_type_loglik": [
+          -1.5568126711015574e-08,
+          -2.8896142472020845
+        ],
+        "time_loglik_given_typed_history": -2.8896142461794248,
+        "mark_loglik": -1.659078652238577e-08
+      },
+      "full": {
+        "typed_loglik": -2.9905746311043773,
+        "per_type_loglik": [
+          -1.5568126711015574e-08,
+          -2.9905746155362505
+        ],
+        "time_loglik_given_typed_history": -2.990574607813606,
+        "mark_loglik": -2.32907710895347e-08
+      }
+    },
+    "947f43c7-b6c4-41ac-bae0-3d4b9e01ac6b": {
+      "repo": "cgeo/cgeo",
+      "task_id": "6fe65b68-d505-4c91-9d49-b255aea70a78",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 408,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3225200593446257,
+        "per_type_loglik": [
+          -7.0661821910472625e-09,
+          -0.3225200522784435
+        ],
+        "time_loglik_given_typed_history": -0.3225200593446257,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.1873550954267852,
+        "per_type_loglik": [
+          -7.0661821910472625e-09,
+          -0.187355088360603
+        ],
+        "time_loglik_given_typed_history": -0.1873550954267852,
+        "mark_loglik": 0.0
+      }
+    },
+    "44da81ac-10f5-4960-a6e0-0f166db7e5c5": {
+      "repo": "cgeo/cgeo",
+      "task_id": "ee95c352-9c87-4b4e-91c8-2077393069bb",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 414,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -7.06407986496786,
+        "per_type_loglik": [
+          -1.0806486982859465e-08,
+          -7.064079854161372
+        ],
+        "time_loglik_given_typed_history": -7.064079810281823,
+        "mark_loglik": -5.468603614389167e-08
+      },
+      "full": {
+        "typed_loglik": -5.658350047565384,
+        "per_type_loglik": [
+          -1.0806486982859465e-08,
+          -5.658350036758897
+        ],
+        "time_loglik_given_typed_history": -5.658350005440475,
+        "mark_loglik": -4.212490889443643e-08
+      }
+    },
+    "844ccf77-d372-4dd0-82cd-bf57f949d16b": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "2ef188c3-01c0-49ff-8153-952700bce935",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 63,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.238854387225954,
+        "per_type_loglik": [
+          -0.251025423835786,
+          -2.987828963390168
+        ],
+        "time_loglik_given_typed_history": -2.967207571704294,
+        "mark_loglik": -0.27164681552166003
+      },
+      "full": {
+        "typed_loglik": -3.5871914953381836,
+        "per_type_loglik": [
+          -0.23264164077079377,
+          -3.3545498545673897
+        ],
+        "time_loglik_given_typed_history": -3.2469536229496283,
+        "mark_loglik": -0.3402378723885553
+      }
+    },
+    "a66d9047-5de3-4587-ad94-2d391fcd85b1": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "82eb8406-3fb7-497d-ba32-53bbd61fe95a",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 182,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -2.975479101593494,
+        "per_type_loglik": [
+          -0.22363686326363977,
+          -2.7518422383298544
+        ],
+        "time_loglik_given_typed_history": -2.7083535615892997,
+        "mark_loglik": -0.2671255400041943
+      },
+      "full": {
+        "typed_loglik": -3.353941305707857,
+        "per_type_loglik": [
+          -0.20747343421215872,
+          -3.146467871495698
+        ],
+        "time_loglik_given_typed_history": -3.016932386507647,
+        "mark_loglik": -0.33700891920021014
+      }
+    },
+    "972c25d8-c5f5-4044-b1a4-ce18d7800b5d": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "e54db639-afd7-46ca-994c-cc4984b19ea3",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 187,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.6377478942688919,
+        "per_type_loglik": [
+          -0.14639807151962136,
+          -0.4913498227492705
+        ],
+        "time_loglik_given_typed_history": -0.6377478942688919,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.481770364963683,
+        "per_type_loglik": [
+          -0.13626263333217323,
+          -0.3455077316315097
+        ],
+        "time_loglik_given_typed_history": -0.481770364963683,
+        "mark_loglik": 0.0
+      }
+    },
+    "32333dc7-3ddc-4629-bba4-f11b97af260f": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "09586e18-1439-440d-8020-d29df6af5d50",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 188,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3275830076179865,
+        "per_type_loglik": [
+          -0.07381205100624633,
+          -0.25377095661174015
+        ],
+        "time_loglik_given_typed_history": -0.3275830076179865,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.24630437711655256,
+        "per_type_loglik": [
+          -0.0689589931332552,
+          -0.17734538398329738
+        ],
+        "time_loglik_given_typed_history": -0.24630437711655256,
+        "mark_loglik": 0.0
+      }
+    },
+    "d96e6f24-2dc1-46b3-878d-22dae868fd39": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "e54db639-afd7-46ca-994c-cc4984b19ea3",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 193,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5534663667067389,
+        "per_type_loglik": [
+          -0.12645252999380546,
+          -0.4270138367129334
+        ],
+        "time_loglik_given_typed_history": -0.5534663667067389,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.41760615935054496,
+        "per_type_loglik": [
+          -0.11780993657881256,
+          -0.2997962227717324
+        ],
+        "time_loglik_given_typed_history": -0.41760615935054496,
+        "mark_loglik": 0.0
+      }
+    },
+    "88270eba-8656-4c0e-828d-6a1ceb09153c": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "defae27f-3b72-4a08-9b79-46a56e3ad184",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 199,
+      "event_count": 4,
+      "poisson": {
+        "typed_loglik": -10.026327159994675,
+        "per_type_loglik": [
+          -0.24333290724378623,
+          -9.782994252750889
+        ],
+        "time_loglik_given_typed_history": -8.930161604739563,
+        "mark_loglik": -1.0961655552551122
+      },
+      "full": {
+        "typed_loglik": -8.403842352769304,
+        "per_type_loglik": [
+          -0.2255767333000951,
+          -8.17826561946921
+        ],
+        "time_loglik_given_typed_history": -7.7038488628028485,
+        "mark_loglik": -0.6999934899664559
+      }
+    },
+    "c8452c76-e58a-4d4e-aeeb-65a63b8af1cf": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "1bd2b4b7-0301-4102-89b1-7629ca6824b6",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 425,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.5348117630258886,
+        "per_type_loglik": [
+          -0.17393955218157758,
+          -0.360872210844311
+        ],
+        "time_loglik_given_typed_history": -0.5348117630258886,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.4644116650051774,
+        "per_type_loglik": [
+          -0.16648705567521818,
+          -0.29792460932995923
+        ],
+        "time_loglik_given_typed_history": -0.4644116650051774,
+        "mark_loglik": 0.0
+      }
+    },
+    "2d92898c-1e20-4f36-9db2-b4457e5f6013": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "a74e34c6-1ba3-40f9-904b-1978cc82b349",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 427,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -1.8950561297997515,
+        "per_type_loglik": [
+          -0.6459474566403562,
+          -1.2491086731593952
+        ],
+        "time_loglik_given_typed_history": -1.8950561297997515,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -1.6615094088588993,
+        "per_type_loglik": [
+          -0.6115348682303324,
+          -1.0499745406285668
+        ],
+        "time_loglik_given_typed_history": -1.6615094088588993,
+        "mark_loglik": 0.0
+      }
+    },
+    "94b44548-39bd-4ff8-be3b-802cc8e49baa": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "a74e34c6-1ba3-40f9-904b-1978cc82b349",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 428,
+      "event_count": 9,
+      "poisson": {
+        "typed_loglik": -31.049077758819948,
+        "per_type_loglik": [
+          -25.638698837602895,
+          -5.410378921217051
+        ],
+        "time_loglik_given_typed_history": -22.07300266433812,
+        "mark_loglik": -8.976075094481828
+      },
+      "full": {
+        "typed_loglik": -27.370000125326424,
+        "per_type_loglik": [
+          -22.0334937597893,
+          -5.336506365537122
+        ],
+        "time_loglik_given_typed_history": -20.737931874675205,
+        "mark_loglik": -6.632068250651219
+      }
+    },
+    "fe53a39a-0632-4bcb-97d4-13ba35beaebc": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "1b5dccea-e264-4a80-b8b1-51560e5505e3",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 429,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.35293137390320684,
+        "per_type_loglik": [
+          -0.07965569831277723,
+          -0.2732756755904296
+        ],
+        "time_loglik_given_typed_history": -0.35293137390320684,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.26547521333149393,
+        "per_type_loglik": [
+          -0.07439374595434195,
+          -0.19108146737715195
+        ],
+        "time_loglik_given_typed_history": -0.26547521333149393,
+        "mark_loglik": 0.0
+      }
+    },
+    "103c48fc-3767-4662-a497-fa1250b168ab": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "940c42a9-80d6-438c-b88b-14d34004844f",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 431,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.5806084479167644,
+        "per_type_loglik": [
+          -3.1797343991014935,
+          -0.4008740488152709
+        ],
+        "time_loglik_given_typed_history": -2.1145356940027975,
+        "mark_loglik": -1.4660727539139669
+      },
+      "full": {
+        "typed_loglik": -3.593613133810613,
+        "per_type_loglik": [
+          -3.312354504710064,
+          -0.28125862910054916
+        ],
+        "time_loglik_given_typed_history": -2.3337402925208792,
+        "mark_loglik": -1.259872841289734
+      }
+    },
+    "921a7f0f-8b1c-44a7-a979-a265a1a1be4d": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "cd5d2724-4983-4d00-9b69-361c62fd2f84",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 432,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.397537298346145,
+        "per_type_loglik": [
+          -0.08997953631630323,
+          -0.30755776202984175
+        ],
+        "time_loglik_given_typed_history": -0.397537298346145,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.2992441960851501,
+        "per_type_loglik": [
+          -0.08398762627119748,
+          -0.21525656981395266
+        ],
+        "time_loglik_given_typed_history": -0.2992441960851501,
+        "mark_loglik": 0.0
+      }
+    },
+    "d2143a21-aa56-4b4f-985a-1b01daa7a02d": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "89f56d03-818b-4f68-910d-a8123999fc7d",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 433,
+      "event_count": 3,
+      "poisson": {
+        "typed_loglik": -7.183426886167945,
+        "per_type_loglik": [
+          -6.747169383611933,
+          -0.4362575025560127
+        ],
+        "time_loglik_given_typed_history": -6.350128098394945,
+        "mark_loglik": -0.8332987877729998
+      },
+      "full": {
+        "typed_loglik": -6.973500107666588,
+        "per_type_loglik": [
+          -6.61529588174218,
+          -0.3582042259244081
+        ],
+        "time_loglik_given_typed_history": -6.295022322244885,
+        "mark_loglik": -0.6784777854217028
+      }
+    },
+    "5f13c47d-54e5-49a9-9852-f9b1dd6b2ddf": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "224bd254-dd28-42fb-9737-db15794b532a",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 445,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -6.472282164027035,
+        "per_type_loglik": [
+          -1.030099850448119,
+          -5.4421823135789165
+        ],
+        "time_loglik_given_typed_history": -6.192441813054542,
+        "mark_loglik": -0.27984035097249293
+      },
+      "full": {
+        "typed_loglik": -6.257064636978955,
+        "per_type_loglik": [
+          -0.9380145684936012,
+          -5.319050068485353
+        ],
+        "time_loglik_given_typed_history": -5.91102848755154,
+        "mark_loglik": -0.34603614942741423
+      }
+    },
+    "e64905d4-8162-4929-9cf6-3c353321fe9f": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "ae13796a-543e-4d09-b95e-564c8ba22f83",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 449,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.144230426114431,
+        "per_type_loglik": [
+          -2.7750734933652605,
+          -0.3691569327491708
+        ],
+        "time_loglik_given_typed_history": -2.8608618107666803,
+        "mark_loglik": -0.2833686153477508
+      },
+      "full": {
+        "typed_loglik": -3.2037332885170953,
+        "per_type_loglik": [
+          -2.901480587564575,
+          -0.30225270095252044
+        ],
+        "time_loglik_given_typed_history": -2.905537797805965,
+        "mark_loglik": -0.29819549071113016
+      }
+    },
+    "1ffdc046-49a1-4c36-b351-62582d7f08d0": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "a7522eda-6fc6-4964-8ad9-87c1c2e649d7",
+      "split": "test",
+      "previous_split": "train",
+      "cohort_index": 451,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.39361316191139034,
+        "per_type_loglik": [
+          -0.08906926943809917,
+          -0.30454389247329117
+        ],
+        "time_loglik_given_typed_history": -0.39361316191139034,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.2962717318659688,
+        "per_type_loglik": [
+          -0.0831421007092099,
+          -0.21312963115675887
+        ],
+        "time_loglik_given_typed_history": -0.2962717318659688,
+        "mark_loglik": 0.0
+      }
+    },
+    "1bb53014-558d-4f73-a391-71eee7651015": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "48daf979-813d-486c-911b-a27eb3c273bd",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 452,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.8070408484203622,
+        "per_type_loglik": [
+          -0.2655617887337739,
+          -0.5414790596865883
+        ],
+        "time_loglik_given_typed_history": -0.8070408484203622,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.7025245512196918,
+        "per_type_loglik": [
+          -0.2534994072210042,
+          -0.44902514399868754
+        ],
+        "time_loglik_given_typed_history": -0.7025245512196918,
+        "mark_loglik": 0.0
+      }
+    },
+    "109262cb-1010-40e5-a291-7b6cd81a6ba4": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "cf0cf642-ad78-4425-a10c-d4af0b2707f7",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 455,
+      "event_count": 0,
+      "poisson": {
+        "typed_loglik": -0.3767291512415462,
+        "per_type_loglik": [
+          -0.1215960245242737,
+          -0.2551331267172725
+        ],
+        "time_loglik_given_typed_history": -0.3767291512415462,
+        "mark_loglik": 0.0
+      },
+      "full": {
+        "typed_loglik": -0.32660965268625347,
+        "per_type_loglik": [
+          -0.11658953560469491,
+          -0.21002011708155854
+        ],
+        "time_loglik_given_typed_history": -0.32660965268625347,
+        "mark_loglik": 0.0
+      }
+    },
+    "90d3fca6-f5bb-4c58-886c-0637f248ce23": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "cf0cf642-ad78-4425-a10c-d4af0b2707f7",
+      "split": "test",
+      "previous_split": "test",
+      "cohort_index": 456,
+      "event_count": 1,
+      "poisson": {
+        "typed_loglik": -3.4199993826646966,
+        "per_type_loglik": [
+          -2.893350996191253,
+          -0.5266483864734437
+        ],
+        "time_loglik_given_typed_history": -2.3161502217157195,
+        "mark_loglik": -1.1038491609489771
+      },
+      "full": {
+        "typed_loglik": -3.4620290291147593,
+        "per_type_loglik": [
+          -3.025453291432282,
+          -0.43657573768247737
+        ],
+        "time_loglik_given_typed_history": -2.4469883052946404,
+        "mark_loglik": -1.015040723820119
+      }
+    },
+    "8cefd6b2-741e-4ab2-b646-4d660d67bffb": {
+      "repo": "elastic/elasticsearch",
+      "task_id": "59bee0d0-4619-4575-a81f-3cc37c511e04",
+      "split": "train",
+      "previous_split": "train",
+      "cohort_index": 457,
+      "event_count": 2,
+      "poisson": {
+        "typed_loglik": -7.251655726039049,
+        "per_type_loglik": [
+          -3.6678897434611284,
+          -3.583765982577921
+        ],
+        "time_loglik_given_typed_history": -5.766971403690499,
+        "mark_loglik": -1.4846843223485502
+      },
+      "full": {
+        "typed_loglik": -7.440889808239202,
+        "per_type_loglik": [
+          -3.7586669135618394,
+          -3.6822228946773623
+        ],
+        "time_loglik_given_typed_history": -5.528825191865729,
+        "mark_loglik": -1.9120646163734731
+      }
+    }
+  }
+}

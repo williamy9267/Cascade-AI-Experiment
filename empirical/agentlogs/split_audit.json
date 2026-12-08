@@ -1,0 +1,228 @@
+{
+  "original_sessions": 163,
+  "train": {
+    "sessions": 85,
+    "tasks": 68,
+    "events": 109,
+    "action_events": 24,
+    "state_events": 85,
+    "repeated_event_sessions": 31,
+    "events_after_first": 60,
+    "sessions_by_event_count": {
+      "0": 36,
+      "1": 18,
+      "2": 17,
+      "3": 6,
+      "4": 5,
+      "5": 1,
+      "6": 1,
+      "8": 1
+    },
+    "observation_minutes": 835.2479500000001
+  },
+  "test": {
+    "sessions": 78,
+    "tasks": 48,
+    "events": 52,
+    "action_events": 26,
+    "state_events": 26,
+    "repeated_event_sessions": 8,
+    "events_after_first": 23,
+    "sessions_by_event_count": {
+      "0": 49,
+      "1": 21,
+      "2": 3,
+      "3": 1,
+      "4": 2,
+      "5": 1,
+      "9": 1
+    },
+    "observation_minutes": 603.3409166666667
+  },
+  "purged": {
+    "sessions": 0,
+    "tasks": 0,
+    "events": 0,
+    "action_events": 0,
+    "state_events": 0,
+    "repeated_event_sessions": 0,
+    "events_after_first": 0,
+    "sessions_by_event_count": {},
+    "observation_minutes": 0
+  },
+  "by_repository": {
+    "azure/azure-sdk-for-java": {
+      "train": {
+        "sessions": 25,
+        "tasks": 19,
+        "events": 28,
+        "action_events": 5,
+        "state_events": 23,
+        "repeated_event_sessions": 8,
+        "events_after_first": 18,
+        "sessions_by_event_count": {
+          "0": 15,
+          "1": 2,
+          "2": 4,
+          "4": 3,
+          "6": 1
+        },
+        "observation_minutes": 274.45655
+      },
+      "test": {
+        "sessions": 28,
+        "tasks": 14,
+        "events": 11,
+        "action_events": 5,
+        "state_events": 6,
+        "repeated_event_sessions": 3,
+        "events_after_first": 3,
+        "sessions_by_event_count": {
+          "0": 20,
+          "1": 5,
+          "2": 3
+        },
+        "observation_minutes": 213.12378333333334
+      }
+    },
+    "edumips64/edumips64": {
+      "train": {
+        "sessions": 25,
+        "tasks": 18,
+        "events": 41,
+        "action_events": 7,
+        "state_events": 34,
+        "repeated_event_sessions": 11,
+        "events_after_first": 23,
+        "sessions_by_event_count": {
+          "0": 7,
+          "1": 7,
+          "2": 6,
+          "3": 3,
+          "5": 1,
+          "8": 1
+        },
+        "observation_minutes": 266.58505
+      },
+      "test": {
+        "sessions": 15,
+        "tasks": 12,
+        "events": 12,
+        "action_events": 7,
+        "state_events": 5,
+        "repeated_event_sessions": 2,
+        "events_after_first": 7,
+        "sessions_by_event_count": {
+          "0": 10,
+          "1": 3,
+          "4": 1,
+          "5": 1
+        },
+        "observation_minutes": 147.69848333333334
+      }
+    },
+    "bndtools/bnd": {
+      "train": {
+        "sessions": 16,
+        "tasks": 12,
+        "events": 17,
+        "action_events": 7,
+        "state_events": 10,
+        "repeated_event_sessions": 5,
+        "events_after_first": 8,
+        "sessions_by_event_count": {
+          "0": 7,
+          "1": 4,
+          "2": 3,
+          "3": 1,
+          "4": 1
+        },
+        "observation_minutes": 98.56963333333334
+      },
+      "test": {
+        "sessions": 10,
+        "tasks": 9,
+        "events": 7,
+        "action_events": 2,
+        "state_events": 5,
+        "repeated_event_sessions": 1,
+        "events_after_first": 2,
+        "sessions_by_event_count": {
+          "0": 5,
+          "1": 4,
+          "3": 1
+        },
+        "observation_minutes": 58.743383333333334
+      }
+    },
+    "cgeo/cgeo": {
+      "train": {
+        "sessions": 9,
+        "tasks": 9,
+        "events": 10,
+        "action_events": 0,
+        "state_events": 10,
+        "repeated_event_sessions": 4,
+        "events_after_first": 5,
+        "sessions_by_event_count": {
+          "0": 4,
+          "1": 1,
+          "2": 3,
+          "3": 1
+        },
+        "observation_minutes": 85.30290000000001
+      },
+      "test": {
+        "sessions": 15,
+        "tasks": 6,
+        "events": 11,
+        "action_events": 2,
+        "state_events": 9,
+        "repeated_event_sessions": 1,
+        "events_after_first": 3,
+        "sessions_by_event_count": {
+          "0": 7,
+          "1": 7,
+          "4": 1
+        },
+        "observation_minutes": 104.67245
+      }
+    },
+    "elastic/elasticsearch": {
+      "train": {
+        "sessions": 10,
+        "tasks": 10,
+        "events": 13,
+        "action_events": 5,
+        "state_events": 8,
+        "repeated_event_sessions": 3,
+        "events_after_first": 6,
+        "sessions_by_event_count": {
+          "0": 3,
+          "1": 4,
+          "2": 1,
+          "3": 1,
+          "4": 1
+        },
+        "observation_minutes": 110.33381666666668
+      },
+      "test": {
+        "sessions": 10,
+        "tasks": 7,
+        "events": 11,
+        "action_events": 10,
+        "state_events": 1,
+        "repeated_event_sessions": 1,
+        "events_after_first": 8,
+        "sessions_by_event_count": {
+          "0": 7,
+          "1": 2,
+          "9": 1
+        },
+        "observation_minutes": 79.10281666666667
+      }
+    }
+  },
+  "previous_test_sessions_retained_in_test": 26,
+  "previous_train_sessions_moved_to_test": 52
+}

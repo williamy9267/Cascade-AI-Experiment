@@ -1,0 +1,134 @@
+{
+  "study": "Secondary window-complete feedback association",
+  "first20": {
+    "groups": {
+      "0": {
+        "sessions": 29,
+        "tasks": 22,
+        "events": 13,
+        "decisions": 427,
+        "rate_per_100": 3.0444964871194378
+      },
+      "1": {
+        "sessions": 117,
+        "tasks": 56,
+        "events": 75,
+        "decisions": 1611,
+        "rate_per_100": 4.655493482309125
+      }
+    },
+    "raw_rate_difference_per_100": 1.6109969951896872,
+    "raw_difference_ci90": [
+      -1.0352880538185212,
+      4.079746303122227
+    ],
+    "raw_rate_ratio": 1.5291505514969201,
+    "raw_ratio_ci90": [
+      0.7742259575968793,
+      3.6335518483365368
+    ],
+    "bootstrap_reps": 2000,
+    "bootstrap_empty_group": 0,
+    "adjusted": {
+      "model": "Poisson count model, log decision exposure offset; repository, model family, log(1+session index)",
+      "coefficient_names": [
+        "intercept",
+        "feedback",
+        "repo:azure/azure-sdk-for-java",
+        "repo:bndtools/bnd",
+        "repo:cgeo/cgeo",
+        "repo:edumips64/edumips64",
+        "repo:elastic/elasticsearch",
+        "repo:rstudio/rstudio",
+        "repo:tbsalling/aismessages",
+        "model:gpt",
+        "model:unknown",
+        "log_session_index"
+      ],
+      "coefficients": [
+        -3.4316155654497793,
+        0.27336492010412305,
+        0.0545840028344146,
+        -0.5311342948678106,
+        -0.3476665074467069,
+        -0.5884261670583478,
+        -0.3297701428211606,
+        0.7785500921589377,
+        0.852209170217923,
+        0.39166221253477285,
+        -0.41871438999001287,
+        0.23445452867398653
+      ],
+      "feedback_rate_ratio": 1.3143798009333987,
+      "feedback_log_rate_ratio_ci90": [
+        -0.4616853755722977,
+        1.2382350868845935
+      ],
+      "feedback_rate_ratio_ci90": [
+        0.6302205915458194,
+        3.449519986048915
+      ],
+      "fit_success": true,
+      "gradient_max": 0.00019015382102742373,
+      "any_coefficient_bound": false,
+      "design_rank": 12,
+      "design_columns": 12,
+      "bootstrap_any_coefficient_bound": 497,
+      "bootstrap_optimizer_failures": 0
+    }
+  },
+  "paired_consecutive_sessions": {
+    "0": {
+      "pairs": 13,
+      "tasks": 10,
+      "pre": {
+        "sessions": 13,
+        "tasks": 10,
+        "events": 10,
+        "decisions": 180,
+        "rate_per_100": 5.555555555555555
+      },
+      "post": {
+        "sessions": 13,
+        "tasks": 10,
+        "events": 6,
+        "decisions": 176,
+        "rate_per_100": 3.409090909090909
+      },
+      "post_minus_pre_per_100": -2.146464646464646,
+      "change_ci90": [
+        -7.301714631761842,
+        1.4814814814814816
+      ]
+    },
+    "1": {
+      "pairs": 78,
+      "tasks": 42,
+      "pre": {
+        "sessions": 78,
+        "tasks": 42,
+        "events": 64,
+        "decisions": 1153,
+        "rate_per_100": 5.5507372072853425
+      },
+      "post": {
+        "sessions": 78,
+        "tasks": 42,
+        "events": 53,
+        "decisions": 1053,
+        "rate_per_100": 5.0332383665717
+      },
+      "post_minus_pre_per_100": -0.5174988407136425,
+      "change_ci90": [
+        -2.0575483458844346,
+        0.89106059117422
+      ]
+    },
+    "difference_in_changes_per_100": 1.6289658057510037,
+    "difference_in_changes_ci90": [
+      -2.3753565616566643,
+      6.8229820574906554
+    ],
+    "valid_bootstrap_draws": 10000
+  }
+}
